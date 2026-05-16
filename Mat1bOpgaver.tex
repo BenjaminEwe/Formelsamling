@@ -1,0 +1,79 @@
+\date{\today}
+\newcommand{\doctitle}{Mat1b Opgaver}
+\newcommand{\docauthor}{Benjamin Bjørn Ewe}
+\newcommand{\docversion}{v0.1.0}
+
+%\input{Components/Meta/BookStuffs.tex}
+\documentclass[a4paper,8pt,twoside]{article}
+\usepackage[
+    inner=1.5in,
+    outer=0.5in,
+    top=1in,
+    bottom=1in
+    ]
+    {geometry}
+\input{Components/Meta/Preamble.tex}
+%\input{Components/Meta/TOC_dual.tex}
+\usepackage{titletoc}
+\usepackage{multicol}
+
+\let\sectionSize\normalsize
+\let\subsecSize\small
+
+\renewcommand{\contentsname}{\doctitle} % Change "Contents" title
+\titlecontents{section}               % Section
+    [0em]                             % Left
+    {\sectionSize \vspace{0.4em}}                  % Above code
+    {\sectionSize \bfseries \thecontentslabel\quad} % Numbered format
+    {\sectionSize \bfseries \thecontentslabel}      % Numberless format
+    {\sectionSize \dotfill \thecontentspage}    % Filler
+    []                                % Separator
+\titlecontents{subsection}            % Section
+    [0em]                             % Left
+    {\sectionSize \thecontentslabel\quad}                                % Above code
+    {\subsecSize}                          % Numbered format
+    {}                                % Numberless format
+    {}                                % Filler
+    []                                % Separator
+
+\usepackage[hidelinks]{hyperref}
+
+\let\oldtableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{
+    \newgeometry{left=3cm,right=0cm,top=1cm,bottom=1.5cm}
+    \pagestyle{empty} % No headers or footers on TOC page
+    \setcounter{tocdepth}{2} % How deep the TOC should go
+    \begin{multicols}{2} 
+    \oldtableofcontents
+    \end{multicols}
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west, font=\tiny, xshift=3cm, yshift=1cm] at (current page.south west) {\doctitle \space \docversion \space af \docauthor. \space Compiled \today};
+    \end{tikzpicture}
+    \restoregeometry
+}
+\input{Components/Meta/Commands.tex}
+
+\usepackage[danish]{babel}
+
+\begin{document}
+
+
+\tableofcontents
+\pagestyle{fancy}
+\clearpage
+
+\renewcommand{\vec}[1]{\boldsymbol{#1}}
+
+\input{Components/mat1b/Opgaver/Funktioner.tex}
+\input{Components/mat1b/Opgaver/IndreProdukt.tex}
+\input{Components/mat1b/Opgaver/KontinuitetDiff.tex}
+\input{Components/mat1b/Opgaver/Taylor.tex}
+\input{Components/mat1b/Opgaver/Ekstrema.tex}
+
+\input{Components/mat1b/Opgaver/Integration.tex}
+\input{Components/mat1b/Opgaver/VektorFelter.tex}
+
+\newpage
+\hiddensection{Bilag}
+\cleartoleftpage 
+\end{document}

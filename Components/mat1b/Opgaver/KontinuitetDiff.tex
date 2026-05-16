@@ -1,0 +1,90 @@
+\section{Kontinuitet of Diff.}
+\subsection{Er funktion kontinuert på hele den reelle akse}
+Er funktionen $f$ kontinuert på hele den reelle akse?
+\[
+    f(x) = x \cdot |x|
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Først, bemærk at $|x|$ er en stykvis funktion. Det bliver nemmere at omskriv den til stykvis form:
+\[
+    f(x) = x \cdot \begin{cases}
+    x & \text{hvis } x \geq 0 \\
+    -x & \text{hvis } x < 0
+    \end{cases}
+    =
+    \begin{cases}
+    x^2 & \text{hvis } x \geq 0 \\
+    -x^2 & \text{hvis } x < 0
+    \end{cases}
+\]
+
+Vi kan se at begge dele af den stykvis funktion er polynomier, derfor kontinuerte.
+Det eneste sted vi skal vurdere er så hvor de mødes, $x=0$.
+
+Her skal vi tjekke at grænseværdien fra begge sider er den samme, og at den også er lig med funktionsværdien i det punkt.
+\begin{align*}
+    \lim_{x \to 0^-} f(x) &= \lim_{x \to 0^-} -x^2 = 0 \\
+    \lim_{x \to 0^+} f(x) &= \lim_{x \to 0^+} x^2 = 0 \\
+    f(0) &= 0
+\end{align*}
+
+Derfor er den kontinuert.
+
+\subsection{Er funktion differentiabel på hele den reelle akse}
+Er funktionen $f$ differentiabel på hele den reelle akse?
+\[
+    f(x) = x \cdot |x|
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Ligsom i ovenstående opgave, så omskriver vi først funktionen til stykvis form:
+\[
+    f(x) = x \cdot \begin{cases}
+    x & \text{hvis } x \geq 0 \\
+    -x & \text{hvis } x < 0
+    \end{cases}
+    =
+    \begin{cases}
+    x^2 & \text{hvis } x \geq 0 \\
+    -x^2 & \text{hvis } x < 0
+    \end{cases}
+\]
+
+Vi kan se at begge dele af den stykvis funktion er polynomier, derfor differentiable.
+Det eneste sted vi skal vurdere er så hvor de mødes, $x=0$.
+
+For at funktionen er differentiabel i $x=0$, så skal grænseværdien for den afledte fra begge sider være den samme.
+\begin{align*}
+    \lim_{x \to 0^-} f'(x) &= \lim_{x \to 0^-} -2x = 0 \\
+    \lim_{x \to 0^+} f'(x) &= \lim_{x \to 0^+} 2x = 0
+\end{align*}
+
+Derfor er den differentiabel.
+
+\subsection{Hvor er funktionen ikke kontinuert?}
+Hvilke værdier af $a,b \in \mathbb{R}$ medfører at funktionen \emph{ikke} er kontinuert i hele domænet?
+\[
+    f(x) = \begin{cases}
+    x^2-x+3 & \text{hvis } x \le 2 \\
+    ax+b & \text{hvis } x > 2
+    \end{cases}
+\]
+
+\rule{\textwidth}{0.4pt}
+
+For at funktionen er kontinuert i $x=2$, så skal grænseværdien fra begge sider være den samme, og den skal også være lig med funktionsværdien i det punkt.
+
+\begin{align*}
+    \lim_{x \to 2^-} f(x) &= \lim_{x \to 2^-} x^2-x+3 = 5 \\
+    \lim_{x \to 2^+} f(x) &= \lim_{x \to 2^+} ax+b = 2a + b \\
+    f(2) &= 5
+\end{align*}
+
+Derfor skal vi have $a,b$ som mefører at $2a + b \neq 5$.
+
+Et sådant valg kunne være $a=-2, b=1$.
+
+

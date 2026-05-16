@@ -1,0 +1,407 @@
+\section{Funktioner}
+
+% U 1.1
+\subsection{Evaluer funktion af 3 variable}
+En funktion $f: \mathbb R^3 \to \mathbb R$ er givet ved:
+$$
+f(x_1,x_2,x_3) = x_1^2 \cdot \cos(x_2) - x_1 \cdot \sin(2 x_2) + x_3
+$$
+Angiv løsningen for $f(1,4 \pi,0)$
+
+\rule{\textwidth}{0.4pt}
+
+Indsæt værdierne i ligningen:
+
+\begin{align*}
+    f(1,4 \pi,0) &= 1^2 \cdot \cos(4 \pi) - 1 \cdot \sin(2 \cdot 4 \pi) + 0 \\
+    &= \cos(4 \pi) - \sin(8 \pi) \\
+    &= 1 - 0 
+    = 1
+\end{align*}
+
+% U 1.2
+\subsection{Find partielt afledte af en funktion}
+Find de to partielle afledte af funktionen $f: \mathbb R^2 \to \mathbb R$ med forskrift:
+$$
+f(x,y)=5yx \cos(4x)
+$$
+
+\rule{\textwidth}{0.4pt}
+
+\begin{align*}
+    \frac{\partial f}{\partial x} &= 5y \cdot \frac{\partial f}{\partial x} x \cdot \cos(4x) \\
+    &= 5y (x' \cdot \cos(4x) + x \cdot (-4 \sin(4x))) \\
+    &= 5y (\cos(4x) - 4 x \sin(4x)) \\
+\end{align*}
+
+\begin{align*}
+    \frac{\partial f}{\partial y} &= 5x \cdot \frac{\partial f}{\partial y} y \cdot \cos(4x) \\
+    &= 5x (y' \cdot \cos(4x)) \\
+    &= 5x \cos(4x)
+\end{align*}
+
+Vi har nu de partielle afledte:
+\begin{align*}
+    \frac{\partial f}{\partial x} &= 5y (\cos(4x) - 4 x \sin(4x)) \\
+    \frac{\partial f}{\partial y} &= 5x \cos(4x)
+\end{align*}
+
+% U 1.3
+\subsection{Længden (normen) af en vektor i $\mathbb R^n$}
+Lad $W=(-1,0,0,0,0,1)$ være en vektor i $\mathbb R^6$
+Angiv længden af $W$, $||W||$
+
+\rule{\textwidth}{0.4pt}
+
+\[
+    \sqrt{(-1)^2 + 0^2 + 0^2 + 0^2 + 0^2 + 1^2} = \sqrt{1 + 0 + 0 + 0 + 0 + 1} = \sqrt{2}
+\]
+
+% U 1.4
+\subsection{Omskriv funktion til kvadratisk form}
+Lad $q$ være en kvadratisk form med forskrift:
+$$
+q(x,y) = 9x^2 + 4y^2 - 10xy
+$$
+Bestem en symmetrisk $2\times2$ matrix $A$ så $q(x,y)$ kan skrives på formen:
+$$
+\begin{bmatrix}
+x & y
+\end{bmatrix}
+A
+\begin{bmatrix}
+x \\ y
+\end{bmatrix}
+$$
+
+\rule{\textwidth}{0.4pt}
+
+Måden vi løser det på er ved at arbejde baglæns, og omskrive den kvadratiske form til ligning.
+Vi ved at matricen $A$ skal være symmetrisk og $2\times2$, så vi kan skrive den som:
+\[
+A = \begin{bmatrix}a & b \\ b & c \end{bmatrix}
+\]
+
+Derfor:
+
+\[
+\begin{bmatrix}
+x & y
+\end{bmatrix}
+\begin{bmatrix}
+a & b \\ b & c
+\end{bmatrix}
+\begin{bmatrix}
+x \\ y
+\end{bmatrix}
+=
+\begin{bmatrix}
+x & y
+\end{bmatrix}
+\begin{bmatrix}
+xa + yb \\ xb +yc
+\end{bmatrix}
+=
+\begin{bmatrix}
+(x^2a + yxb) + (xyb +y^2c)
+\end{bmatrix}
+= ax^2+cy^2+2b(xy)
+\]
+
+Nu kan det tydeligt aflæses at $a=9$, $c=4$ og $2b=-10 \Rightarrow b=-5$. Dermed er matricen $A$:
+\[
+A = \begin{bmatrix}9 & -5 \\ -5 & 4 \end{bmatrix}
+\]
+
+% U 1.5
+\subsection{Punkter på niveaukurver}
+En funktion $f: \mathbb R^2 \to \mathbb R$ er givet ved forskriften:
+$$
+f(x_1,x_2) = 3x_1 - x_2 + 5
+$$
+Ligger $(8,15)$ på den niveaukurve til $f$ der får gennem punktet $(4,3)$
+
+\rule{\textwidth}{0.4pt}
+
+For at 2 punkter ligger på samme niveaukurve, skal de have samme funktionsværdi. Derfor indsætter vi begge punkter i funktionen og sammenligner resultaterne:
+\begin{align*}
+    f(4,3) &= 3 \cdot 4 - 3 + 5 = 14 \\
+    f(8,15) &= 3 \cdot 8 - 15 + 5 = 14
+\end{align*}
+
+Det gør de.
+
+% U 1.6
+\subsection{Skalarproduktet af to vektorer i $\mathbb R^4$}
+Lad $\vec v_1=(3,4,-2,0)$ og $\vec v_2=(-1,9,5,12)$ være to vektorer i $\mathbb R^4$
+Angiv skalarproduktet $\vec v_1 \cdot \vec v_2$
+
+\rule{\textwidth}{0.4pt}
+
+\[
+\vec v_1 \cdot \vec v_2 = 3 \cdot (-1) + 4 \cdot 9 + (-2) \cdot 5 + 0 \cdot 12 = -3 + 36 - 10 + 0 = 23
+\]
+
+% U 1.7
+\subsection{Find gradienten af en funktion i punkt}
+En funktions forskrift er givet ved:
+$$
+f(x_1,x_2) = x_1^3 + 5x_2^4 - 5x_1x_2-1
+$$
+Beregn gradienten af $f$ i punktet $(x_1,x_2)=(0,2)$
+
+\rule{\textwidth}{0.4pt}
+
+Gradienten af en funktion er defineret:
+\[
+\nabla f(x_1,x_2) = \begin{bmatrix}
+\frac{\partial f}{\partial x_1} \\ \frac{\partial f}{\partial x_2}
+\end{bmatrix}
+\]
+
+Vi finder derfor de 2 partielt afledte:
+\begin{align*}
+    \frac{\partial f}{\partial x_1} &= 3x_1^2 - 5x_2 \\
+    \frac{\partial f}{\partial x_2} &= 20x_2^3 - 5x_1
+\end{align*}
+
+Og har nu gradienten:
+\[
+\nabla f(x_1,x_2) = \begin{bmatrix}
+3x_1^2 - 5x_2 \\ 20x_2^3 - 5x_1
+\end{bmatrix}
+\]
+
+Nu skal vi indsætte punktet $(0,2)$ i gradienten:
+\begin{align*}
+    \nabla f(0,2) &= \begin{bmatrix}
+    3 \cdot 0^2 - 5 \cdot 2 \\ 20 \cdot 2^3 - 5 \cdot 0
+    \end{bmatrix}
+    = \begin{bmatrix}-10 \\ 160
+    \end{bmatrix}
+\end{align*}
+
+\subsection{Find gradienten af en funktion $\mathbb R^2 \to \mathbb R$}
+Givet funktionen:
+\[
+    f(x_1,x_2) = x_1^2 + 2 x_1 x_2 - 5x_2^2 + 14x_2
+\]
+Bestem gradienten $\nabla f(x_1,x_2)$ af $f$
+
+\rule{\textwidth}{0.4pt}
+
+Vi finder de 2 partielt afledte:
+\begin{align*}
+    \frac{\partial f}{\partial x_1} &= 2x_1 + 2x_2 \\
+    \frac{\partial f}{\partial x_2} &= 2x_1 - 10x_2 + 14
+\end{align*}
+
+\[
+\nabla f(x_1,x_2) = \begin{bmatrix}
+2x_1 + 2x_2 \\ 2x_1 - 10x_2 + 14
+\end{bmatrix}
+\]
+
+% U 1.8
+\subsection{Fra kvadratisk form til funktion}
+Givet:
+\[ 
+    x = 
+    \begin{bmatrix}
+    x_1 \\ x_2
+    \end{bmatrix},
+    A = \begin{bmatrix}
+    5 & -7 \\ 2 & 14
+    \end{bmatrix},
+    b = \begin{bmatrix}
+    14 \\ 23
+    \end{bmatrix}
+\]
+En kvadratisk form $q$ er givet ved:
+\begin{align*}
+    q(x_1,x_2) &= x^TAx+x^Tb+1 \\
+    &= k_1x_1^2 + k_2x_2^2+k_3x_1x_2+k_4x_1+k_5x_2+1
+\end{align*}
+Angiv konstanterne $k_1,k_2,k_3,k_4,k_5$
+
+\rule{\textwidth}{0.4pt}
+
+Her handler det bare om at lave matrix-vektor udregningerne.
+
+\begin{align*}
+    x^TAx &= 
+    \begin{bmatrix}
+    x_1 & x_2
+    \end{bmatrix}
+    \begin{bmatrix}
+    5 & -7 \\ 2 & 14
+    \end{bmatrix}
+    \begin{bmatrix}
+    x_1 \\ x_2
+    \end{bmatrix} \\
+    &= 
+    \begin{bmatrix}
+    5x_1 - 7x_2 & 2x_1 + 14x_2
+    \end{bmatrix}
+    \begin{bmatrix}
+    x_1 \\ x_2
+    \end{bmatrix} \\
+    &= (5x_1 - 7x_2)x_1 + (2x_1 + 14x_2)x_2 \\
+    &= 5x_1^2 - 7x_1x_2 + 2x_1x_2 + 14x_2^2 \\
+    &= 5x_1^2 + 14x_2^2 - 5x_1x_2
+\end{align*}
+
+\begin{align*}
+    x^Tb &= 
+    \begin{bmatrix}
+    x_1 & x_2
+    \end{bmatrix}
+    \begin{bmatrix}
+    14 \\ 23
+    \end{bmatrix} \\
+    &= 14x_1 + 23x_2
+\end{align*}
+
+\begin{align*}
+    q(x_1,x_2) &= x^TAx+x^Tb+1 \\
+    &= 5x_1^2 + 14x_2^2 - 5x_1x_2 + 14x_1 + 23x_2 + 1
+\end{align*}
+
+Vi har nu konstanterne, $k_1=5$, $k_2=14$, $k_3=-5$, $k_4=14$ og $k_5=23$.
+
+% U 1.9
+\subsection{Find dobbelt afledte fra gradient af funktion}
+Givet funktionen $f$ med gradient:
+$$
+\nabla f(x,y) = \left( 4x^3 \cdot \exp(2\cdot y), 2 \cdot x^4 \cdot \exp(2 \cdot y) \right)
+$$
+Bestem de dobbelt partielle afledte i punktet $(1,0)$
+
+\bemærk{
+    exp(a) = $e^a$
+}
+
+\rule{\textwidth}{0.4pt}
+
+Gradienten består allerede af de enkelt-partielt afledte, derfor skal vi bare finde de partielt afledte af dem og derefter indsætte punktet $(1,0)$ i dem.
+
+\begin{align*}
+    \frac{\partial^2 f}{\partial x^2} &= \frac{\partial}{\partial x} \left( 4x^3 \cdot \exp(2\cdot y) \right) = 12x^2 \cdot \exp(2\cdot y) \\
+    \frac{\partial^2 f}{\partial y^2} &= \frac{\partial}{\partial y} \left( 2 \cdot x^4 \cdot \exp(2 \cdot y) \right) = 4x^4 \cdot \exp(2\cdot y) \\
+    \frac{\partial^2 f}{\partial x \partial y} &= \frac{\partial}{\partial y} \left( 4x^3 \cdot \exp(2\cdot y) \right) = 8x^3 \cdot \exp(2\cdot y) \\
+    \frac{\partial^2 f}{\partial y \partial x} &= \frac{\partial}{\partial x} \left( 2 \cdot x^4 \cdot \exp(2 \cdot y) \right) = 8x^3 \cdot \exp(2\cdot y)
+\end{align*}
+
+\bemærk{
+    Med meget få undtagelser er $\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}$
+}
+
+% U 1.10
+\subsection{Cirkulære niveaukurvers egenskaber}
+En funktion $f: \mathbb R^2 \to \mathbb R$ er givet ved
+$$
+f(x,y) = x^2 + y^2 -2x+10y + 26
+$$
+Vi betragter en niveaukurve der går gennem punktet $(-2,3)$. Det oplyses at niveaukurven er en cirkel.
+Angiv koordinaterne for cirklens centrum $(x_0,y_0)$ samt cirklens radius $r$
+$x_0, y_0, r$
+
+\rule{\textwidth}{0.4pt}
+
+Vi har fået at vide at niveaukurven beskriver en cirkel, så vi vil omskrive den til den standard cirkel-ligning.
+Vi starter med at samle termerne i $x$ og $y$:
+
+\begin{align*}
+    f(x,y) &= x^2 + y^2 - 2x + 10y + 26 \\
+    &= (x^2 - 2x) + (y^2 + 10y) + 26
+\end{align*}
+
+Hvis man har en ligning på formen $x^2 + bx$, så kan man gå baglæns af kvadratsætningerne ved at både tilføje og trække $\left(\frac{b}{2}\right)^2$.
+
+Her kan vi se at vi for $x$ har $b=-2$, og for $y$ har $b=10$. Derfor skal vi både tilføje og trække $\left(\frac{-2}{2}\right)^2$ og $\left(\frac{10}{2}\right)^2$:
+\[
+    f(x,y) = (x^2 - 2x + 1 - 1) + (y^2 + 10y + 25 - 25) + 26
+\]
+
+Nu kan vi tage hver af parenteserne og omskrive dem:
+\begin{align*}
+    f(x,y) &= ((x-1)^2 - 1) + ((y+5)^2 - 25) + 26 \\
+    &= (x-1)^2 + (y+5)^2
+\end{align*}
+
+Nu kan vi indsætte punktet $(-2,3)$ i ligningen for at finde niveauet for den niveaukurve der går gennem det:
+\begin{align*}
+    f(-2,3) &= (-2-1)^2 + (3+5)^2 \\
+    &= 9 + 64 \\
+    &= 73
+\end{align*}
+
+Herfra kan det aflæses at radiusen for cirklen er $\sqrt{73}$, og at centrum for cirklen er $(1,-5)$.
+
+\subsection{Skitser område fra mængdebygger}
+Skitser området $A = \{ (x_1, x_2) \in \mathbb{R}^2 \mid x_1^2 + x_2^2 \le 4 \land x_2 \ge 0 \}$
+
+\rule{\textwidth}{0.4pt}
+
+Der er her 2 begrænsninger: Områder er begrænset af cirklen $x_1^2 + x_2^2 \le 4$ og området er begrænset til at være over $x_2=0$.
+
+Første del betyder, fra cirklens ligning, at området har centrum i $(0,0)$ og radius $2$.
+Anden del betyder at området er begrænset til at være over $x_2=0$, altså den øvre halvdel af cirklen hvis man sætter $x_2$ til at være anden-aksen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{Assets/res/SketchOfFunction(Gemini).png}
+\end{figure}
+
+\subsection{Unitær matrice - find manglende indgange}
+
+Givet følgende matrice, hvilke værdier $c_1, c_2 \in \mathbb C$ skal indsættes for at matricen bliver unitær?
+\[
+    U = \frac{1}{\sqrt{3}} \begin{bmatrix}
+    1 & c_1 & 1 \\
+    1 & -\frac{1}{2} + i \frac{\sqrt{3}}{2} & c_2 \\
+    1 & -\frac{1}{2} - i \frac{\sqrt{3}}{2} & -\frac{1}{2} + i \frac{\sqrt{3}}{2}
+    \end{bmatrix}
+\]
+\begin{enumerate}
+    \item $c_1 = 1 \land c_2 = \frac{1}{2} + i \frac{\sqrt{3}}{2}$
+    \item $c_1 = 0 \land c_2 = 1$
+    \item $c_1 = 1 \land c_2 = - \frac{1}{2} - i \frac{\sqrt{3}}{2}$
+\end{enumerate}
+
+\rule{\textwidth}{0.4pt}
+
+Der er et par krav for unitær matricer:
+\begin{itemize}
+    \item Alle rækker skal være ortonormale (Norm 1 og ortogonale)
+    \item Alle kolonner skal være ortonormale (Norm 1 og ortogonale)
+    \item $U^*U = I$ (hvor $U^*$ er den konjugerede transponerede af $U$)
+\end{itemize}
+
+Vi kan se på søjle 1, at en søjle af 1'ere har norm 1 (den er allerede i matricen), derfra kan vi konkludere at normen af $c_1$ skal være 1:
+\[
+    ||1|| = 1 \qquad ||0|| = 0 \qquad ||1|| = 1
+\]
+
+Herfra kan vi konkludere at mulighed 2 er forkert, da $c_1$ ikke har norm 1.
+
+Det kan nemt ses at mulighed 1 og 3 har samme norm i begge elementer, så vi kan her fra ignorere normerne.
+
+Siden vi har bestemt $c_1=1$ kan vi afprøve ortogonaliteten mellem søjle 1 og 2 ift søjle 3.
+\begin{align*}
+    \text{Vi prøver mulighed 1:} \qquad
+    \inner{
+        \begin{bmatrix}
+        1 \\ 1 \\ 1
+        \end{bmatrix}
+    }{
+        \begin{bmatrix}
+        1 \\ -\frac{1}{2} + i \frac{\sqrt{3}}{2} \\ -\frac{1}{2} + i \frac{\sqrt{3}}{2}
+        \end{bmatrix}
+    }
+    &= 1 \cdot 1 + 1 \cdot \left(-\frac{1}{2} + i \frac{\sqrt{3}}{2}\right) + 1 \cdot \left(-\frac{1}{2} + i \frac{\sqrt{3}}{2}\right) \\
+    &= 1 - \frac{1}{2} + i \frac{\sqrt{3}}{2} - \frac{1}{2} + i \frac{\sqrt{3}}{2} \\
+    &= 0 + i \sqrt{3} \neq 0
+\end{align*}
+
+De er ikke ortogonale, så mulighed 1 er forkert. Derfor må det være mulighed 3.

@@ -4,7 +4,5 @@ $xelatex = 'xelatex -synctex=1 -interaction=nonstopmode -file-line-error';
 $out_dir = 'output';
 $aux_dir = '.generated';
 
-# Copy PDF to main directory after successful compilation
-#$success_cmd = 'cmd /C copy /Y "generated\\%R.pdf" "%R.pdf"';
-#$failure_cmd = 'cmd /C echo "Compilation failed"';
-
+# Clean up generated files on failure, often fixes Latex errors
+$failure_cmd = 'cmd /c if exist .generated rmdir /s /q .generated';

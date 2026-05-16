@@ -1,1 +1,280 @@
 \section{Integration}
+\subsection{Riemann Integralet af funktioner af 1 variabel}
+\label{sec:riemann_integral_1}
+
+Riemann summen af $f: [a, b] \to \mathbb{R}$, når $j \to \infty$ giver arealet under grafen.
+
+$[a,b]$ opdeles i intervaller med længden $\Delta x_j = \frac{b-a}{J}$ for alle $j$.
+
+Man tager summen af alle $f(\xi_j) \Delta x_j$ for at finde summen.
+
+Det approksimerede integrale af hele intervallet findes så ved:
+\[
+    S_J = \sum_{j=1}^J f(\xi_j) \Delta x_j
+\]
+
+\eksempel{
+    Venstre-summen af $f$ på intervallet $[a, b]$:
+    \[
+        S_J = f(a) \cdot \Delta x + f(a + \Delta x) \cdot \Delta x + f(a + 2\Delta x) \cdot \Delta x + \dots + f(a + (J-1)\Delta x) \cdot \Delta x
+    \]
+}
+
+\eksempel{
+    Højre-summen af $f$ på intervallet $[a, b]$:
+    \[
+        S_J = f(a + \Delta x) \cdot \Delta x + f(a + 2\Delta x) \cdot \Delta x + f(a + 3\Delta x) \cdot \Delta x + \dots + f(b) \cdot \Delta x
+    \]
+}
+
+\subsubsection{Egenskaber af Riemann Integralet}
+Givet $f, g: [a, b] \to \mathbb{R}$ og $c,d \in \mathbb{R}$, så gælder følgende:
+\begin{enumerate}
+    \item Hvis $f$ er Riemann integrabel, så er $\image(f)$ en begrænset mængde.
+    \item Hvis $f$ er kontinuert, så er $f$ Riemann integrabel.
+\end{enumerate}
+\kilde{Theorem 6.1.1}
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Linearitet: hvis $f$ og $g$ er Riemann integrable, så er $cf + dg$ også Riemann integrabel, og
+    \[
+        \int_a^b (cf(x) + dg(x)) \dd x = c \int_a^b f(x) \dd x + d \int_a^b g(x) \dd x
+    \]
+    \item Monotoni: hvis $f$ og $g$ er Riemann integrable og $f(x) \leq g(x)$ for alle $x \in [a, b]$, så er $\int_a^b f(x) \dd x \leq \int_a^b g(x) \dd x$.
+    \item Trekants ulighed: hvis $f$ og $|f|$ er Riemann integrable, så er $|\int_a^b f(x) \dd x| \leq \int_a^b |f(x)| \dd x$.
+    \item Sammensætning: hvis $f$ er Riemann integrable på $[a, b]$ og $[b, c]$, så er $f$ også Riemann integrable på $[a, c]$, og
+    \[
+        \int_a^c f(x) \dd x = \int_a^b f(x) \dd x + \int_b^c f(x) \dd x
+    \]
+\end{enumerate}
+\kilde{Theorem 6.1.2}
+
+\subsubsection{Omvendt integrale}
+Hvis $f$ er Riemann integrabel på $[a, b]$, så gælder:
+\[
+    \int_b^a f(x) \dd x = -\int_a^b f(x) \dd x
+\]
+
+\subsection{Stamfunktioner}
+Givet $I \in \mathbb R$, og $f: I \to \mathbb{R}$, så er en funktion $F: I \to \mathbb{R}$ en stamfunktion for $f$ hvis $F'(x) = f(x)$ for alle $x \in I$.
+
+\subsection{Fundamentalteoremet for calculus}
+Hvis $f: I \to \mathbb R$ er kontinuert, så har $f$ en stamfunktion:
+\[
+    F(x) = \int_{x_0}^x f(t) \dd t \qquad \forall x_0, x \in I
+    \kildetag{Theorem 6.2.1}
+\]
+
+\subsubsection{Integrale fra stamfunktioner}
+Det leder til den normale måde at finde integraler på:
+\[
+    \int_a^b f(x) \dd x = F(b) - F(a) = \left. F(x) \right|_a^b
+    \kildetag{Corollary 6.2.2}
+\]
+
+\subsection{Regler for ubestemte integraler}
+\begin{enumerate}
+    \item Delvis integration: Hvis $f$ er kontinuert, $g$ er differentiabel, og $F$ er stamfunktion for $f$, så:
+    \[
+        \int f(x) g(x) \dd x = F(x) g(x) - \int F(x) g'(x) \dd x
+    \]
+    \item Substitution: Hvis $f$ er kontinuert, $F$ er stamfunktion for $f$, og $g$ er differentiabel hvor $\image(g) \in \dom(f)$, så:
+    \[
+        \int f(g(x)) g'(x) \dd x = F(g(x))
+    \]
+\end{enumerate}
+\kilde{Theorem 6.2.3}
+
+Dette giver en vigtig løsningsmetode for integraler der kan opdeles.
+\[
+    \int_a^b f(x) g(x) \dd x = F(b) g(b) - F(a) g(a) - \int_a^b F(x) g'(x) \dd x
+    \tag{Delvis integration af Riemann integraler}
+\]
+
+Det giver mening at overveje valget af $f$ og $g$, da nogle er nemmere at integere end andre.
+
+\eksempel{
+    Find integralet $\int_1^2 2x \ln x \dd x$.
+
+    Vi bruger delvis integration af Riemann integraler:
+
+    Definer $f(x) = 2x, \quad g(x) = \ln x \implies F(x) = x^2, \quad g'(x) = \frac{1}{x}$.
+
+    \begin{align*}
+        \int_1^2 2x \ln x \dd x
+        &= F(2) g(2) &-& F(1) g(1) &-& \int_1^2 F(x) g'(x) \dd x \\
+        &= 4 \ln 2 &-& 0 &-& \int_1^2 x^2 \cdot \frac{1}{x} \dd x \\
+        &= 4 \ln 2 &&&-& \int_1^2 x \dd x = \left. \frac{x^2}{2} \right|_1^2 \\
+        &= 4 \ln 2 &&&-& \frac32
+    \end{align*}
+}
+
+\eksempel{
+    Find integralet $\int \cos(ax+b) \dd x$.
+
+    Vi bruger substitution af Riemann integraler. Bemærk at funktionen kan opdeles i $f(x) = \cos x$ of $g(x) = ax + b$.
+    Find de nødvendige funktioner:
+    \[
+        F(x) = \sin x, \quad g'(x) = a
+    \]
+    Bemærk at $g'(x)=a$ ikke indgår i integralet, derfor skal vi huske at dele med $a$.
+    Nu kan vi bruge substitution af Riemann integraler:
+    \begin{align*}
+        \int \cos(ax+b) \dd x
+        &= \frac{1}{a} \int f(g(x)) g'(x) \dd x \\
+        &= \frac{1}{a} F(g(x)) \\
+        &= \frac{1}{a} \sin(ax+b)
+    \end{align*}
+}
+
+\bemærkBig{
+    Substitution med brøker: Hvis man vælger en 2. grads polynom i nævneren, skal der være en 1. grads polynom i tælleren for at det kan løses ved substitution.
+}
+
+\subsection{Riemann Integralet på rektangler i \texorpdfstring{$\mathbb R^2$}{R2}}
+\label{sec:riemann_integral_n}
+Riemann integralet af en rektangel $Q \in \mathbb R^2$ kan findes ved at dele begge akser op i delintervaller, og som i \autoref{sec:riemann_integral_1} tage et punkt i hvert delinterval:
+\[
+    \int_Q f(x,y) \dd (x,y) = \lim_{J \to \infty} \sum_{i=1}^J \left( \sum_{j=1}^J f(\xi_{ij}) \Delta x_i \right) \Delta y_j
+\]
+
+Mere normalt kan man bare tage dobbeltintegralet:
+\[
+    \int_Q f(x,y) \dd (x,y)
+    =\int_a^b \left( \int_c^d f(x,y) \dd y \right) \dd x 
+    \equiv \int_c^d \left( \int_a^b f(x,y) \dd x \right) \dd y
+    \kildetag{Theorem 6.3.1}
+\]
+
+\bemærk{
+    Det ene rækkefølge er ofte nemmere.
+}
+
+\eksempel{
+    Integrer funktionen $f(x,y) = x^2y$ over $Q = [2,3] \times [0,1] = \{(x,y) \in \mathbb R^2 : x \in [2,3] \land y \in [0,1]\}$
+    \begin{align*}
+        \int_Q x^2 y \dd (x,y) 
+        &= \int_2^3 \left( \int_0^1 x^2 y \dd y \right) \dd x \\
+        &= \int_2^3 \left( \left. \frac{x^2 y^2}{2} \right|_{y=0}^1 \right) \dd x 
+        = \int_2^3 \left( \frac{x^2}{2} \right) \dd x \\
+        &= \left. \frac{x^3}{6} \right|_{x=2}^3 
+        = \frac{27}{6} - \frac{8}{6} = \frac{19}{6}
+    \end{align*}
+}
+
+\subsection{Integration over besværlige områder i \texorpdfstring{$\mathbb R^2$}{R2}}
+På samme måde som i \autoref{sec:riemann_integral_n} kan man tage en rektangel omkring hele området,\footnote{Dette kræver at området er begrænset}
+indele det i rektangulære delområder, og så kun tage dem der er $100\%$ inde i området med i Riemann summen.
+\[
+    S_J = \sum_{\{(i,j) | Q_{i,j} \subseteq B\}} f(\xi_{i,j}) \Delta x_i \Delta y_j
+\]
+
+Derfor er også andre områder i $\mathbb R^2$ Riemann integrable, så længe de er begrænsede og er agrænsede af en ikke-uendelig mængde af kontinuerte kurver.
+
+\subsection{Akse-parallelle områder i \texorpdfstring{$\mathbb R^2$}{R2}}
+Hvis et område $B \in \mathbb R^2$ er defineret som området mellem to uendeligt differentierbare funktioner $g_1, g_2: [a, b] \to \mathbb R$, kan det integeres ved:
+\[
+    \int_B f(x,y) \dd (x,y) = \int_a^b \left( \int_{g_1(x)}^{g_2(x)} f(x,y) \dd y \right) \dd x
+\]
+
+\eksempel{
+    Integrer funktionen $f(x,y) = 2xy$ over området $B = \{(x,y) \in \mathbb R^2 : x \in [0,1] \land y \in [0, 1-x]\}$.
+
+    \begin{align*}
+        \int_B 2xy \dd (x,y) 
+        &= \int_0^1 \left( \int_0^{1-x} 2xy \dd y \right) \dd x \\
+        &= \int_0^1 \left( \left. x y^2 \right|_{y=0}^{1-x} \right) \dd x 
+        = \int_0^1 x (1-x)^2 \dd x \\
+        &= \int_0^1 (x - 2x^2 + x^3) \dd x 
+        = \left. \frac{x^2}{2} - \frac{2x^3}{3} + \frac{x^4}{4} \right|_0^1 
+        = \frac{1}{12}
+    \end{align*}
+}
+
+\subsection{Parametrisering}
+
+For at integerer $f: B \to \mathbb R, B \subseteq \mathbb R^2$ over et besværligt område $B$, kan det være nødvendigt at parametriserer området.
+
+For at parametrisere skal man finde en bijektiv funktion $\vec r : \Gamma \to B$, hvor $\Gamma \subseteq \mathbb R^2$ er et simplet område.\footnote{Oftest en rektangel}
+
+Når parametriseringen er fundet skal man huske at gange med jacobianten (se \autoref{sec:Jacobi-matricer}) for at få det rigtige resultat:
+\[
+    \int_B f(x,y) \dd (x,y) = \int_\Gamma f(\vec r(u,v)) \cdot |\det J_{\vec r}(u,v)| \dd (u,v)
+\]
+
+\bemærkBig{
+    For alle $(x,y) \in \Gamma^\circ$ skal gælde at $\det \left( J_f(u,v) \right) \neq 0$, ellers er der ikke en bijektion mellem $\Gamma$ og $B$.
+}
+
+\subsection{Parametrisering - Polære koordinater}
+For at parametrisere områder med polære koordinater bruges:
+\[
+    \vec p: \Gamma \to  \mathbb R^2, 
+    \quad \vec p(r, \theta) = (r \cos \theta, r \sin \theta),
+    \quad \text{Jacobiant } = r
+\]
+
+For at intgerer $B$ defineret som området mellem to kurver $\varphi_1, \varphi_2: [\alpha, \beta] \to \mathbb R$ i polære koordinater, kan man bruge:
+\[
+    \int_B f(x,y) \dd (x,y) = \int_\alpha^\beta \int_{\varphi_1(\theta)}^{\varphi_2(\theta)} f(r \cos \theta, r \sin \theta) r \dd r \dd \theta   
+\]
+
+
+\subsection{Riemann Integralet i \texorpdfstring{$\mathbb R^n$}{Rn}}
+\[
+    \int_Q f(\vec x) \dd \vec x 
+    = \int_{a_1}^{b_1} \int_{a_2}^{b_2} \dots \int_{a_n}^{b_n} f(x_1, x_2, \dots, x_n) \dd x_n \dots \dd x_2 \dd x_1
+    \kildetag{Theorem 6.6.1}
+\]
+
+\bemærk{
+    Rækkefølgen af integration er valgfri.
+}
+
+Som i lavere dimensioner, skal $Q$ være begrænset, og have rand bestående af differentiable kurver.
+
+\subsection{Parametrisering - Cylindriske koordinater}
+Givet $r \ge 0, \theta \in [0, 2\pi), z \in \mathbb R$:
+\[
+    \vec c(r, \theta, z) = \begin{bmatrix}
+        r \cos \theta & r \sin \theta & z
+    \end{bmatrix}^T
+    \qquad \text{Jacobiant } = r
+    \kildetag{Eksempel 6.6.3}
+\]
+
+\subsection{Parametrisering - Spheriske koordinater}
+Givet $r \ge 0, \theta \in [0, \pi], \phi \in [0, 2\pi[$:
+\[
+    \vec s(r, \theta, \phi) = \begin{bmatrix}
+        r \sin \theta \cos \phi & r \sin \theta \sin \phi & r \cos \theta
+    \end{bmatrix}^T
+    \qquad \text{Jacobiant } = r^2 \sin \theta
+    \kildetag{Eksempel 6.6.3}
+\]
+
+\eksempel{
+    Find volumen af en kugle med radius $R$.
+    
+    \begin{align*}
+        \int_B 1 \dd (x,y,z)
+        &= \int_\Gamma 1 \cdot ( \det J_{\vec s}(r, \theta, \phi) ) \dd (r, \theta, \phi) \\
+        &= \int_0^{2\pi} \left( \int_0^\pi \left( \int_0^R r^2 \sin \theta \dd r \right) \dd \theta \right) \dd \phi \\
+        &= 2\pi \int_0^\pi \left( \int_0^R r^2 \sin \theta \dd r \right) \dd \theta \\
+        &= 2\pi \int_0^\pi \left( \left. \frac{r^3}{3} \right|_0^R \sin \theta \right) \dd \theta
+        = 2\pi \frac{R^3}{3} \int_0^\pi \sin \theta \dd \theta \\
+        &= 2\pi \frac{R^3}{3} \left[(-\cos \theta) \right]_0^\pi
+        = 2\pi \frac{R^3}{3} (2) = \frac{4\pi R^3}{3}
+    \end{align*}
+}
+
+\subsection{Vektorfunktioner - Massemidtpunkt}
+Givet en funktion $f: B \to \mathbb R$ der repræsenterer densiteten af et område $B \subseteq \mathbb R^n$, så findes massen $M$ ved:
+\[
+    M = \int_B f(\vec x) \dd \vec x
+\]
+
+Herfra kan masse-midtpunktet i hver dimension findes ved:
+\[
+    x_i^{CM} = \frac{1}{M} \int_B x_i f(\vec x) \dd \vec x
+\]

@@ -66,6 +66,7 @@ De eneste steder et ekstrema i intervallet $[a,b]$ kan være er:
 }
 
 \subsection{Vurdering af stationære punkter}
+\label{sec:vurderingStationærePunkter}
 For at vurdere et stationært punkt, tag anden afledte $f''(x)$:
 \begin{itemize}
     \item Hvis $f''(x) > 0 \implies$ lokalt minimum
@@ -87,6 +88,8 @@ Ekstrema kan kun findes i:
 \end{itemize}
 
 \kilde{Theorem 5.2.2}
+
+Vurdering af stationære punkter beskrives i \autoref{sec:HesseMatricerStationærePunkter}
 
 \eksempel{
     Find statinære punkter for $f: \mathbb R^2 \to \mathbb R, f(x,y) = xy^2 + x^2 + y^3$.
@@ -150,15 +153,25 @@ Alle lokale ekstrema er stationære punkter ($\nabla f = \vec 0$) eller punkter 
 
 \kilde{Lemma 5.2.3}
 
-\subsection{Find lokale ekstrema}
+\subsection{Vurdering af fler-variable stationære punkter}
+\label{sec:HesseMatricerStationærePunkter}
 
 Givet skalar funktion $f: U \to \mathbb R$, hvor $U \subseteq \mathbb R^n$ er en åben mængde, og $f$ er 2-gange differentiabel i $\vec x_0 \in U$:
 
 Lav en hesse-matrix $H_f(\vec x_0)$ (Se \autoref{sec:HesseMatricer}) og vurder den:
 \begin{itemize}
-    \item $H_f(\vec x_0)$ er positivt definit $\implies$ strengt lokalt minimum
-    \item $H_f(\vec x_0)$ er negativt definit $\implies$ strengt lokalt maksimum
-    \item $H_f(\vec x_0)$ er indefinit $\implies$ saddelpunkt
-    \item $H_f(\vec x_0)$ er semidefinit $\implies$ usikkert
+    \item $H_f(\vec x_0)$ er positivt definit ($\forall \lambda > 0$) $\implies$ strengt lokalt minimum
+    \item $H_f(\vec x_0)$ er negativt definit ($\forall \lambda < 0$) $\implies$ strengt lokalt maksimum
+    \item $H_f(\vec x_0)$ er indefinit ($\exists \lambda > 0 \land \exists \lambda < 0$) $\implies$ saddelpunkt
+    \item $H_f(\vec x_0)$ er semidefinit ($\exists \lambda = 0$) $\implies$ usikkert
 \end{itemize}
 \kilde{Theorem 5.2.4}
+
+Alternativt kan man tage dererminanten af alle "Upper left submatricer" af $H_f(\vec x_0)$, og vurdere dem:
+\begin{itemize}
+    \item Alle determinanter er positive $\implies$ strengt lokalt minimum
+    \item Determinanterne skifter mellem positiv og negativ $\implies$ saddelpunkt
+    \item Determinanterne er negative $\implies$ strengt lokalt maksimum
+    \item En determinant er 0 $\implies$ usikkert
+\end{itemize}
+\kilde{Sylvesters Kriterie}

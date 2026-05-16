@@ -1,0 +1,700 @@
+\section{Indre produkt rum}
+\subsection{Er to vektorer i $\mathbb C^3$ ortogonale?}
+(Alternativt, er det et ortogonalt vektorsæt?)
+Givet
+\[
+    \vec v_1 = \begin{bmatrix} 1 \\ i \\ 1-i \end{bmatrix} \quad
+    \vec v_2 = \begin{bmatrix} 1+i \\ 2-2i \\ 1 \end{bmatrix}
+\]
+
+\rule{\linewidth}{0.4pt}
+
+Hvis $\inner{\vec v_1}{\vec v_2} = 0$, så er de ortogonale. Vi beregner derfor det indre produkt:
+
+\begin{align*}
+    \inner{\vec v_1}{\vec v_2} = \vec v_2^* \vec v_1 
+    &= \begin{bmatrix} 1-i & 2+2i & 1 \end{bmatrix} \begin{bmatrix} 1 \\ i \\ 1-i \end{bmatrix} \\
+    &= (1-i) \cdot 1 + (2+2i) \cdot i + 1 \cdot (1-i) \\
+    &= 1 - i + 2i + 2i^2 + 1 - i \\
+    &= 2 + 0i + 2(-1) \\
+    &= 0
+\end{align*}
+
+De er ortogonale.
+
+\subsection{Er to vektorer i $\mathbb C^3$ ortonormale?}
+(Alternativt, er det et ortonormalt vektorsæt?)
+Givet
+\[
+    \vec v_1 = \begin{bmatrix} 1 \\ i \\ 1-i \end{bmatrix} \quad
+    \vec v_2 = \begin{bmatrix} 1+i \\ 2-2i \\ 1 \end{bmatrix}
+\]
+\rule{\linewidth}{0.4pt}
+
+For at et sæt er ortonormalt, skal det være ortogonalt og hver vektor skal have normen (længden) 1. Vi har allerede vist at de er ortogonale, så vi tjekker nu normerne:
+\begin{align*}
+    \|\vec v_1\|^2 &= \inner{\vec v_1}{\vec v_1} = \vec v_1^* \vec v_1 
+    = \begin{bmatrix} 1-i & -i & 1+i \end{bmatrix} \begin{bmatrix} 1 \\ i \\ 1-i \end{bmatrix} 
+    = 3 + 0i = 3 \\
+    \|\vec v_2\|^2 &= \inner{\vec v_2}{\vec v_2} = \vec v_2^* \vec v_2 
+    = \begin{bmatrix} 1-i & 2+2i & 1 \end{bmatrix} \begin{bmatrix} 1+i \\ 2-2i \\ 1 \end{bmatrix}
+    = 9 + 0i = 9
+\end{align*}
+
+De er ikke ortonormale, da de ikke har længde 1.
+
+Alternativt kan man nok ret hurtigt se på dem at $v_1$ har indgange med længder $1, 1, \sqrt{2}$, så det vil jo nok ikke have normen 1.
+
+\newpage
+\subsection{Projektion fra $\mathbb R^3$ til $\mathbb R^3$ ved indre produkt}
+Givet
+\[
+    V = \mathbb R^3 \quad
+    \vec x = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \quad
+    \vec y = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+\]
+Find
+\[
+    \text{proj}_{\vec y}(\vec x)½
+\]
+
+\rule{\linewidth}{0.4pt}
+
+Først normaliserer vi $\vec y$:
+\[
+    \vec u = \frac{\vec y}{\|\vec y\|} = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+\]
+
+Nu beregner vi efter formlen:
+\[
+    \text{proj}_{\vec y}(\vec x) = \inner{\vec x}{\vec u} \vec u
+    = \inner{\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}}{\frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}} \cdot \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+\]
+
+Vi kan ikke hive $\frac{1}{\sqrt{2}}$ ud, af det indre produkt, da det er i anden indgang, men vi husker at der er konjugat-symmetri, så:
+\[
+    \inner{\vec x}{\vec u} = \overline{\inner{\vec u}{\vec x}}
+\]
+
+Da vi har reele tal gør konjugeringen ingenting, og vi får:
+\[
+    \inner{\vec x}{\vec u} = \inner{\vec u}{\vec x}
+\]
+
+Derfor har vi nu
+\[
+    \text{proj}_{\vec y}(\vec x) = \inner{\frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}}{\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}} \cdot \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+\]
+
+Ifølge linearitet kan vi hive konstanter ud af første indgang, så vi får:
+\[
+    \text{proj}_{\vec y}(\vec x) = \frac{1}{\sqrt{2}} \inner{\begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}}{\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}} \cdot \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+\]
+
+Regner vi det indre produkt og gangeer de to brøker sammen, får vi:
+\[
+    \text{proj}_{\vec y}(\vec x) 
+    = \frac{1}{2} \cdot (1 \cdot 1 + 0 \cdot 2 + (-1) \cdot 3) \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+    = -1 \cdot \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix} 
+    = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix}
+\]
+
+\subsection{Projektion fra $\mathbb R^3$ til $\mathbb R^3$ ved projektionsmatrix}
+Givet
+\[
+    V = \mathbb R^3 \quad
+    \vec x = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \quad
+    \vec y = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+\]
+Find
+\[
+    \text{proj}_{\vec y}(\vec x)½
+\]
+
+\rule{\linewidth}{0.4pt}
+
+Først normaliserer vi $\vec y$:
+\[
+    \vec u = \frac{\vec y}{\|\vec y\|} = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}
+\]
+
+Så finder vi matricen ved $\mtrix P = \vec u \vec u^*$ (Da det er reele tal er $\vec u^* = \vec u^T$):
+\[
+    \mtrix P = \frac{1}{\sqrt{2}} \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix} \begin{bmatrix} 1 & 0 & -1 \end{bmatrix} = \frac{1}{2} \begin{bmatrix} 1 & 0 & -1 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{bmatrix}
+\]
+
+Nu multiplicerer vi vektoren vi vil projicere med projektionsmatricen:
+\[
+    \text{proj}_{\vec y}(\vec x) = \mtrix P \vec x 
+    = \frac{1}{2} \begin{bmatrix} 1 & 0 & -1 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} 
+    = \frac{1}{2} \begin{bmatrix} -2 \\ 0 \\ 2 \end{bmatrix}
+    = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix}
+\]
+
+\subsection{Projektions-matrice for større underrum}
+Som i forrige opgave, har man vektorrum $V$ og $W \subseteq V$ er et underrum. 
+Givet basis for $W$, $(\vec w_1, \vec w_2, \dots, \vec w_k)$, find en projektions-matrice $\mtrix P$.
+
+\rule{\linewidth}{0.4pt}
+
+Konstruer en matrice $\mtrix U$ ud af alle de ortonormale vektorer i basis for $W$ som kolonner, så $\mtrix U = [\vec u_1 \vec u_2 \dots \vec u_k]$.
+Hvis ikke den givne base allerede er ortonormale, brug Gramm-Schmidt.
+
+Nu kan projektions-matricen findes ved $\mtrix P = \mtrix U \mtrix U^*$.
+
+
+
+\subsection{Find orthonormal basis fra vilkårlig basis (Gramm-Schmidt)}
+Givet en basis for vektorrum $V$, find ortonormal basis for $V$.
+
+\[
+V = \spanop \left( 
+    \begin{pmatrix}
+    1 \\ 1 \\ 1
+    \end{pmatrix},
+    \begin{pmatrix}
+        0 \\ 1 \\ 0
+    \end{pmatrix}
+    \right)
+\]
+
+\rule{\linewidth}{0.4pt}
+
+Bemærk først at den anden vektor allerede er normal, derfor bytter vi først rundt på vektorerne.
+
+\[
+    \vec u_1 = \vec v_1 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
+\]
+
+Nu finder vi $W_2$
+
+\[
+    \vec W_2 = \vec v_2 - \inner{\vec v_2}{\vec u_1} \vec u_1
+\]
+
+\begin{align*}
+    \vec W_2 &= \begin{pmatrix}
+        1 \\ 1 \\ 1
+    \end{pmatrix}
+    - \inner{
+        \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}
+    }{
+        \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
+    }
+    \cdot \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} \\
+    &= \begin{pmatrix}
+        1 \\ 1 \\ 1
+    \end{pmatrix}
+    - (1 \cdot 0 + 1 \cdot 1 + 1 \cdot 0) \cdot \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} \\
+    &= \begin{pmatrix}
+        1 \\ 1 \\ 1
+    \end{pmatrix}
+    - 1 \cdot \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} \\
+    &= \begin{pmatrix}
+        1 \\ 0 \\ 1
+    \end{pmatrix}
+\end{align*}
+
+Nu skal vi til sidst finde $\vec u_2$ ved at normalisere $\vec W_2$:
+\[
+    \vec u_2 = \frac{\vec W_2}{\|\vec W_2\|} = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}
+\]
+
+Nu har vi fundet en ortonormal basis for $V$:
+\[
+    \left\{
+        \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
+        \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}
+    \right\}
+\]
+
+\subsection{Find en vilkårlig ortonormal basis for $\mathbb{R}^n$ eller $\mathbb{C}^n$}
+Standard-basen er en ortonormal basis for både $\mathbb{R}^n$ og $\mathbb{C}^n$, så vi kan bare tage den:
+\[
+    \left\{
+        \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix},
+        \begin{bmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{bmatrix},
+        \dots,
+        \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{bmatrix}
+    \right\}
+\]
+
+% U3.1
+\subsection{Find Hessematricen for en funktion i $\mathbb{R}^2$}
+Lad $f$ være en glat funktion med forskrift $f(x,y) = x^4 \cdot y^3$
+Angiv Hessematricen for $f$ i punktet $(1,1)$
+
+\rule{\linewidth}{0.4pt}
+
+Hessematricen er givet ved
+\[
+    H_f(x,y) = \begin{bmatrix}
+        \frac{\partial^2 f}{\partial x^2} & \frac{\partial^2 f}{\partial x \partial y} \\
+        \frac{\partial^2 f}{\partial y \partial x} & \frac{\partial^2 f}{\partial y^2}
+    \end{bmatrix}
+\]
+
+Bemærk, at for glatte funktioner gælder Clairauts sætning, så $\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}$.
+
+Først finder vi de enkelt-differentierede af funktionen:
+\begin{align*}
+    \frac{\partial f}{\partial x} &= 4x^3 \cdot y^3 \\
+    \frac{\partial f}{\partial y} &= 3x^4 \cdot y^2
+\end{align*}
+
+Nu finder vi de dobbelt-differentierede:
+\begin{align*}
+    \frac{\partial^2 f}{\partial x^2} &= 12x^2 \cdot y^3 \\
+    \frac{\partial^2 f}{\partial x \partial y} &= 12x^3 \cdot y^2 \\
+    \frac{\partial^2 f}{\partial y^2} &= 6x^4 \cdot y
+\end{align*}
+
+Vi har nu matricen
+\[
+    H_f(x,y) = \begin{bmatrix}
+        12x^2 \cdot y^3 & 12x^3 \cdot y^2 \\
+        12x^3 \cdot y^2 & 6x^4 \cdot y
+    \end{bmatrix}
+\]
+
+% U3.2
+\newpage
+\subsection{Find Jacobimatricen for en funktion $\mathbb{R}^2 \to \mathbb{R}^3$}
+Givet en funktion $f: \mathbb R^2 \to \mathbb R^3$ med forskrift:
+$$
+f(x_1,x_2) = (8x_2, 3-2x_1^2, x_1 \cdot x_2^3)
+$$
+Beregn Jacobianten $J_f$ og angiv den med evalueringspunkt $(4,1)$
+
+\rule{\linewidth}{0.4pt}
+
+Jacobianten er givet ved
+\[
+    J_f(x_1,x_2) = \begin{bmatrix}
+        \frac{\partial f_1}{\partial x_1} & \frac{\partial f_1}{\partial x_2} \\
+        \frac{\partial f_2}{\partial x_1} & \frac{\partial f_2}{\partial x_2} \\
+        \frac{\partial f_3}{\partial x_1} & \frac{\partial f_3}{\partial x_2}
+    \end{bmatrix}
+\]
+
+Først finder vi de 3 under-funktioner:
+\begin{align*}
+    f_1(x_1,x_2) &= 8x_2 \\
+    f_2(x_1,x_2) &= 3-2x_1^2 \\
+    f_3(x_1,x_2) &= x_1 \cdot x_2^3
+\end{align*}
+
+Nu differentierer vi hver under-funktion for hhv. $x_1$ og $x_2$:
+\begin{align*}
+    \frac{\partial f_1}{\partial x_1} &= 0 & \frac{\partial f_1}{\partial x_2} &= 8 \\
+    \frac{\partial f_2}{\partial x_1} &= -4x_1 & \frac{\partial f_2}{\partial x_2} &= 0 \\
+    \frac{\partial f_3}{\partial x_1} &= x_2^3 & \frac{\partial f_3}{\partial x_2} &= 3x_1 \cdot x_2^2
+\end{align*}
+
+Vi har nu vores matrice
+
+\[
+    J_f(x_1,x_2) = \begin{bmatrix}
+        0 & 8 \\
+        -4x_1 & 0 \\
+        x_2^3 & 3x_1 \cdot x_2^2
+    \end{bmatrix}
+\]
+
+Nu evaluerer vi den i punktet $(4,1)$:
+\[
+    J_f(4,1) = \begin{bmatrix}
+        0 & 8 \\
+        -16 & 0 \\
+        1 & 12
+    \end{bmatrix}
+\]
+
+% U 3.3
+\subsection{Find skalarprodukt}
+(AKA indre produkt, AKA dot produkt)
+
+Lad $v_1 = (7,7,-2,0)$ og $v_2=(-1,2,5,12)$ være to vektorer i $\mathbb R^4$.
+Angiv skalarproduktet af de to vektorer $<v_1,v_2>$
+
+\rule{\linewidth}{0.4pt}
+
+Skalarproduktet er givet ved
+\[
+    <v_1,v_2> = 7 \cdot (-1) + 7 \cdot 2 + (-2) \cdot 5 + 0 \cdot 12 = -7 + 14 - 10 + 0 = -3
+\]
+
+% U 3.4
+\subsection{Find ortogonal vektor på vektor i $\mathbb C^3$}
+Lad $\vec v = (9 i, -9 i, 4)$ være en vektor i $\mathbb C^3$
+Angiv en egentlig vektor $\vec w$ som er ortogonal på $\vec v$. (Egentlig vektor betyder $\ne \vec 0$)
+
+\rule{\linewidth}{0.4pt}
+
+Vi kan finde en vektor $\vec w$ ved at løse ligningen $<\vec v,\vec w> = 0$. Husk at med komplekse vektorer er $\inner{\vec v}{\vec w} = \overline{\vec v} \cdot \vec w$.
+
+Vi skal derfor løse ligningen:
+\begin{align*}
+    \overline{(9 i, -9 i, 4)} \cdot (w_1, w_2, w_3) = 0 \\
+    \implies -9i \cdot w_1 + 9i \cdot w_2 + 4 \cdot w_3 = 0
+\end{align*}
+
+her kan vi hurtigt se at $(1,1,0)$ er en løsning, da $-9i \cdot 1 + 9i \cdot 1 + 4 \cdot 0 = 0$.
+
+% U 3.5
+\subsection{Ligger vektor i det ortogonale komplement?}
+Lad $\vec v= (5,3,1)$ være en vektor i $\mathbb R^3$
+Ligger vektor $(1,1,-8)$ i det ortogonale komplement til $\spanop(\vec v)$?
+
+\rule{\linewidth}{0.4pt}
+
+Hvis en vektor $\vec w$ ligger i det ortogonale komplement til $\spanop(\vec v)$, så er $<\vec v, \vec w> = 0$. Vi tjekker derfor om det er tilfældet:
+\[
+    <(5,3,1), (1,1,-8)> = 5 \cdot 1 + 3 \cdot 1 + 1 \cdot (-8) = 0
+\]
+
+Derfor ligger vektoren i det ortogonale komplement.
+
+% U 3.6
+\subsection{Er en matrice symmetrisk?}
+\rule{\linewidth}{0.4pt}
+For at en matrice $A$ er symmetrisk, skal den være kvadratisk og (for $\mathbb{R}^3$) være af formen:
+\[
+\begin{bmatrix}
+x & a & b \\
+a & y & c \\
+b & c & z
+\end{bmatrix}
+\]
+
+Her skal alle felter med samme bogstav være ens, felter med forskellige bogstaver må være forskellige eller ens.
+
+% U 3.7
+\subsection{Find normen af en vektor}
+Lad $\vec v_1=(4,1)$ og $\vec v_2=(5,5)$ være to vektorer i $\mathbb R^2$ med det sædvanlige indre produkt.
+Find $||\vec v_1||$ og $||\vec v_1-2\vec v_2||$
+
+\rule{\linewidth}{0.4pt}
+
+Normen af en vektor $\vec v$ er givet ved $||\vec v|| = \sqrt{<\vec v, \vec v>}$.
+
+\[
+    ||\vec v_1|| = \sqrt{4^2 + 1^2} = \sqrt{17}
+\]
+
+\[
+    ||\vec v_1 - 2\vec v_2|| = ||(4,1) - 2(5,5)|| = ||(4,1) - (10,10)|| = ||(-6,-9)|| = \sqrt{(-6)^2 + (-9)^2} = \sqrt{117}
+\]
+
+% U 3.8
+\subsection{Adjunger en matrice}
+Givet matricen $\mtrix B \in M_n(\mathbb C)$ som:
+$$\begin{bmatrix}
+7 & i & 4 \\
+7+3i & 0 & 10-5i \\
+0 & -7 & 5i
+\end{bmatrix}$$
+
+Find den adjungerede matrix $\mtrix B^*$
+
+\rule{\linewidth}{0.4pt}
+
+Den skal transponeres og hver indgang skal konjugeres. Vi får derfor:
+\[
+    B^* = \begin{bmatrix}
+        7 & i & 4 \\
+        7+3i & 0 & 10-5i \\
+        0 & -7 & 5i
+    \end{bmatrix}^* = \begin{bmatrix}
+        7 & -i & 4 \\
+        7-3i & 0 & 10+5i \\
+        0 & -7 & -5i
+    \end{bmatrix}^T = \begin{bmatrix}
+        7 & 7-3i & 0 \\
+        -i & 0 & -7 \\
+        4 & 10+5i & -5i
+    \end{bmatrix}
+\]
+
+% U 3.9
+\newpage
+\subsection{Find et $L^2$ indre produkt}
+Givet vektorrum $P_4[-1,1]$ bestående af polynomier af grad højst 4 defineret på intervallet $[-1,1]$, med et $L^2$-indre produkt.
+Angiv det indre produkt for:
+$$
+<8x, 4x^3+6x^4>
+$$
+
+\rule{\linewidth}{0.4pt}
+
+$L^2$-indre produktet er givet ved
+\[
+    \inner{f}{g}_{L^2} = \int_{a}^{b} f(x) \cdot \overline{g(x)} \, dx
+\]
+
+Her er alle koefficeitner reele, så konjugeringen gør ingenting, og vi får derfor:
+\[
+    \inner{8x}{4x^3+6x^4}_{L^2} = \int_{-1}^{1} 8x \cdot (4x^3 + 6x^4) \dd x 
+    = \int_{-1}^{1} (32x^4 + 48x^5) \dd x
+\]
+
+Bemærk ved symmetriske intervaller, at integraler af ulige funktioner er 0, så vi kan droppe $48x^5$-leddet.
+Ligeledes er integraler af lige funktioner over symmetriske intervaller det dobbelte af integralet over det halve interval, så vi får:
+\[
+    \int_{-1}^{1} (32x^4 + 48x^5) \dd x
+    = 2 \int_{0}^{1} 32x^4 \dd x 
+    = 64 \int_{0}^{1} x^4 \dd x 
+    = 64 \cdot \frac{1}{5} = \frac{64}{5}
+\]
+
+% U 3.10 skipped
+
+
+\subsection{Find det ortogonale komplement til et vektorsæt i $\mathbb R^2$}
+Givet $W \subseteq \mathbb R^4$ defineret ved
+\[
+    W = \spanop_{\mathbb R} \left\{
+        \begin{bmatrix} 1 \\ 1 \\ 1 \\ 0 \end{bmatrix},
+        \begin{bmatrix} 0 \\ 1 \\ 1 \\ 1 \end{bmatrix}
+    \right\}
+\]
+Find $W^\perp$
+
+\bemærkBig{
+    Hvis det ikke er givet at vektorerne er en base (er lineært uafhængige), så skal man først finde en basis.
+}
+
+\rule{\linewidth}{0.4pt}
+
+Da hver vektor i $W$ har en ingang der er $\ne 0$ hvor den anden vektor har 0, så er de lineært uafhængige, og dermed er de en basis for $W$.
+
+Vi konstruerer nu matricen $A$ ud af vektorene i basen for $W$:
+\[
+A = \begin{bmatrix}
+    1 & 0 \\
+    1 & 1 \\
+    1 & 1 \\ 
+    0 & 1 
+\end{bmatrix}
+\]
+
+Vi tager nu den konjugat transponerede af den:
+\[
+    A^* = \begin{bmatrix}
+    1 & 1 & 1 & 0 \\
+    0 & 1 & 1 & 1
+\end{bmatrix}
+\]
+
+Nu række-reducerer vi den:
+\[
+\begin{bmatrix}
+    1 & 1 & 1 & 0 \\
+    0 & 1 & 1 & 1
+\end{bmatrix}
+\xrightarrow{\text{rref}}
+\begin{bmatrix}
+    1 & 0 & 0 & -1 \\
+    0 & 1 & 1 & 1
+\end{bmatrix}
+\]
+
+Nu finder vi kernen. Vi kan starte med at sætte at give de sidste 2 indgange i vektoren $x$ variabler, og så løse for de første 2 indgange:
+\begin{align*}
+    x_4 &= t_1 \\
+    x_3 &= t_2 \\
+    x_2 + x_3 + x_4 = 0 \implies x_2 &= -t_1 - t_2 \\
+    x_1 - x_4 = 0 \implies x_1 &= t_1
+\end{align*}
+
+Nu har vi:
+\[
+    \ker(A^*) = 
+    \begin{bmatrix}
+        x_1 \\ x_2 \\ x_3 \\ x_4
+    \end{bmatrix}
+    = t_1 \begin{bmatrix}
+        1 \\ -1 \\ 0 \\ 1
+    \end{bmatrix} + t_2 \begin{bmatrix}
+        0 \\ -1 \\ 1 \\ 0
+    \end{bmatrix}
+\]
+
+Dermed er det ortogonale komplement givet ved
+\[
+    W^\perp = \spanop_{\mathbb R} \left\{
+        \begin{bmatrix}
+            1 \\ -1 \\ 0 \\ 1
+        \end{bmatrix},
+        \begin{bmatrix}
+            0 \\ -1 \\ 1 \\ 0
+        \end{bmatrix}
+    \right\}
+\]
+
+\subsection{Find ortonormal basis fra unitær eller ortogonal matrix}
+Givet en unitær matrice $U_{n \times n} \in M_n(\mathbb C)$, find en ortonormal basis for $\mathbb C^n$.
+
+\rule{\linewidth}{0.4pt}
+
+Unitre matricer består af ortonormale søjler, derfor vil basen af søjler være en ortonormal basis for $\mathbb C^n$.
+
+\bemærkBig{
+    Det samme gælder for ortogonale matricer i $\mathbb R^n$. (De består af ortonormale søjler, selv om de hedder ortogonal-matricer)
+}
+
+\subsection{Vis at 2 vektorer er ortogonale på hinanden}
+Vis at $\vec v_1, \vec v_2 \in \mathbb R^4$ er ortogonale på hinanden, hvor
+\[
+    \vec v_1 = \begin{bmatrix} 2 & 0 & 2 & 1 \end{bmatrix}^T \quad
+    \vec v_2 = \begin{bmatrix} -2 & 1 & 2 & 0 \end{bmatrix}^T
+\]
+
+\rule{\linewidth}{0.4pt}
+
+For at vise at 2 vektorer er ortogonale på hinaden, skal vi vise at deres indre produkt er 0. Vi beregner derfor det indre produkt:
+\begin{align*}
+    \inner{\vec v_1}{\vec v_2} &= \vec v_1^* \vec v_2 \\
+    &= \begin{bmatrix} 2 & 0 & 2 & 1 \end{bmatrix} \begin{bmatrix} -2 \\ 1 \\ 2 \\ 0 \end{bmatrix} \\
+    &= 2 \cdot (-2) + 0 \cdot 1 + 2 \cdot 2 + 1 \cdot 0 = -4 + 0 + 4 + 0 = 0
+\end{align*}
+
+Hermed er de ortogonale på hinanden.
+
+\subsection{Udregn projektionen af en vektor på en anden vektor}
+Find projektionen af $\vec v_3$ på underrumet udspændt af $\vec v_1$, hvor
+\[
+    \vec v_1 = \begin{bmatrix} 2 & 0 & 2 & 1 \end{bmatrix}^T \quad
+    \vec v_3 = \begin{bmatrix} 1 & 1 & 1 & 1 \end{bmatrix}^T
+\]
+
+\rule{\linewidth}{0.4pt}
+
+Først normaliserer vi vektoren vi projicerer på $\vec v_1$:
+\begin{align*}
+    ||\vec v_1|| = \sqrt{2^2 + 0^2 + 2^2 + 1^2} = \sqrt{9} = 3 \\
+    \vec u_1 = \frac{\vec v_1}{||\vec v_1||} = \frac{1}{3} \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix}
+\end{align*}
+
+Nu bruger vi formlen for projektion:
+\begin{align*}
+    \text{proj}_{\vec v_1}(\vec v_3) &= \inner{\vec v_3}{\vec u_1} \vec u_1
+    = \inner{\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}}{\frac{1}{3} \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix}} \cdot \frac{1}{3} \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix} \\
+\end{align*}
+
+Vi bruger reglen om Konjugat-symmetri ($ \inner{u}{v} = \overline{\inner{v}{u}} $) til at hive konstanter ud af det indre produkt\footnote{Reglen om linearitet tillader man hiver konstanter ud af første indgang}, så vi får:
+\begin{align*}
+    \text{proj}_{\vec v_1}(\vec v_3) &= \frac{1}{3} \inner{\begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix}}{\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}} \cdot \frac{1}{3} \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix} \\
+    &= \frac{1}{9} (2 \cdot 1 + 0 \cdot 1 + 2 \cdot 1 + 1 \cdot 1) \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix} \\
+    &= \frac{5}{9} \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix}
+\end{align*}
+
+\subsection{Angiv en ortonormal basis for vektorer i $\mathbb R^4$}
+\hiddensubsection{(Gramm-Schmidt)}
+Givet vektorerne, find en ortonormal base
+\[
+    \vec v_1 = \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix}, \quad
+    \vec v_2 = \begin{bmatrix} -2 \\ 1 \\ 2 \\ 0 \end{bmatrix}
+    \vec v_3 = \begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}
+\]
+
+\rule{\linewidth}{0.4pt}
+
+Først, bemærk at $\vec v_1$ og $\vec v_2$ er ortogonale på hinanden. Det kan nemt ses ved at de begge har en indgang der er $\ne 0$ hvor den anden vektor har 0, og dermed er de lineært uafhængige.
+Det giver derfor god mening at bruge dem som de første 2, derfor gør vi det i rækkefølge.
+
+\bemærkBig{
+    Det er en rigtigt god idé at vurdere om nogen allerede er ortogonale, da det reducerer arbejdet markant.
+}
+
+Så starter vi bare med Gramm-Schmidt processen.
+\begin{align*}
+    w_1 &= \vec v_1 = \begin{bmatrix} 2 & 0 & 2 & 1 \end{bmatrix}^T
+    \qquad ||w_1|| = \sqrt{2^2 + 0^2 + 2^2 + 1^2} = \sqrt{9} = 3 \\
+    \qquad u_1 &= \frac{w_1}{||w_1||} = \frac{1}{3} \begin{bmatrix} 2 & 0 & 2 & 1 \end{bmatrix}^T \\
+    \\
+    \inner{v_2}{u_1} &= 0 \text{ (Vi ved allerede de er ortogonale)} \\
+    w_2 &= \vec v_2 - \inner{\vec v_2}{u_1} u_1 = \vec v_2 = \begin{bmatrix} -2 & 1 & 2 & 0 \end{bmatrix}^T
+    \qquad ||w_2|| = \sqrt{(-2)^2 + 1^2 + 2^2 + 0^2} = \sqrt{9} = 3 \\
+    u_2 &= \frac{w_2}{||w_2||} = \frac{1}{3} \begin{bmatrix} -2 & 1 & 2 & 0 \end{bmatrix}^T \\
+    \\
+    \inner{v_3}{u_1} &= \inner{\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}}{\frac{1}{3} \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix}}
+    = \frac{1}{3} (2 \cdot 1 + 0 \cdot 1 + 2 \cdot 1 + 1 \cdot 1) = \frac{5}{3} \\
+    \inner{v_3}{u_2} &= \inner{\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}}{\frac{1}{3} \begin{bmatrix} -2 \\ 1 \\ 2 \\ 0 \end{bmatrix}}
+    = \frac{1}{3} (-2 \cdot 1 + 1 \cdot 1 + 2 \cdot 1 + 0 \cdot 1) = \frac{1}{3} \\
+    w_3 &= \vec v_3 - \inner{\vec v_3}{u_1} u_1 - \inner{\vec v_3}{u_2} u_2 \\
+    &= \begin{bmatrix} 1 & 1 & 1 & 1 \end{bmatrix}^T - \frac{5}{3} \cdot \frac{1}{3} \begin{bmatrix} 2 & 0 & 2 & 1 \end{bmatrix}^T - \frac{1}{3} \cdot \frac{1}{3} \begin{bmatrix} -2 & 1 & 2 & 0 \end{bmatrix}^T \\
+    &= \begin{bmatrix} 1 & 1 & 1 & 1 \end{bmatrix}^T - \frac{5}{9} \begin{bmatrix} 2 & 0 & 2 & 1 \end{bmatrix}^T - \frac{1}{9} \begin{bmatrix} -2 & 1 & 2 & 0 \end{bmatrix}^T \\
+    &= \begin{bmatrix}
+        \frac99 - \frac{10}{9} + \frac{2}{9} \\
+        \frac99 - 0 - \frac{1}{9} \\
+        \frac99 - \frac{10}{9} - \frac{2}{9} \\
+        \frac99 - \frac{5}{9} - 0 
+    \end{bmatrix}
+    = \begin{bmatrix}
+        \frac{1}{9} \\[0.1cm]
+        \frac{8}{9} \\[0.1cm]
+        -\frac{3}{9} \\[0.1cm]
+        \frac{4}{9}
+    \end{bmatrix} \\
+    ||w_3|| &= \sqrt{\left(\frac{1}{9}\right)^2 + \left(\frac{8}{9}\right)^2 + \left(-\frac{3}{9}\right)^2 + \left(\frac{4}{9}\right)^2} = \sqrt{\frac{90}{81}} = \sqrt{\frac{10}{9}} = \frac{\sqrt{10}}{3} \\
+    u_3 &= \frac{w_3}{||w_3||} = \frac{3}{\sqrt{10}} \cdot \frac{1}{9}
+    \begin{bmatrix}
+        1 \\ 8 \\ -3 \\ 4
+    \end{bmatrix}
+    = \frac{1}{3\sqrt{10}} \begin{bmatrix}
+        1 \\ 8 \\ -3 \\ 4
+    \end{bmatrix}
+\end{align*}
+
+Vi har nu (Endeligt) fundet en ortonormal basis for de 3 vektorer:
+\[
+    \left\{
+        \frac{1}{3} \begin{bmatrix} 2 \\ 0 \\ 2 \\ 1 \end{bmatrix},
+        \frac{1}{3} \begin{bmatrix} -2 \\ 1 \\ 2 \\ 0 \end{bmatrix},
+        \frac{1}{3\sqrt{10}} \begin{bmatrix} 1 \\ 8 \\ -3 \\ 4 \end{bmatrix}
+    \right\}
+\]
+
+\subsection{Find basisskifte-matrice for kvadratisk form}
+
+Givet den kvardatisk form $q: \mathbb R^2 \to \mathbb R$ defineret ved
+\[
+    q(x,y) = -4xy + 3y^2 - 4x + 2y + 2
+\]
+Find en ortogonal basis-skifte matrice $Q$ så den kvadratisk form kan redcueres til:
+\[
+    q(\hat x, \hat y) = a(\hat x - b)^2 + c(\hat y - d)^2
+\]
+
+Hvor
+\[
+    \begin{bmatrix}
+        \hat x \\ \hat y
+    \end{bmatrix}
+    = Q^T \cdot
+    \begin{bmatrix}
+        x \\ y
+    \end{bmatrix}
+\]
+
+\rule{\linewidth}{0.4pt}
+
+Først finder vi den symmetriske matrix $A$ for den kvadratiske form $q$.
+Det gøres ved at finde koefficienterne for $x^2$, $y^2$ og $xy$-leddene, og så sætte dem ind i matricen på følgende måde:
+\[
+    ax^2 + bx^2 + cxy \implies A =
+    \begin{bmatrix}
+        a & \frac{c}{2} \\
+        \frac{c}{2} & b
+    \end{bmatrix}
+\]
+
+
+
+\[
+    A = \begin{bmatrix}
+        0 & -2 \\
+        -2 & 3
+    \end{bmatrix}
+\]

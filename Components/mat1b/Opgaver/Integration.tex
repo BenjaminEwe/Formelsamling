@@ -1,0 +1,302 @@
+\section{Integration}
+
+\subsection{Lav en parametrisering fra en sætbygger, og find arealkorrigerende faktor}
+\hiddensubsection{(Venstresum, Højresum)}
+Givet området $A = \{(x_1,x_2) \in \mathbb R^2 | x_1^2 + x_2^2 \le 4 \land x_2 \ge 0\}$, find en parametrisering $\vec r(u,v)$ for $A$.
+
+\rule{\textwidth}{0.4pt}
+
+Bemærk at dette er en halvcirkel med radius 2, så det er oplagt at bruge polære koordinater til at lave en parametrisering. 
+
+Hvis vi siger at $x_1$ er første-akse, og $x_2$ er anden-akse, så betyder det at havlcirklen har en radius i $[0,2]$, og at vinklen ligger i $[0,\pi]$.
+Derfor kan vi lave følgende parametrisering:
+\[
+    \vec s(r,\theta) = \begin{bmatrix} r \cdot \cos(\theta) \\ r \cdot \sin(\theta) \end{bmatrix}
+    \qquad r \in [0,2], \theta \in [0,\pi]
+\]
+
+Når vi arbejder med parametrisering til polære koordinater, er den arealkorrigerende faktor \textbf{altid} $r$.
+
+\subsection{Find arealet under kurve på interval med Riemann-sum}
+Find arealet under kurven $f(x) = x^2$ på intervallet $[0,1]$.
+
+\rule{\textwidth}{0.4pt}
+
+Hvis vi kan finde en venstre-sum og højre-sum, som når $n \to \infty$ konvergerer til det samme tal, så har vi fundet arealet under kurven.
+
+Vi opdeler $x$-aksen i $n$ lige brede delintervaller, med bredde $\Delta x$.
+
+Vi bruger formlen for venstresumme:
+\[
+    \text{VenstreSum} = f(0) \cdot \Delta x + f(1/n) \cdot \Delta x + f(2/n) \cdot \Delta x + \dots + f((n-1)/n) \cdot \Delta x
+\]
+
+Når vi bruger funktionen $f(x) = x^2$, så kan vi omskrive det til:
+\begin{align*}
+    \text{VenstreSum} &= 0^2 \cdot \Delta x + (1/n)^2 \cdot \Delta x + (2/n)^2 \cdot \Delta x + \dots + ((n-1)/n)^2 \cdot \Delta x \\
+    &= \Delta x \cdot ((1/n)^2 + (2/n)^2 + \dots + ((n-1)/n)^2) \\
+    &= \frac{1}{n} \cdot ((1/n)^2 + (2/n)^2 + \dots + ((n-1)/n)^2) \\
+    &= \frac{1}{n^3} \cdot (1^2 + 2^2 + \dots + (n-1)^2) \\
+    &= \frac{1}{n^3} \cdot \frac{(n-1)n(2n-1)}{6} \\
+    &= \frac{(n-1)(2n-1)}{6n^2}
+    = \frac{2n^2 - 3n + 1}{6n^2} \\
+    &= \frac{1}{3} - \frac{1}{2n} + \frac{1}{6n^2}
+\end{align*}
+
+Her kan det ses at som $n \to \infty$, så konvergerer venstresummen mod $\frac{1}{3}$.
+
+\bemærk{
+    Hvis funktionen er integrable vil venstre og høre give det samme.
+}
+
+Nu prøver vi højresummen:
+\[
+    \text{HøjreSum} = f(1/n) \cdot \Delta x + f(2/n) \cdot \Delta x + \dots + f((n-1)/n) \cdot \Delta x + f(1) \cdot \Delta x
+\]
+
+Vi skriver ligsom før:
+\begin{align*}
+    \text{HøjreSum} &= (1/n)^2 \cdot \Delta x + (2/n)^2 \cdot \Delta x + \dots + ((n-1)/n)^2 \cdot \Delta x + 1^2 \cdot \Delta x \\
+    &= \Delta x \cdot ((1/n)^2 + (2/n)^2 + \dots + ((n-1)/n)^2 + 1) \\
+    &= \frac{1}{n} \cdot ((1/n)^2 + (2/n)^2 + \dots + ((n-1)/n)^2 + 1) \\
+    &= \frac{1}{n^3} \cdot (1^2 + 2^2 + \dots + (n-1)^2) + \frac{1}{n} \\
+    &= \frac{(n-1)n(2n-1)}{6n^3} + \frac{1}{n} 
+    = \frac{(n-1)(2n-1)}{6n^2} + \frac{1}{n}
+    = \frac{2n^2 - 3n + 1}{6n^2} + \frac{1}{n} \\
+    &= \frac{1}{3} - \frac{1}{2n} + \frac{1}{6n^2} + \frac{1}{n}
+    = \frac{1}{3} + \frac{1}{2n} + \frac{1}{6n^2}
+\end{align*}
+
+Her ser vi igen at som $n \to \infty$, så konvergerer højresummen mod $\frac{1}{3}$.
+
+Arealet under graden er $\frac{1}{3}$.
+
+\subsection{Uegentligt integrale i $\mathbb{R}$}
+
+Givet funktionen $f(x) = \frac{1}{x^2}$, find $\int_1^\infty f(x) \dd x$.
+
+\rule{\textwidth}{0.4pt}
+
+Da det ikke er et begrænset interval kan vi ikke bruge interval. I stedet bruger vi $\lim$.
+
+\begin{align*}
+    \int_1^\infty \frac{1}{x^2} \dd x &= \lim_{t \to \infty} \int_1^t \frac{1}{x^2} \dd x \\
+    &= \lim_{t \to \infty} \int_1^t x^{-2} \dd x \\
+    &= \lim_{t \to \infty} \left[ -x^{-1} \right]_1^t \\
+    &= \lim_{t \to \infty} (-t^{-1} + 1) = 1
+\end{align*}
+
+\subsection{Uegentligt integrale i $\mathbb{R}$}
+
+Givet funktionen $f(x) = \frac{1}{x^2}$, find $\int_0^1 f(x) \dd x$.
+
+\rule{\textwidth}{0.4pt}
+
+\begin{align*}
+    \int_0^1 \frac{1}{x^2} \dd x &= \int_a^1 \frac{1}{x^2} \dd x \\
+    &= \int_a^1 x^{-2} \dd x \\
+    &= \left[ -x^{-1} \right]_a^1 \\
+    &= -1 + \frac{1}{a} \to \infty \text{ når } a \to 0
+\end{align*}
+
+\subsection{Riemann integralet af funktioner af 2 variabler}
+Find integralet
+\[
+    \int_0^{\pi/2} \int_0^1 x^2 \cos y \dd x \dd y
+\]
+
+\rule{\textwidth}{0.4pt}
+
+\begin{align*}
+    \int_0^{\pi/2} \int_0^1 x^2 \cos y \dd x \dd y
+    &= \int_0^{\pi/2} \left( \int_0^1 x^2 \cos y \dd x \right) \dd y \\
+    &= \int_0^{\pi/2} \left( \cos y \int_0^1 x^2 \dd x \right) \dd y \\
+    &= \int_0^{\pi/2} \left( \cos y \cdot \frac{1}{3} \right) \dd y \\
+    &= \frac{1}{3} \int_0^{\pi/2} \cos y \dd y \\
+    &= \frac{1}{3} \left[ \sin y \right]_0^{\pi/2} \\
+    &= \frac{1}{3} (1 - 0) = \frac{1}{3}
+\end{align*}
+
+\subsection{Dobbelt-integrale med byt af integrationsrækkefølge}
+Løs ligningen
+\[
+    \int_0^{2\pi} \int_0^1 e^{x^2} \sin y + e^x \dd x \dd y
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Det er ikke muligt at løse integralet som skrevet, så vi bytter på rækkefølgen:
+\begin{align*}
+    \int_o^1 \int_0^{2\pi} e^{x^2} \sin y + e^x \dd y \dd x
+    &= \int_0^1 \left( \int_0^{2\pi} e^{x^2} \sin y + e^x \dd y \right) \dd x \\
+    &= \int_0^1 \left( e^{x^2} \int_0^{2\pi} \sin y \dd y + e^x \int_0^{2\pi} 1 \dd y \right) \dd x \\
+    &= \int_0^1 \left( e^{x^2} \cdot 0 + e^x \cdot 2\pi \right) \dd x \\
+    &= 2\pi \int_0^1 e^x \dd x \\
+    &= 2\pi \left[ e^x \right]_0^1 = 2\pi (e - 1)
+\end{align*}
+
+\subsection{Stamfunktion ved Partiel integration}
+Løs ligningen
+\[
+\int x \cos x \dd x
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi bruger formlen for partiel integration:
+\[
+    f(x) g(x) \dd x = F(x) g(x) - \int F(x) g'(x) \dd x
+\]
+
+Da $x$ er nem at tager vi den som $g(x)$, og $\cos x$ som $f(x)$.
+
+Vi finder de nødvendige funktioner:
+\begin{align*}
+    f(x) &= \cos x \\
+    F(x) &= \sin x \\
+    g(x) &= x \\
+    g'(x) &= 1
+\end{align*}
+
+Konstruerer det partielle integral:
+\begin{align*}
+    \int x \cos x \dd x
+    &= \sin x \cdot x - \int \sin x \cdot 1 \dd x \\
+    &= x \sin x + \cos x + C
+\end{align*}
+
+\subsection{Stamfunktion ved Partiel integration 2 gange}
+Løs ligningen
+\[
+    \int x^2 e^x \dd x
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi vælger $g(x) = x^2$ og $f(x) = e^x$.
+
+Vi finder de nødvendige funktioner:
+\begin{align*}
+    f(x) &= e^x \\
+    F(x) &= e^x \\
+    g(x) &= x^2 \\
+    g'(x) &= 2x
+\end{align*}
+
+Konstruerer det partielle integral:
+\begin{align*}
+    \int x^2 e^x \dd x
+    &= e^x \cdot x^2 - \int e^x \cdot 2x \dd x \\
+    &= e^x x^2 - 2 \int x e^x \dd x
+\end{align*}
+
+Nu kan vi se at vi igen har et integrale med 2 komposanter, så vi bruger partiel integration igen på $\int x e^x \dd x$.
+
+Vi vælger $g_2(x) = x$ og $f_2(x) = e^x$.
+
+Vi finder de nødvendige funktioner:
+\begin{align*}
+    f_2(x) &= e^x \\
+    F_2(x) &= e^x \\
+    g_2(x) &= x \\
+    g_2'(x) &= 1
+\end{align*}
+
+Konstruerer det partielle integral:
+\begin{align*}
+    \int x e^x \dd x
+    &= e^x \cdot x - \int e^x \cdot 1 \dd x \\
+    &= x e^x - e^x
+\end{align*}
+
+Sætter det ind i det første integral:
+\begin{align*}
+    e^x x^2 - 2 \int x e^x \dd x
+    &= e^x x^2 - 2 (x e^x - e^x) \\
+    &= e^x x^2 - 2x e^x + 2e^x \\
+    &= e^x (x^2 - 2x + 2)
+\end{align*}
+
+\subsection{Integration ved substitution}
+Løs ligningen
+\[
+    \int \frac{x}{(2x^2 + 3)^3} \dd x
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi gætter på at den indre er $2x^2 + 3$, så vi vælger $u = 2x^2 + 3$.
+
+Nu differentiere vi $u$ for at finde $\frac{du}{dx}$:
+$$
+\frac{du}{dx} = 4x \implies du = 4x \, dx
+$$
+
+Vi omskriver integralet ved at bytte $2x^2 + 3$ med $u$ og $4x \, dx$ med $du$:
+$$
+\int \frac{x}{(2x^2 + 3)^3} \dd x = \int \frac{1}{u^3} \cdot \frac{1}{4} \dd u = \frac{1}{4} \int u^{-3} \dd u
+$$
+
+Nu kan vi integrere:
+$$
+\frac{1}{4} \int u^{-3} \dd u = \frac{1}{4} \left[ -\frac{1}{2} u^{-2} \right] = -\frac{1}{8} u^{-2}
+$$
+
+Til sidst substituerer vi tilbage $u = 2x^2 + 3$:
+$$
+-\frac{1}{8} (2x^2 + 3)^{-2} = -\frac{1}{8(2x^2 + 3)^2}
+$$
+
+\subsection{Udvid en følge}
+
+Udvid følgen til 4 første termer:
+\[
+    (n^2)_{n=1}^\infty
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Følgen er givet ved $a_n = n^2$. Derfor er de første 4 termer:
+\begin{align*}
+    a_1 &= 1^2 = 1 \qquad
+    a_2 &= 2^2 = 4 \qquad
+    a_3 &= 3^2 = 9 \qquad
+    a_4 &= 4^2 = 16
+\end{align*}
+
+\subsection{Kovergerer følgen?}
+Kovergerer følgen:
+\[
+    ((-1)^n)_{n=1}^\infty
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Følgen er givet ved $a_n = (-1)^n$. Derfor er de første 4 termer:
+\begin{align*}
+    a_1 &= (-1)^1 = -1 \qquad
+    a_2 &= (-1)^2 = 1 \qquad
+    a_3 &= (-1)^3 = -1 \qquad
+    a_4 &= (-1)^4 = 1
+\end{align*}
+
+Det kan ses at følgen skifter mellem $-1$ og $1$, så den konvergerer ikke.
+
+\subsection{Kovergerer følgen?}
+Kovergerer følgen:
+\[
+    \left( \frac{1}{n} \right)_{n=1}^\infty
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Følgen er givet ved $a_n = \frac{1}{n}$. Derfor er de første 4 termer:
+\begin{align*}
+    a_1 &= \frac{1}{1} \qquad
+    a_2 &= \frac{1}{2} \qquad
+    a_3 &= \frac{1}{3} \qquad
+    a_4 &= \frac{1}{4}
+\end{align*}
+
+Vi kan se at som $n \to \infty$, så konvergerer følgen mod $0$.
+

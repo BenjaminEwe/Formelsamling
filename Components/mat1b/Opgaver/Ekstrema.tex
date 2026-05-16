@@ -1,0 +1,384 @@
+\section{Ekstrema}
+
+% Ex 1b
+\subsection{Find alle stationære punkter for en funktion}
+Find alle statinære punkter for funktionen $f$
+\[
+    f(x_1,x_2) = x_1^2 + 2 x_1 x_2 - 5 x_2^2 + 14x_2
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Først skal vi finde gradienten $\nabla f(x_1,x_2)$, da de stationære punkter findes hvor $\nabla f(x_1,x_2) = 0$.
+
+\begin{align*}
+    \frac{\partial f}{\partial x_1} &= 2x_1 + 2x_2 \\
+    \frac{\partial f}{\partial x_2} &= 2x_1 - 10x_2 + 14
+\end{align*}
+
+\[
+\nabla f(x_1,x_2) = \begin{bmatrix}
+2x_1 + 2x_2 \\ 2x_1 - 10x_2 + 14
+\end{bmatrix}
+\]
+
+Nu skal vi sætte $\nabla f(x_1,x_2) = 0$ og løse det resulterende ligningssystem:
+\begin{align*}
+    2x_1 + 2x_2 &= 0 \\
+    2x_1 - 10x_2 + 14 &= 0
+\end{align*}
+Løsning af det første ligning giver $x_1 = -x_2$. Indsættelse i det andet ligning giver:
+\begin{align*}
+    2(-x_2) - 10x_2 + 14 &= 0 \\
+    -2x_2 - 10x_2 + 14 &= 0 \\
+    -12x_2 + 14 &= 0 \\
+    x_2 &= \frac{14}{12} = \frac{7}{6}
+\end{align*}
+Indsættelse af $x_2$ i $x_1 = -x_2$ giver:
+\begin{align*}
+    x_1 &= -\frac{7}{6}
+\end{align*}
+
+Vi har nu det eneste stationære punkt:
+\[
+    \left(-\frac{7}{6}, \frac{7}{6}\right)
+\]
+
+
+\subsection{Bestem lokale ekstrema for en funktion, og bestem type}
+\hiddensubsection{(Bestem type af statinært punkt)}
+Find lokale ekstrema for funktionen $f$
+\[
+    f(x_1,x_2) = x_1^2 + 2 x_1 x_2 - 5 x_2^2 + 14x_2
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Først finder vi de stationære punkter som i forrige opgave.
+\[
+    \left(-\frac{7}{6}, \frac{7}{6}\right)
+\]
+
+Nu skal vi finde Hesse-matricen for funktionen $f$:
+\[
+H_f(x_1,x_2) = \begin{bmatrix}
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2}
+\end{bmatrix}
+\]
+
+Vi har allerede de første afledte, så vi kan finde de anden afledte:
+\begin{align*}
+    \frac{\partial^2 f}{\partial x_1^2} &= 2 \\
+    \frac{\partial^2 f}{\partial x_1 \partial x_2} &= 2 \\
+    \frac{\partial^2 f}{\partial x_2^2} &= -10
+\end{align*}
+
+Derfor har vi Hesse-matricen:
+\[
+H_f(x_1,x_2) = \begin{bmatrix}
+2 & 2 \\
+2 & -10
+\end{bmatrix}
+\]
+
+Bemærk at den ikke afhænger af $x_1$ og $x_2$.
+
+Vi gør brug af \emph{Sylvesters kriterie}, og finder determinanten af matricen, og alle "Upper left submatricer" (her blot $H_{11}$):
+\begin{align*}
+    \det(H_f) &= (2)(-10) - (2)(2) = -24 \\
+    H_{11} &= 2
+\end{align*}
+
+\begin{itemize}
+    \item Alle determinanter er positive $\implies$ strengt lokalt minimum
+    \item Determinanterne skifter mellem positiv og negativ $\implies$ saddelpunkt
+    \item Determinanterne er negative $\implies$ strengt lokalt maksimum
+    \item En determinant er 0 $\implies$ usikkert
+\end{itemize}
+
+Derfor har vi vist det er et saddelpunkt.
+
+\subsection{Find extrema af funktion}
+Givet funktion $f: [-4, 16] \to \mathbb R$ defineret ved
+\[
+    f(x) = \begin{cases}
+        x^2+4x & \text{, } x \le 0 \\
+        -\sqrt{x} & \text{, } x > 0
+    \end{cases}
+\]
+
+Find maximum og minimum for $f$.
+
+\rule{\textwidth}{0.4pt}
+
+Først vurderer vi endepunkterne af intervalerne
+\begin{align*}
+    f(-4) &= (-4)^2 + 4(-4) = 16 - 16 = 0 \\
+    f(16) &= -\sqrt{16} = -4
+\end{align*}
+
+Nu finder vi de stationære punkter for hver del af funktionen.
+For $x \le 0$:
+\begin{align*}
+    f'(x) &= 2x + 4 \\
+    0 &= 2x + 4 \\
+    x &= -2
+\end{align*}
+For $x > 0$:
+\begin{align*}
+    f'(x) &= -\frac{1}{2\sqrt{x}} \\
+    0 &= -\frac{1}{2\sqrt{x}} \\
+    \text{Ingen løsning}
+\end{align*}
+
+Så kigger vi på undtagelsespunktet $x=0$.
+\begin{align*}
+    f(0) &= 0^2 + 4(0) = 0
+\end{align*}
+
+Vi har nu maks og min værdierne:
+\begin{align*}
+    \text{Maksimum} &= 0 \qquad
+    \text{Minimum} &= -4
+\end{align*}
+
+\subsection{Find stationære punkter for netværksfunktion}
+Giver funktionen:
+\[
+    f(\vec x) = \mtrix B ( \sigma ( \mtrix A \vec x + \vec b) ) + c,
+    \qquad f: \mathbb R^2 \to \mathbb R
+\]
+
+Find stationære punkter for $f$.
+
+\rule{\textwidth}{0.4pt}
+
+Vi kan omskrive det som flere funktioner:
+\[
+    f(\vec x) = g_2(h(g_1(\vec x)))
+\]
+
+Her bruger vi kædereglen for at finde Jacobi-matricen $J_f(\vec x)$:
+
+\begin{align*}
+    \nabla f(\vec x) = J_f(\vec x) 
+    = J_{g_2}(h(g_1(\vec x))) \cdot J_h(g_1(\vec x)) \cdot J_{g_1}(\vec x)
+\end{align*}
+
+Her vil vi have:
+\[
+    J_{g_1}(\vec x) = \mtrix A \qquad
+    J_{h}(g_1(\vec x)) = \text{diag}(\sigma'( \mtrix A \vec x + \vec b)) \qquad
+    J_{g_2}{h(f(\vec x))} = \mtrix B \qquad  
+\]
+
+Derfor vil gradienten være:
+\[
+    \nabla f(\vec x) = \mtrix B \cdot \text{diag}(\sigma'( \mtrix A \vec x + \vec b)) \cdot \mtrix A
+\]
+
+\subsection{Find stationære punkter i $\mathbb R^2$ med besværlig rand}
+Givet funktionen $f: A \to \mathbb R$ defineret ved
+\[
+    f(x_1,x_2) = x_1^4 - x_1^2 + x_2^4 - x_2^2 + 2x_1x_2
+\]
+Hvor $A = \{(x_1,x_2) \in \mathbb R^2 : x_1^2 + x_2^2 \le 1 \land x_1 \le 0 \land x_2 \ge 0 \}$. (Kvartcirklen i 2. kvadrant med radius 1).
+
+Her er der et indre og 3 kanter.
+
+\textbf{Undtagelses-punkter} I det indre er der ingen undtagelsespunkter, da $f$ er et polynomium, og er differentiabelt overalt.
+
+\textbf{Stationære punkter} Vi finder gradienten $\nabla f(x_1,x_2)$:
+\begin{align*}
+    \frac{\partial f}{\partial x_1} &= 4x_1^3 - 2x_1 + 2x_2 = 0\\
+    \frac{\partial f}{\partial x_2} &= 4x_2^3 - 2x_2 + 2x_1 = 0
+\end{align*}
+
+Vi kan nu lægge de to ligninger sammen for at eliminere $x_2$:
+\begin{align*}
+    (4x_1^3 - 2x_1 + 2x_2) + (4x_2^3 - 2x_2 + 2x_1) &= 0 \\
+    4x_1^3 + 4x_2^3 &= 0 \\
+    x_1^3 + x_2^3 &= 0 \\
+    x_1^3 &= -x_2^3 \\
+    x_1 &= -x_2
+\end{align*}
+
+Nu indsætter vi $x_1 = -x_2$ i den første ligning:
+\begin{align*}
+    4(-x_2)^3 - 2(-x_2) + 2x_2 &= 0 \\
+    -4x_2^3 + 4x_2 &= 0 \\
+    -4x_2(x_2^2 - 1) &= 0 \\
+    x_2 &= 0 \lor 1 \lor -1
+\end{align*}
+Vi har nu 3 stationære punkter:
+\begin{align*}
+    (0,0), (-1,1), (1,-1)
+\end{align*}
+
+Vi skal tjekke om punkterne er inden for området $A$:
+\begin{align*}
+    (0,0) &\in \partial A \\
+    (-1,1) &\notin A \\
+    (1,-1) &\notin A
+\end{align*}
+
+Så det eneste stationære punkt i $A$ er $(0,0)$, men det er på randen, så vi behandler det aligevel i næste trin og kan ignorere det.
+
+\textbf{Randen} Vi har 3 kanter at tjekke:
+\begin{enumerate}
+    \item $x_2 = 0$ (x-aksen)
+    \item $x_1 = 0$ (y-aksen)
+    \item $x_1^2 + x_2^2 = 1$ (cirklen)
+\end{enumerate}
+
+\textbf{Rand 1: $x_2 = 0$}
+\[
+    f(x_1,0) = x_1^4 - x_1^2
+    \qquad x_1 \in [-1,0]
+\]
+Her er det som med linjer, med at maks og min kun findes i endepunkter, undtagelsespunkter, og stationære punkter.
+Vi tjekker først endepunkterne:
+\begin{align*}
+    f(-1,0) &= (-1)^4 - (-1)^2 = 1 - 1 = 0 \\
+    f(0,0) &= 0^4 - 0^2 = 0
+\end{align*}
+
+Så ser vi om vi har stationære punkter:
+\begin{align*}
+    \frac{d}{dx_1} f(x_1,0) &= 4x_1^3 - 2x_1 = 0 \\
+    2x_1(2x_1^2 - 1) &= 0 \\
+    x_1 &= 0 \lor x_1 = \pm \frac{1}{\sqrt{2}} = - \frac{1}{\sqrt{2}} \text{ (inden for intervallet) }
+\end{align*}
+
+Vi tjekker værdien for det stationære punkt:
+\begin{align*}
+    f\left(-\frac{1}{\sqrt{2}}, 0\right) &= \left(-\frac{1}{\sqrt{2}}\right)^4 - \left(-\frac{1}{\sqrt{2}}\right)^2 \\
+    &= \frac{1}{4} - \frac{1}{2} = -\frac{1}{4}
+\end{align*}
+
+\textbf{Rand 2: $x_1 = 0$}
+
+\[
+    f(0,x_2) = x_2^4 - x_2^2
+    \qquad x_2 \in [0,1]
+\]
+
+Vi tjekker endepunkterne:
+\begin{align*}
+    f(0,0) &= 0^4 - 0^2 = 0 \\
+    f(0,1) &= 1^4 - 1^2 = 1 - 1 = 0
+\end{align*}
+
+Så ser vi om vi har stationære punkter:
+\begin{align*}
+    \frac{d}{dx_2} f(0,x_2) &= 4x_2^3 - 2x_2 = 0 \\
+    2x_2(2x_2^2 - 1) &= 0 \\
+    x_2 &= 0 \lor x_2 = \pm \frac{1}{\sqrt{2}} = \frac{1}{\sqrt{2}} \text{ (inden for intervallet) }
+\end{align*}
+
+Vi tjekker værdien for det stationære punkt:
+\[
+    f\left(0, \frac{1}{\sqrt{2}}\right) = \left(\frac{1}{\sqrt{2}}\right)^4 - \left(\frac{1}{\sqrt{2}}\right)^2
+    = \frac{1}{4} - \frac{1}{2} = -\frac{1}{4}
+\]
+
+\textbf{Rand 3: $x_1^2 + x_2^2 = 1$}
+Først parametrisere vi cirkelstykket:
+\[
+    x_1 = \cos(\theta) \qquad
+    x_2 = \sin(\theta)
+\]
+Hvor $\theta \in [\frac{\pi}{2}, \pi]$ (da det er i 2. kvadrant).
+
+Så skal vi omskrive funktionen til:
+\begin{align*}
+    f(\cos \theta, \sin \theta)
+    &= \cos^4 \theta - \cos^2 \theta + \sin^4 \theta - \sin^2 \theta + 2\cos \theta \sin \theta \\
+    &= \cos^4 \theta + \sin^4 \theta + 2\cos \theta \sin \theta - 1
+\end{align*}
+
+Nu differentierer vi det med hensyn til $\theta$:
+\begin{align*}
+    \frac{d}{d\theta} f(\cos \theta, \sin \theta) 
+    &= 4\cos^3 \theta (-\sin \theta) + 4\sin^3 \theta (\cos \theta) + 2(-\sin^2 \theta + \cos^2 \theta) \\
+    &= -4\cos^3 \theta \sin \theta + 4\sin^3 \theta \cos \theta + 2(\cos^2 \theta - \sin^2 \theta) \\
+    &= 4\cos \theta \sin \theta (\sin^2 \theta - \cos^2 \theta) + 2(\cos^2 \theta - \sin^2 \theta) \\
+    &= (\cos^2 \theta - \sin^2 \theta)(-4\cos \theta \sin \theta + 2) \\
+    &= \cos(2\theta)(-2 \sin(2\theta) + 2)
+\end{align*}
+
+Vi sætter det lig 0 for at finde stationære punkter.
+\begin{align*}
+    \cos(2\theta)(-2 \sin(2\theta) + 2) = 0 \implies \theta = \frac{3\pi}{4} \lor \sin(2\theta) = 0
+\end{align*}
+Cosinus kan være 0 ved $\theta = \frac{3\pi}{2}$ og halvdelen af det, $\theta = \frac{3\pi}{4}$ ligger i vores interval, så det er et stationært punkt.
+Sinus kan være 0 ved $\theta = \pi$, og $\theta = \frac{\pi}{2}$ er i vores interval, men er allerede tjekket tidligere, så kan ignoreres.
+
+Nu finder vi værdien i $f(\cos \theta, \sin \theta)$ for det stationære punkt:
+\[
+    f\left(\cos \frac{3\pi}{4}, \sin \frac{3\pi}{4}\right) = f \left( -\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}} \right) = \frac14 - \frac12 + \frac14 - \frac12 + 2 \left( -\frac{1}{\sqrt{2}} \right) \left( \frac{1}{\sqrt{2}} \right) = - \frac{3}{2}
+\]
+
+Vi har nu fundet alle punkterne, og det maksimale vi har fundet er $0$, og det minimale er $-\frac{3}{2}$.
+
+\subsection{Lokale ekstrema for funktion af 2 variable}
+
+Find lokale ekstrema for funktionen $f(x,y) = -(x-1)^2 + y^3 - 3/2y^2$
+
+\rule{\textwidth}{0.4pt}
+
+Bemærk, der er ingen endepunkter, da funktionen er defineret over hele $\mathbb R^2$, og der er ingen undtagelsespunkter, da det er et polynomium.
+
+Vi skal først finde stationære punkter ved at finde $\nabla f(x,y) = 0$:
+\begin{align*}
+    \frac{\partial f}{\partial x} &= -2(x-1) = 0 \\
+    \frac{\partial f}{\partial y} &= 3y^2 - 3y = 0
+\end{align*}
+
+Herfra kan det aflæses at $x = 1$, og $y = 0 \lor 1$, hvilket giver punkterne $(1,0)$ og $(1,1)$.
+
+Nu skal vi finde Hesse-matricen.
+\[
+    H_f(x,y) = \begin{bmatrix}
+    \frac{\partial^2 f}{\partial x^2} & \frac{\partial^2 f}{\partial x \partial y} \\
+    \frac{\partial^2 f}{\partial y \partial x} & \frac{\partial^2 f}{\partial y^2}
+    \end{bmatrix}
+    = \begin{bmatrix}
+    -2 & 0 \\
+    0 & 6y - 3
+    \end{bmatrix}
+\]
+
+Nu finder vi hesse-matricerne for de stationære punkter:
+\[
+    H_f(1,0) = \begin{bmatrix}
+    -2 & 0 \\
+    0 & -3
+    \end{bmatrix} \qquad
+    H_f(1,1) = \begin{bmatrix}
+    -2 & 0 \\
+    0 & 3
+    \end{bmatrix}
+\]
+
+Her kan det nemt aflæses at $H_f(1,0)$ har egenværdierne $-2$ og $-3$.
+De er begge negative, så det er et strengt lokalt maksimum.
+
+$H_f(1,1)$ har egenværdierne $-2$ og $3$, som har forskellig fortegn, så det er et saddelpunkt.
+
+\subsection{Er der egentligt lokalt maksimum og minimum for en funktion?}
+Givet funktionen $f(x,y) = \cos(x^2+y^2)$, har den så egentligt et lokalt maksimum og minimum, hvis det her, hvor?
+
+\rule{\textwidth}{0.4pt}
+
+Først finder vi gradienten $\nabla f(x,y)$:
+\begin{align*}
+    \frac{\partial f}{\partial x} &= -2x \sin(x^2+y^2) \\
+    \frac{\partial f}{\partial y} &= -2y \sin(x^2+y^2)
+\end{align*}
+
+Vi argumenterer for at den har et lokalt maksimum ved $(0,0)$:
+Funktionen er ens i x og y planen, så vi kan fokusere på x-aksen.
+Her er funktionen $f(x,0) = \cos(x^2)$, som har et lokalt maksimum ved $x=0$, da $\cos(0) = 1$ er det største værdien for cosinus, og det er derfor et lokalt maksimum.
+Samme logik gælder for y-aksen, og da det er ens i begge planer, så er det et lokalt maksimum ved $(0,0)$.

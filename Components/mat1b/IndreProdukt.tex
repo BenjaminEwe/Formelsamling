@@ -222,6 +222,19 @@ Et sæt vektorer er orthonormale hvis de opfylder sektion \ref{sec:enhedsvektor}
 
 Standardbasen er en ortonormal base.
 
+\subsection{Find ortogonal komplement til et span}
+Givet et span $W = \spanop(\vec W_1, w_2, \ldots, \vec W_n)$, kan det orthogonale komplement $W^\perp$ findes ved først at lave matricen:
+\[ 
+\mtrix A =
+\begin{bmatrix}
+    \vline & \vline & & \vline \\
+    \vec W_1 & \vec W_2 & \ldots & \vec W_n \\
+    \vline & \vline & & \vline
+\end{bmatrix} 
+\]
+
+Nu skal man blot finder kernen af $\mtrix A^*$ for at få $W^\perp$.
+
 \newpage
 
 \subsection{Gramm-Schmidt metoden}
@@ -305,7 +318,7 @@ Følgende er ækvivalente for reelle matricer $\mtrix A$:
     \item $\mathbb R^n$ har en ortonormal base af egenvektorer til $\mtrix A$
 \end{itemize}
 
-\subsubsection{Reduktion af kvadratisk form}
+\subsection{Reduktion af kvadratisk form}
 Givet en kvadratisk form 
 \[
 q(\vec x) = \vec x^T \mtrix A \vec x + \vec x^T \vec b + c
