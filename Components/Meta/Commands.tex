@@ -121,8 +121,10 @@
 \renewcommand{\Im}{\mathfrak{Im}}
 % /Change real and imaginary part symbols to 2 letters
 
+% TODO: Deprecate this in favor of \example
 % /For Eksempel boxes
 \newcommand{\eksempel}[1]{%
+\PackageWarning{Commands.tex}{Eksempel is deprected, used at line \the\inputlineno}
     \begin{tcolorbox}[
         colframe=lightgreen,
         colback=white,
@@ -135,11 +137,39 @@
         before upper={\textbf{Eksempel: }},
         before skip=10pt,
         after skip=10pt,
+        breakable,
+        title after break={Eksempel (fortsat)},
     ]
     #1
     \end{tcolorbox}%
 }
 % /For Eksempel boxes
+
+% For /example boxes
+\newcommand{\example}[2]{%
+    \begin{tcolorbox}[
+        colframe=lightgreen,
+        colback=white,
+        boxrule=1 pt,
+        arc=2pt,
+        left=6pt,
+        right=6pt,
+        top=6pt,
+        bottom=6pt,
+        before upper={},
+        before skip=10pt,
+        after skip=10pt,
+        breakable,
+        coltitle=black,
+        colbacktitle=white,
+        title = {#1},
+        title after break={$\Rightarrow$},
+    ]
+    #2
+    \end{tcolorbox}%
+}
+% /For /Example boxes
+
 
 % Change ugly empty set symbol
 \renewcommand{\emptyset}{\text{Ø}}

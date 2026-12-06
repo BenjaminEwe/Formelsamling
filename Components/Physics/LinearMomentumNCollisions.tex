@@ -1,0 +1,630 @@
+\section{Linear Momentum}
+Momentum er defineret
+\[
+\vec p = m \vec v
+\]
+Bemærk at proportinaliteten ikke er det samme som kinetisk energi:
+\[
+    K \propto v^2, m \qquad p \propto v, m
+\]
+Bemærk også at momentum altid har retningen af bevægelse.
+
+\subsubsection{Momentum fra start-momentum og kraft}
+\[
+    \vec p_2 = \vec p_1 + \int_{t_1}^{t_2} \vec F(t) dt = \vec p_1 + \vec J
+\]
+
+\subsection{Impuls}
+Impuls er kraft gange tid. Det større en kraft er, det mere ændrer den momentum, og det længere tid den virker, det mere ændrer den momentum.
+
+Impuls er også ændring i momentum.
+\[
+    \vec J = \Delta \vec p = \vec F_{\text{avg}} \Delta t
+    \qquad
+    d \vec J = \vec F(t) \, dt
+    \qquad \vec J = \int_{t_i}^{t_f} \, d \vec J = \int_{t_i}^{t_f} \vec F(t) \, dt
+\]
+
+\subsubsection{Impuls fra gennemsnitskraft}
+Impuls kræver en funktion af kraft over tid, men ofte er den ikke givet. I stedet kan man bruge gennemsnitet over tiden
+\[
+    \vec J = \vec F_\text{avg} \Delta t
+\]
+
+\subsubsection{Impuls fra masse og hastighedsændring}
+\[
+    \vec J = \Delta \vec p = m \Delta \vec v
+\]
+
+\example{
+    En meteor med radius $r = 30m$, densitet $\rho = 3000 kg/m^3$ og hastighed $v = 20k m/s$ rammer jorden.
+    Meteoren stopper på $t = 0.1s$.
+    Hvad er den gennemsnitlige kraft på jorden?
+}{
+    Per Newtons 3. lov kan vi blot kigge på meteoren.
+    Først finder vi massen af meteoren
+    \[
+        m = \frac{4}{3} \pi r^3 \rho = 3.39 \times 10^8 kg
+    \]
+    Ændringen i hastighed er
+    \(
+        \Delta v = 20 km/s - 0 = 20 km/s
+    \)
+
+    Så finder vi impulsen
+    \[
+        J = m \Delta v = 3.39 \times 10^8 kg \cdot 2 \times 10^4 m/s = 6.78 \times 10^{12} kg \cdot m/s
+    \]
+
+    Den gennemsnitslige kraft er så
+    \[
+        F = \frac{J}{\Delta t} = \frac{6.78 \times 10^{12} kg \cdot m/s}{0.1s} = 6.78 \times 10^{13} N
+    \]
+}
+
+\example{
+    En mand ($900N$) kører ($40 m/s$) ind i en SuperBest. Med airbag stopper han på $3s$, mens han uden stopper på $0.25s$.
+    Hvad er forskellen i gennemsnitskraften på manden?
+}{
+    Først finder vi massen af manden
+    \[
+        m = \frac{900N}{9.81 m/s^2} = 91.74 kg
+    \]
+    Ændringen i hastighed er
+    \(
+        \Delta v = 40 m/s - 0 = 40 m/s
+    \)
+
+    Så finder vi impulsen
+    \[
+        J = m \Delta v = 91.74 kg \cdot 40 m/s = 3.67 \times 10^3 kg \cdot m/s
+    \]
+
+    Den gennemsnitslige kraft med airbag er så
+    \[
+        F_\text{airbag} = \frac{J}{\Delta t} = \frac{3.67 \times 10^3 kg \cdot m/s}{3s} = 1.22 \times 10^3 N
+    \]
+
+    Den gennemsnitslige kraft uden airbag er så
+    \[
+        F_\text{no airbag} = \frac{J}{\Delta t} = \frac{3.67 \times 10^3 kg \cdot m/s}{0.25s} = 1.47 \times 10^4 N
+    \]
+
+    Forskellen i kraft er så
+    \[
+        F_\text{no airbag} - F_\text{airbag} = 1.47 \times 10^4 N - 1.22 \times 10^3 N = 1.35 \times 10^4 N
+    \]
+}
+
+\subsection{Kinetisk energi og impuls}
+Givet impuls og masse kan kinetisk energi findes:
+\[
+    K = \frac{1}{2} m v^2 = \frac{p^2}{2m}
+\]
+
+Newtons anden lov betyder så at:
+\[
+    \sum \vec F = \frac{d \vec p}{dt} = \frac{d}{dt} (m \vec v) = m \frac{d \vec v}{dt} + \vec v \frac{dm}{dt}
+\]
+
+\subsubsection{Løsnign af impuls-momentun-problemer}
+Man vil næsten altid ønske at finde impuls, både som $m \Delta v$ og $\int \vec F(t) dt$, og så sætte dem lig hinanden for at finde den ukendte værdi.
+
+\example{
+    SSV Normandy med massen $m = 1.5 \times 10^5 kg$ accelerer fra $20 m/s$ til $400 m/s$ på $t = 10s$.
+    Hvad er den gennemsnitslige kraft på skibet?
+}{
+    Først finder vi ændringen i hastighed
+    \[
+        \Delta v = 400 m/s - 20 m/s = 380 m/s
+    \]
+    Siden $J = \Delta p = m \Delta v$, og $J = F \Delta t$, så kan vi sætte dem lig hinanden
+    \[
+        m \Delta v = F \Delta t
+        \implies F = \frac{m \Delta v}{\Delta t} = \frac{1.5 \times 10^5 kg \cdot 380 m/s}{10s} = 5.7 \times 10^6 N
+    \]
+}
+
+\example{
+    En telefon med massen $m = 0.42 kg$ falder fra $h = 1.6 m$ og rammer jorden på $t = 0.02s$.
+    Den hopper ikke efter den har ramt jorden.
+    Hvad er den gennemsnitslige kraft på telefonen? 
+}{
+    Først finder vi hastigheden lige før den rammer jorden ved formlen for frit fald $v^2 = v_0^2 + 2gh$:
+    \[
+        v = \sqrt{2gh} = \sqrt{2 \cdot 9.81 m/s^2 \cdot 1.6 m} = 5.6 m/s
+    \]
+    Siden den stopper, er ændringen i hastighed
+    \(
+        \Delta v = 5.6 m/s - 0 = 5.6 m/s
+    \)
+
+    Så finder vi impulsen
+    \[
+        J = m \Delta v = 0.42 kg \cdot 5.6 m/s = 2.35 kg \cdot m/s
+    \]
+
+    Den gennemsnitslige kraft er så
+    \[
+        F = \frac{J}{\Delta t} = \frac{2.35 kg \cdot m/s}{0.02s} = 117.5 N
+    \]
+}
+
+\subsection{Kraft og momentum}
+Newtons 2. lov kan også skrives i form af momentum
+\[
+    \vec F_\text{avg} = \frac{\vec J}{\Delta t} = \frac{\Delta \vec p}{\Delta t}
+    \quad \implies \quad
+    \vec F = \frac{d \vec p}{dt}
+\]
+
+Det gode ved denne form er at den også gælder for variable masser, modsat den normale.
+
+\subsection{Bevarelse af linært momentum}
+Pr. Newtons 3. lov, så gælder $\vec F_{1 \to 2} = - \vec F_{2 \to 1}$.
+For 2 masser der kolliderer, så gælder
+\[
+    m_1 \frac{d \vec v_1}{dt} = - m_2 \frac{d \vec v_2}{dt}
+\]
+\emph{Hvis massen ikke ændres under kollisionen}, så kan vi skrive det som
+\[
+    \frac{d \vec p_1}{dt} = - \frac{d \vec p_2}{dt}
+    \quad \implies \quad
+    \frac{d}{dt} (\vec p_1 + \vec p_2) = 0
+    \quad \implies \quad
+    \vec p_1 + \vec p_2 = \text{konstant}
+\]
+Det betyder altså at den totale momentum i systemet ikke ændres af kollisionen.
+
+\subsubsection{Bevarelse af linært momentum i flere dimensioner}
+Momentum bevares i hver dimension enkelthvis, så f.eks momentum i $\hat i$ retningen forbliver konstant, givet kravende for bevarelse er opfyldt.
+
+\subsection{Krav for bevarelse af momentum}
+For at momentum bevares, skal det analyserede system være \emph{lukket}. Kravene for at et system er lukket er:
+\begin{enumerate}
+    \item Den samlede masse af systemet skal være konstant.
+    \item Den samlede ekstrene kraft på systemet skal være nul.\footnote{Der må gerne være eksterne kræfter, så længe de annullerer hinanden.}
+\end{enumerate}
+
+Et system af billiard-kugler påvirkes af tyngdekraften, men påvirkes af Normalkraften i modsat retning med samme størrelse, derfor kan billiard-kuglerne betragtes som et lukket system.
+
+\example{
+    To bord-hockey pucker kolliderer direkte på hinanden. Der er ingen friktion.
+    Puck 1 har $m_1 = 0.2 kg$ og $v_1 = 3 m/s$ mod højre, mens puck 2 har $m_2 = 0.3 kg$ og $v_2 = 1.2 m/s$ også mod højre.
+    Der sidder lim på puck 1, så de klæber sammen efter kollisionen.
+    Hvad er den fælles hastighed efter kollisionen?
+}{
+    Massen ændrer sig ikke under kollisionen, og tyngdekraften og normalkraften annullerer hinanden, så systemet er lukket, og momentum bevares.
+
+    Først finder vi den totale momentum før kollisionen
+    \[
+        p_\text{total} = m_1 v_1 + m_2 v_2 = 0.2 kg \cdot 3 m/s + 0.3 kg \cdot 1.2 m/s = 0.6 kg \cdot m/s + 0.36 kg \cdot m/s = 0.96 kg \cdot m/s
+    \]
+    Siden momentum bevares, er den totale momentum efter kollisionen også $0.96 kg \cdot m/s$.
+
+    Efter kollisionen klæber de to pucker sammen, så den samlede masse er
+    \[
+        m_\text{total} = m_1 + m_2 = 0.2 kg + 0.3 kg = 0.5 kg
+    \]
+    Den fælles hastighed efter kollisionen kan findes ved at sætte den totale momentum lig den samlede masse gange den fælles hastighed
+    \[
+        p_\text{total} = m_\text{total} v_\text{fælles}
+        \implies v_\text{fælles} = \frac{p_\text{total}}{m_\text{total}} = \frac{0.96 kg \cdot m/s}{0.5 kg} = 1.92 m/s
+    \]
+}
+
+\example{
+    En hoppebold med masse $m=0.05kg$ tabes fra $h=2m$ og ender efter hoppet i en højde på $2m$.
+    Hvad er boldens og jordens ændring i momentum?
+}{
+    Vi ignorer andre planeter og stjerners påvirkning, og behandler det som et lukket system.
+
+    Først finder vi hastigheden lige før den rammer jorden ved formlen for frit fald $v^2 = v_0^2 + 2gh$:
+    \[
+        v = \sqrt{2gh} \hat j = \sqrt{2 \cdot 9.81 m/s^2 \cdot 2 m} \hat j = 6.26 m/s \hat j
+    \]
+    Siden den hopper tilbage til samme højde, er ændringen i hastighed
+    \(
+        \Delta v = 6.26 m/s \hat j - (-6.26 m/s \hat j) = 12.52 m/s \hat j
+    \)
+
+    Så finder vi ændringen i momentum for bolden
+    \[
+        \Delta p_\text{bold} = m \Delta v = 0.05 kg \cdot 12.52 m/s \hat j = 0.626 kg \cdot m/s \hat j
+    \]
+
+    Siden momentum bevares, er ændringen i momentum for jorden
+    \[
+        \Delta p_\text{jord} = -\Delta p_\text{bold} = -0.626 kg \cdot m/s \hat j
+    \]
+}
+
+\subsection{Typer af kollisioner}
+\label{sec:kollisioner}
+\bemærk{
+    En kollision ændrer \emph{aldrig} den totale momentum i systemet!
+}
+
+\vspace{1em}
+
+\begin{minipage}{0.8\textwidth}
+    \paragraph{Eksplosioner}
+    er "kollisoner" hvor et objekt bliver til flere.
+    Det kunne være en bombe, eller en bue og pil, hvor buen og pilen starter som et objekt, og så bliver til to objekter efter "kollisionen".
+
+    I en eksplosion stiger den kinetiske energi, da en potentiel energi bliver til kinetisk energi.
+\end{minipage}
+\hfill
+\begin{minipage}{0.15\textwidth}
+    \[
+        K_f > K_i
+    \]
+\end{minipage}
+
+\vspace{1em}
+
+\begin{minipage}{0.8\textwidth}
+    \paragraph{Inelastiske kollisioner}
+    er kollisioner hvor objekterne sepereres efter kollisionen med en lavere samlet kinetisk energi.
+
+    Et eksempel kunne være en sten kastet på en mur. Den vil falde lidt tilbage, men ikke lige så langt som den blev kastet fra.
+\end{minipage}
+\hfill
+\begin{minipage}{0.15\textwidth}
+    \[
+        K_f < K_i
+    \]
+\end{minipage}
+
+\vspace{1em}
+
+\begin{minipage}{0.8\textwidth}
+    \paragraph{Perfekt inelastiske kollisioner}
+    er kollisioner hvor flere objekter bliver til et objekt efter kollisionen.
+
+    Et eksempel kunne være en pil skudt ind i en and.
+\end{minipage}
+\hfill
+\begin{minipage}{0.15\textwidth}
+    \[
+        K_f = \frac{p_\text{total}^2}{2(m_1 + m_2)}
+    \]
+\end{minipage}
+
+\vspace{1em}
+
+\begin{minipage}{0.8\textwidth}
+    \paragraph{Elastiske kollisioner}
+    er kollisioner hvor objekterne sepereres efter kollisionen med samme samlet kinetisk energi.
+\end{minipage}
+\hfill
+\begin{minipage}{0.15\textwidth}
+    \[
+        K_f = K_i
+    \]
+\end{minipage}
+
+\example{
+    \textbf{Perfekt inelastisk:} 
+    2 protoner kolliderer, og bliver til et molekyle. $p_1$ har $v_1 = 1000 m/s$ mod venstre og $p_2$ har $v_2 = 2000 m/s$ mod højre. Hvad er farten af molekylet?
+}{
+    Det er givet at flere partikler bliver til en, så det er perfekt inelastisk kollision.
+    Det er også givet at begge partikler har samme masse $M$.
+
+    Vi kan løse opgaven ved brug af bevarelse af momentum:
+    \begin{align*}
+        M v_1 - M v_2 = (2M) v_\text{molekyle}
+        \implies v_\text{molekyle} 
+        &= \frac{M (v_1 - v_2)}{2M} \\
+        &= \frac{v_1 - v_2}{2} \\
+        &= \frac{1000 m/s - 2000 m/s}{2}
+        = -500 m/s
+    \end{align*}
+
+    Intuitivt giver det mening, da $p_2$ skal bruge $1000 m/s$ på at stoppe $p_1$, og så skal $p_2$ bruge halvdelen af sit resterende momentum på at få $p_1$ til at bevæge sig mod venstre.
+}
+
+\example{
+    \textbf{Elastisk med forskellige masser:} 
+    2 ishockey pucker kolliderer hinanden elastisk. $p_1$ har $v_1 = 3 m/s$, $m_1 = 0.2 kg$ og $p_2$ har $v_2 = 0 m/s$, $m_2 = 0.3 kg$. Hvad er deres hastigheder efter kollisionen?
+}{
+    Vi ved at momentum bevares, og i en elastisk kollision bevares kinetisk energi også. Derfor har vi 2 ligninger og 2 ubekendte.
+    Da det kun er $p_1$ der har momentum og kinetisk energi før kollisionen, kan vi opsrkive ligningerne:
+    \begin{align*}
+        m_1 v_{1,i} = m_1 v_{1,f} + m_2 v_{2,f}
+        &\text{ (momentum bevares)} \\
+        \frac{1}{2} m_1 v_{1,i}^2 = \frac{1}{2} m_1 v_{1,f}^2 + \frac{1}{2} m_2 v_{2,f}^2
+        &\text{ (kinetisk energi bevares)}
+    \end{align*}
+
+    I dette tilfælde med en elastisk kollision, og en stillestående puck, er formlerne:
+    \begin{align*}
+        v_{1,f} &= \frac{(m_1 - m_2) v_{1,i} + 2 m_2 v_{2,i}}{m_1 + m_2} \\
+        v_{2,f} &= \frac{(m_2 - m_1) v_{2,i} + 2 m_1 v_{1,i}}{m_1 + m_2}
+    \end{align*}
+
+    I tilfældet hvor en masse er stillestående før kollisionen er formlerne:
+    \begin{align*}
+        v_{1,f} &= \frac{m_1 - m_2}{m_1 + m_2} v_{1,i} \\
+        v_{2,f} &= \frac{2 m_1}{m_1 + m_2} v_{1,i}
+    \end{align*}
+
+    Med formlerne finder vi resultaterne
+    \[
+        v_{1,f} = -0.6 m/s, \qquad v_{2,f} = 2.4 m/s
+    \]
+}
+
+\example{
+    \textbf{Elastisk med samme masser:} 
+    2 billiard-kugler kolliderer hinanden elastisk. $p_1$ har $v_1 = 3 m/s$, $m_1 = 0.2 kg$ og $p_2$ har $v_2 = 0 m/s$, $m_2 = 0.2 kg$. Hvad er deres hastigheder efter kollisionen?
+}{
+    I tilfældet hvor to objekter med samme masse kolliderer elastisk, så bytter de bare hastigheder.
+    Derfor er resultaterne
+    \[
+        v_{1,f} = v_2 = 0 m/s, \qquad v_{2,f} = v_1 = 3 m/s
+    \]
+}
+
+\example{
+    \textbf{Perfekt inelastisk:}
+    Thor kaster sin hammer på Iron Man, som er i ro og vejer $300 kg$.
+    Hammerens masse er ukendt, men efter den perfekt inelastiske kollision smides Iron Man $2m$ på $0.5s$.
+    Hammeren starter med at blive kastet $40m$ på $1s$ før den rammer Iron Man.
+    Hvor meget kinetisk energi går tabt i kollisionen?
+}{
+    Vi ved at momentum bevares, og at Iron Man's momentum før kollisionen er $0$, derfor kan vi skrive
+    \[
+        m_\text{H} v_\text{H} = (m_\text{H} + m_\text{I}) v_\text{f}
+        \implies
+        m_\text{H} (v_\text{H} - v_\text{f}) = m_\text{I} v_\text{f}
+        \implies
+        m_\text{H} = \frac{m_\text{I} v_\text{f}}{v_\text{H} - v_\text{f}}
+    \]
+    Vi finder hammerens start-hastighed, og hastigheden efter kollisionen
+    \[
+        v_\text{H} = \frac{40m}{1s} = 40 m/s
+        \qquad
+        v_\text{f} = \frac{2m}{0.5s} = 4 m/s
+    \]
+    Vi kan nu indsætte og finde hammerens masse
+    \[
+        m_\text{H} = \frac{300 kg \cdot 4 m/s}{40 m/s - 4 m/s} = 33.33 kg
+    \]
+
+    Nu finder vi den kinetiske energi før og efter kollisionen
+    \begin{align*}
+        K_i &= \frac{1}{2} m_\text{H} v_\text{H}^2 &=& \frac{1}{2} \cdot 33.33 kg \cdot (40 m/s)^2 &=& 26666.67 J \\
+        K_f &= \frac{1}{2} (m_\text{H} + m_\text{I}) v_\text{f}^2 &=& \frac{1}{2} \cdot (33.33 kg + 300 kg) \cdot (4 m/s)^2 &=& 2666.67 J
+    \end{align*}
+
+    Den kinetiske energi der går tabt er så
+    \(
+        K_i - K_f = 26666.67 J - 2666.67 J = 24000 J
+    \)
+}
+
+\example{
+    \textbf{Elastisk med forskellige masser og friktion:}
+    En curling sten ($m_B = 20 kg$) rammer en stillestående sten ($m_S = 10 kg$) elastisk.
+    Den store sten stopper øjeblikkeligt, mens den lille bevæger sig $8m$ før den stopper fra friktionen $\mu = 0.21$.
+    Hvad var den store stens hastighed før kollisionen?
+}{
+    Vi ved at momentum bevares indtil friktionen begynder at virke, og at den store sten overfører alt sin momentum til den lille sten, derfor kan vi skrive
+    \[
+        m_B v_B = m_S v_S
+        \implies
+        v_B = \frac{m_S}{m_B} v_S
+    \]
+    For at finde $v_S$, husker vi at $W = \Delta K$,
+    at $W = F \cdot d \cdot cos(\theta)$,
+    at $F = \mu \cdot m_S \cdot g$
+    og $\cos(\theta) = -1$
+    \[
+        -\frac{1}{2} m_S \cdot v_S^2 = \mu \cdot m_S \cdot g \cdot d \cdot cos(\theta)
+        \implies
+        v_S = \sqrt{2 \mu \cdot g \cdot d}
+        = \sqrt{2 \cdot 0.21 \cdot 9.81 m/s^2 \cdot 8m} = 5.74 m/s
+    \]
+    Nu kan vi finde farten af den store sten før kollisionen
+    \[
+        v_B = \frac{m_S}{m_B} v_S = \frac{10 kg}{20 kg} \cdot 5.74 m/s = 2.87 m/s
+    \]
+}
+
+\subsection{Kollisioner i flere dimensioner}
+Momentum koserveres i hver dimension, hvilket giver
+\[
+    p_{f,x} = p_{1,i,x} + p_{2,i,x}
+    \qquad
+    p_{f,y} = p_{1,i,y} + p_{2,i,y}
+    \qquad
+    p_{f,z} = p_{1,i,z} + p_{2,i,z}
+\]
+
+Givet en \emph{perfekt inelastisk kollision}, kan vi finde slut-hastigheden ved:
+\begin{align*}
+    v_{f,x} = \frac{p_{1,i,x} + p_{2,i,x}}{m_1 + m_2}
+    \qquad
+    v_{f,y} = \frac{p_{1,i,y} + p_{2,i,y}}{m_1 + m_2}
+    \qquad
+    v_{f,z} = \frac{p_{1,i,z} + p_{2,i,z}}{m_1 + m_2}
+    \qquad
+    v_f = \sqrt{v_{f,x}^2 + v_{f,y}^2 + v_{f,z}^2}
+\end{align*}
+
+\example{
+    \textbf{Perfekt inelastisk i flere dimensioner:}
+    En lastbil $m_l = 4000kg, v_l = 50 m/s N$, og en bil $m_b = 1600kg, v_b = 30 m/s E$ kolliderer og sidder sammen.
+    Hvad er den samlede hastighed og retning af de to biler i øjeblikket efter kollisionen?
+}{
+    Vi kan ignorere friktion, da vi skal finde svaret lige efter kollisionen.
+    Vi sætter Nord til den positive y-akse, og Øst til den positive x-akse.
+    
+    Vi finder først momentum:
+    \[
+        \vec p_l = m_l \vec v_l = 4000 kg \cdot 50 m/s \hat j = 200000 kg \cdot m/s \hat j
+    \]
+    \[
+        \vec p_b = m_b \vec v_b = 1600 kg \cdot 30 m/s \hat i = 48000 kg \cdot m/s \hat i
+    \]
+
+    Derfor kan vi nu finde den samlede hastighed after kollisionerne:
+    \begin{align*}
+        v_{f,x} &= \frac{p_{l,x} + p_{b,x}}{m_l + m_b} = \frac{0 + 48000 kg \cdot m/s}{4000 kg + 1600 kg} = 8.57 m/s \\
+        v_{f,y} &= \frac{p_{l,y} + p_{b,y}}{m_l + m_b} = \frac{200000 kg \cdot m/s + 0}{4000 kg + 1600 kg} = 35.71 m/s \\
+        v_f &= \sqrt{v_{f,x}^2 + v_{f,y}^2} = \sqrt{(8.57 m/s)^2 + (35.71 m/s)^2} = 36.77 m/s
+    \end{align*}
+
+    Vi kan nu finde retningen (fra Øst mod Nord) ved at bruge den inverse tangent:
+    \[
+        \theta = \tan^{-1} \left( \frac{v_{f,y}}{v_{f,x}} \right) = \tan^{-1} \left( \frac{35.71 m/s}{8.57 m/s} \right) = 76.5^\circ
+    \]
+    Det er ikke overraskende det peger meget mod Nord, da lastbilen både havde større hastighed og masse.
+}
+
+\example{
+    \textbf{Eksplosion i flere dimensioner:}
+    En tryk-tank $m_\text{tot} = 14.4 kg$ i ro springer i 3 stykker:
+    \begin{itemize}
+        \item $m_1 = 4.5 kg$ bevæger sig $v_1 = 105 m/s$ i $x$ retningen
+        \item $m_2 = 3.2 kg$ bevæger sig $v_2 = 77 m/s$ med en $19^\circ$ vinkel fra $x$-aksen (x-y planen)
+        \item $m_3 = ?kg$ bevæger sig i en ukendt retning med en ukendt hastighed
+    \end{itemize}
+
+    Find massse, retning og hastighed af $m_3$.
+}{
+    Vi ved at momentum bevares i både x og y retningen, så vi kan skrive
+    \begin{align*}
+        p_{1,x} + p_{2,x} + p_{3,x} &= 0 \\
+        p_{1,y} + p_{2,y} + p_{3,y} &= 0
+    \end{align*}
+
+    Vi kan finde $p_1$ og $p_2$:
+    \begin{align*}
+        \vec p_1 &= m_1 v_1 = 4.5 kg \cdot 105 m/s \hat i &=& 472.5 kg \cdot m/s \hat i \\
+        \vec p_2 &= m_2 v_2 = 3.2 kg \cdot 77 m/s (\cos(19^\circ) \hat i + \sin(19^\circ) \hat j) &=& 232.98 kg \cdot m/s \hat i + 80.22 kg \cdot m/s \hat j
+    \end{align*}
+
+    Nu kan vi bruge ligningerne for bevarelse af momentum til at finde $p_3$:
+    \begin{align*}
+        p_{3,x} &= - (p_{1,x} + p_{2,x}) = - (472.5 kg \cdot m/s + 232.98 kg \cdot m/s) = -705.48 kg \cdot m/s \\
+        p_{3,y} &= - (p_{1,y} + p_{2,y}) = - (0 + 80.22 kg \cdot m/s) = -80.22 kg \cdot m/s
+    \end{align*}
+    
+    Vi finder let $m_3$:
+    \(
+        m_3 = m_\text{tot} - m_1 - m_2 = 14.4 kg - 4.5 kg - 3.2 kg = 6.7 kg
+    \)
+    Derfor kan vi finde hastigheden af $m_3$:
+    \[
+        v_3 = \frac{\sqrt{p_{3,x}^2 + p_{3,y}^2}}{m_3} = \frac{\sqrt{(-705.48 kg \cdot m/s)^2 + (-80.22 kg \cdot m/s)^2}}{6.7 kg} = 105.97 m/s
+    \]
+    Vinklen af $m_3$ kan findes ved at bruge den inverse tangent:
+    \[
+        \theta_3 = \tan^{-1} \left( \frac{p_{3,y}}{p_{3,x}} \right) = \tan^{-1} \left( \frac{-80.22 kg \cdot m/s}{-705.48 kg \cdot m/s} \right) = 6.49^\circ
+    \]
+    Da vi ved vinklen er i tredje kvadrant, må vinklen være 
+    \(
+        \theta_3 = 180^\circ + 6.49^\circ = 186.49^\circ
+    \)
+}
+
+\subsection{Massemidtpunkt (Center of Mass)}
+Massemidtpunktet for et sæt partikler, med kendt masse og position er:
+\[
+    \vec r_\text{CM} = \frac{1}{M} \sum_{i=1}^N m_i \vec r_i
+\]
+
+Komposanter:
+\[
+    \vec r_\text{CM, x} = \frac{1}{M} \sum_{i=1}^N m_i x_i
+    \qquad
+    \vec r_\text{CM, y} = \frac{1}{M} \sum_{i=1}^N m_i y_i
+    \qquad
+    \vec r_\text{CM, z} = \frac{1}{M} \sum_{i=1}^N m_i z_i
+    \qquad
+    \vec r_\text{CM} = \vec r_\text{CM, x} \hat i + \vec r_\text{CM, y} \hat j + \vec r_\text{CM, z} \hat k
+\]
+
+Hastighed og acceleration findes ved:
+\[
+    \vec v_\text{CM} = \frac{d}{dt} \vec r_\text{CM} = \frac{1}{M} \sum_{i=1}^N m_i \vec v_i
+    \qquad
+    \vec a_\text{CM} = \frac{d}{dt} \vec v_\text{CM} = \frac{1}{M} \sum_{i=1}^N m_i \vec a_i
+\]
+
+\example{
+    Givet 3 partikler, $p_1, m_1=3kg, \vec r_1 = 2\hat i + 3\hat j$, $p_2, m_2=4kg, \vec r_2 = -\hat i + 5\hat j$ og $p_3, m_3=5kg, \vec r_3 = 4\hat i - 2\hat j$.
+    Find massemidtpunktet for de 3 partikler.
+}{
+    Vi skal finde masse gange position af hver partikkel, finde summen, og dele med den samlede masse.
+    \begin{align*}
+        p_1 &= 3 \text{kg} \cdot (2 \hat i + 3 \hat j) = 6 \hat i + 9 \hat j \\
+        p_2 &= 4 \text{kg} \cdot (-1 \hat i + 5 \hat j) = -4 \hat i + 20 \hat j \\
+        p_3 &= 5 \text{kg} \cdot (4 \hat i - 2 \hat j) = 20 \hat i - 10 \hat j
+    \end{align*}
+    \[
+        \sum p = (6 \hat i + 9 \hat j) + (-4 \hat i + 20 \hat j) + (20 \hat i - 10 \hat j)
+        = 22 \hat i + 19 \hat j
+    \]
+    \[
+        \frac1M \sum p = \frac{1}{3+4+5} \cdot (22 \hat i + 19 \hat j)
+        = \frac{11}{6} \hat i + \frac{19}{12} \hat j
+    \]
+}
+
+\subsection{Massemidtpunkt for kontinuerlige objekter}
+For kontinuerte objekter med variabel (eller statisk) massefordeling, tager man kurveintegralet af objektets massefordeling, og deler med den totale masse:
+\[
+    \vec r_\text{CM} = \frac{1}{M} \int \vec r dm
+\]
+
+\subsection{Bevarelse af momentum for massemidtpunktet}
+Givet et lukket system af partikler, er momentummet for massemidtpunktet konstant.
+\[
+    M \vec v_\text{CM,i} = M \vec v_\text{CM,f}
+    \implies
+    \vec v_\text{CM,i} = \vec v_\text{CM,f}
+\]
+
+\subsection{Raketter}
+Givet en raket, der med brændstof starter med massen $m_0$, og på et tidspunkt hat massen $m_f$, og udstøder brændstof med hastigheden $u$ i forhold til raketten, så er ændringen i rakettens hastighed fra når den vejede $m_0$ til når den vejer $m_f$ givet ved
+\[
+    \Delta v = u \ln \left( \frac{m_0}{m_f} \right) - (g \Delta t)
+\]
+
+Ignorer sidste led hvis der ikke er tyngdekraft.
+
+\example{
+    En raket med totalmasse $m_0 = 20000 kg$ begynder at accelerere i rummet ved at udstøde $300 kg/s$ brændstof med farten $u = 2000 m/s$ i forhold til raketten.
+    Hvilken kraft påvirker raketten?
+    Hvad er rakettens acceleration som funktion af tid?
+    Hvad er rakettens acceleration ved $t = 0s, 5s, 20s, 50s$?
+}{
+    Først finder vi kraften. Vi ser raketten som et lukket system, så kraften brændstoffet udstødes med, må være lige så stor som kraften raketten påvirkes med.
+    \[
+        F = \frac{dp}{dt} = \frac{d(m u)}{dt} = u \frac{dm}{dt} = 2000 m/s \cdot 300 kg/s = 600k N
+    \]
+
+    Acceleration er blot kraft delt med masse, og vi ved hvor meget masse raketten på et givent tidspunkt har mistet:
+    \[
+        \dfrac{dm_g}{dt} = 300 kg/s
+        \implies
+        m(t) = m_0 - \frac{dm_g}{dt} t = 20000 kg - 300 kg/s \cdot t
+    \]
+    Derfor kan vi skrive rakettens acceleration som funktion af tid:
+    \[
+        a(t) = \frac{F}{m(t)}
+        = \frac{F}{m_0 - \frac{dm_g}{dt} t} 
+        = \frac{600000 N}{20000 kg - 300 kg/s \cdot t}
+    \]
+
+    Nu evaluerer vi funktionen ved de givne tidspunkter:
+    \begin{align*}
+        a(0s) &= \frac{600000 N}{20000 kg} &=& 30 m/s^2 \\
+        a(5s) &= \frac{600000 N}{20000 kg - 300 kg/s \cdot 5s} = \frac{600000 N}{18500 kg} &=& 32.43 m/s^2 \\
+        a(20s) &= \frac{600000 N}{20000 kg - 300 kg/s \cdot 20s} = \frac{600000 N}{14000 kg} &=& 42.86 m/s^2 \\
+        a(50s) &= \frac{600000 N}{20000 kg - 300 kg/s \cdot 50s} = \frac{600000 N}{5000 kg} &=& 120 m/s^2
+    \end{align*}
+}

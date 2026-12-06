@@ -53,3 +53,130 @@ Vi har fundet den øvre grense for den absolutte fejl i tilnærmelsen $P_2(0)$ t
     |R_2(0)| \leq \frac{5}{6}
     \implies \text{ fejlmargin } = \frac{5}{6}
 \]
+
+% U 3.1
+\subsection{Taylor-udvikling på euler}
+Givet $f(x)=e^{4x}, x_0=0$, find $P_4(x)$.
+
+\rule{\textwidth}{0.4pt}
+
+Vi bruger standardformlen:
+\[
+    P_4(x) = f(x_0) + f'(x_0)(x-x_0) + \frac{f''(x_0)}{2!}(x-x_0)^2 + \frac{f'''(x_0)}{3!}(x-x_0)^3 + \frac{f^{(4)}(x_0)}{4!}(x-x_0)^4
+\]
+
+Derfor får vi
+\begin{align*}
+    P_4(x) &= e^0 + 4e^0 x + \frac{16e^0}{2} x^2 + \frac{64e^0}{6} x^3 + \frac{256e^0}{24} x^4 \\
+    &= 1 + 4x + 8x^2 + \frac{32}{3} x^3 + \frac{32}{3} x^4
+\end{align*}
+
+% U 3.2
+\subsection{Mulige værdier ved rest og funktion}
+Givet $P_n(1) = 2$ og $|R_n(1)| \leq 0.6$, hvilke værdier kan $f(1)$ have?
+
+\rule{\textwidth}{0.4pt}
+
+Restfunktionen betyder det er den maksimale afvigelse fra $P_n(1)$ og $f(1)$.
+Derfor er den rigtige interval $2 \pm 0.6$, altså $[1.4, 2.6]$.
+
+% U 3.3
+\subsection{Find grænseværdien af 2 funktioner}
+Givet 2 funktioner:
+\[
+    f(x) = \ln(1+7x) - 7x
+    \qquad
+    g(x) = \frac16 x^2 + x^2 \varepsilon(x)
+\]
+Find grænseværdien
+\[
+    \lim_{x \to 0} \frac{f(x)}{g(x)}
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi er nødt til først at Taylor-approksimere funktionen $\ln(1+7x)$.
+Nævnerens højeste grad er 2, så vi skal bruge 2. grads Taylor-polynomiet for $\ln(1+7x)$ udviklet i $x_0=0$:
+
+Vi bruger standardformlen for Taylor-polynomier:
+\[
+    P_2(x) = f(x_0) + f'(x_0)(x-x_0) + \frac{f''(x_0)}{2!}(x-x_0)^2
+\]
+
+Vi husker at $(\ln(f(x)))' = \frac{f'(x)}{f(x)}$, og derfor kan vi finde de nødvendige afledte:
+\begin{align*}
+    f(x) &= \ln(1+7x) \\
+    f'(x) &= \frac{7}{1+7x} \\
+    f''(x) &= -\frac{49}{(1+7x)^2}
+\end{align*}
+
+Derfor får vi
+\begin{align*}
+    P_2(x) &= \ln(1 + 7 \cdot 0) + \frac{7}{1+7 \cdot 0} x + \frac{-\frac{49}{(1+7 \cdot 0)^2}}{2} x^2 \\
+    &= 7x - \frac{49}{2} x^2
+\end{align*}
+
+Nu indsætter vi det i tælleren:
+\begin{align*}
+    \lim_{x \to 0} \frac{f(x)}{g(x)}
+    &= \lim_{x \to 0} \frac{7x - \frac{49}{2} x^2 + \varepsilon(x) - 7x}{\frac16 x^2 + x^2 \varepsilon(x)} \\
+    &= \lim_{x \to 0} \frac{-\frac{49}{2} x^2 + \varepsilon(x)}{\frac16 x^2 + x^2 \varepsilon(x)} \\
+    x \to 0 \implies \varepsilon(x) \to 0 \text{ derfor }
+    &= \lim_{x \to 0} \frac{-\frac{49}{2} x^2}{\frac16 x^2} \\
+    &= \lim_{x \to 0} -\frac{49}{2} \cdot 6 \\
+    &= -147
+\end{align*}
+
+% U 3.4
+\subsection{Find Hesse-matrice i punkt}
+Givet:
+$$
+\nabla f(x_1,x_2) = (6x^5 \cdot y^3, 3x^6 \cdot y^2)
+$$
+Find Hessematricern for f i punktet $(1,1)$
+
+\rule{\textwidth}{0.4pt}
+
+Hessematricen er givet ved
+\[
+    H_f(x_1,x_2) = \begin{bmatrix}
+    \frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} \\
+    \frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2}
+    \end{bmatrix}
+\]
+
+Derfor skal vi aflede de 2 dele af gradienten:
+\begin{align*}
+    \frac{\partial^2 f}{\partial x_1^2} &= \frac{\partial}{\partial x_1} (6x^5 \cdot y^3) = 30x^4 \cdot y^3 \\
+    \frac{\partial^2 f}{\partial x_1 \partial x_2} &= \frac{\partial}{\partial x_2} (6x^5 \cdot y^3) = 18x^5 \cdot y^2 \\
+    \frac{\partial^2 f}{\partial x_2 \partial x_1} &= \frac{\partial}{\partial x_1} (3x^6 \cdot y^2) = 18x^5 \cdot y^2 \\
+    \frac{\partial^2 f}{\partial x_2^2} &= \frac{\partial}{\partial x_2} (3x^6 \cdot y^2) = 6x^6 \cdot y
+\end{align*}
+
+Hessematricen i punktet $(1,1)$ er derfor
+\[
+    H_f(1,1) = \begin{bmatrix}
+    30 & 18 \\
+    18 & 6
+    \end{bmatrix}
+\]
+
+% U 3.5
+\subsection{Taylor-udvikling på flere variable}
+
+Givet at:
+$$
+\nabla f(x_1,x_2) = (2x_1 \cdot x_2, x_1^2)
+$$
+Grafen går gennem punktet $(-5,-4,-100)$
+Find $P_1(x_1,x_2)$ for $f$ med udviklingspunkt $(-5,-4)$
+Angiv værdien af $P_1$ i punktet $(-4,-5)$
+
+\rule{\textwidth}{0.4pt}
+
+Vi bruger standardformlen for Taylor-polynomier i flere variable:
+\[
+    P_1(x_1,x_2)=f(a,b)+ \frac{\partial f}{\partial x_1} \cdot (x_1-a) 
+    + \frac{\partial f}{\partial x_2} \cdot (x_2 - b)
+\]
+

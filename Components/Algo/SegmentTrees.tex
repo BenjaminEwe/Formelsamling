@@ -20,4 +20,22 @@ Node $j$ has children $2j$ (left) and $2j+1$ (right) and parent $\lfloor j/2 \rf
 \subsubsection{Operations on Segment Trees as Heap Arrays}
 To increase element \verb|i|, increase \verb|A[n+i]| and update all ancestors.
 
+\subsubsection{Range Minimum Query}
+To find the range minium of \verb|[i,k]|, take 2 pointers, \verb|a| to \verb|n+i| and \verb|b| to \verb|n+k|.
+While the first pointer is to the left of the second pointer:
+\begin{itemize}
+    \item Update the minimum value to \verb|min(min, A[a], A[b])|.
+    \item If \verb|a| is a right child, move \verb|a| right by pointing it to \verb|a+1|.
+    \item Else, move \verb|a| up by pointing it to \verb|a//2|.
+    \item If \verb|b| is a left child, move \verb|b| left by pointing it to \verb|b-1|.
+    \item Else, move \verb|b| up by pointing it to \verb|b//2|.
+    \item Repeat until \verb|a| is to the right of \verb|b|.
+\end{itemize}
 
+The reasoning is that if \verb|a| is a right child, then its parent is also a parent to a node outside the range, so we check that node, but then go to the right. If \verb|a| is a left child, then its parent is only a parent to nodes in the range, so we can just go up. The same logic applies to \verb|b|.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Assets/Algo/SegmentTree.jpg}
+    \caption{Segment tree as heap array. Showing the minimum of range [3,6] can be found by checking the green fields.}
+\end{figure}

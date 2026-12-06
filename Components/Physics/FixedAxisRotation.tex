@@ -1,0 +1,608 @@
+\section{Fixed Axis Rotation}
+
+\begin{itemize}
+    \item \textbf{Vinkel} $\theta$: Vinklen fra et arbitræt valgt startpunkt til et punkt på cirklen, målt i radianer.
+    \item \textbf{Arc-længde} $s$: Længden langs cirklen fra startpunktet til det punkt, hvor vinklen $\theta$ peger.
+    \item \textbf{Radius} $r$: Afstanden fra centrum af cirklen til ethvert punkt på cirklen.
+    \item \textbf{Tangential hastighed} $v_t$: Hastigheden af punktet på radiusen af cirklen, ift. retning vinkelret på radiusen.
+    \item \textbf{Vinkelhastighed} $\omega$: Hastigheden hvor vinklen $\theta$ ændrer sig, målt i radianer per sekund.
+\end{itemize}
+
+\subsubsection{Relation mellem radius, vinkel og arc-længde}
+
+\[
+    s = r \theta 
+    \qquad \theta = \frac{s}{r}
+    \qquad r = \frac{s}{\theta}
+\]
+
+\subsubsection{Relation mellem tid, vinkel og vinkelhastighed}
+Givet konstant $\omega$
+\[
+    \theta = \omega t
+    \qquad \omega = \frac{\theta}{t}
+    \qquad t = \frac{\theta}{\omega}
+\]
+
+\subsubsection{Relation mellem radius, tangential hastighed og vinkelhastighed}
+
+\[
+    v_t = r \omega
+    \qquad \omega = \frac{v_t}{r}
+    \qquad r = \frac{v_t}{\omega}
+\]
+
+\subsubsection{Vinkelhastighed}
+
+\[
+    \omega = \frac{d\theta}{dt} 
+    = \lim_{\Delta t \to 0} \frac{\Delta \theta}{\Delta t}
+    = \frac{v_t}{r}
+    \implies v_t = r \omega
+\]
+
+\subsubsection{Fra Rounds per Second (rps) eller Rounds per Minute (rpm)}
+\[
+    \omega = \text{rps} \cdot 2\pi
+    \qquad \omega = \text{rpm} \cdot \frac{2\pi}{60}
+    \qquad \text{rpm} = \omega \cdot \frac{60}{2\pi}
+    \qquad \text{rps} = \omega \cdot \frac{1}{2\pi}
+\]
+
+\subsection{Vektorer}
+
+\begin{itemize}
+    \item \textbf{Vinkel} $\vec \theta$: Størrelsen af vinklen og dens retning. (Positiv mod uret, negativ med uret)
+    \item \textbf{Radius} $\vec r$: Vektoren fra centrum af cirklen til punktet på cirklen.
+    \item \textbf{Arc-længde} $\vec s$: Vektoren \emph{langs cirklen} fra startpunktet til det punkt, hvor vinklen $\vec \theta$ peger.\footnote{Dvs $\vec s = -2 \pi r$ betyder at man går $2 \pi$ med uret rundt.}
+    \item \textbf{Tangential hastighed} $\vec v_t$: Vektoren for hastigheden af punktet på radiusen af cirklen, ift. retning vinkelret på radiusen. Positiv mod uret.
+    \item \textbf{Vinkel-hastighed} $\vec \omega$: Vinkelhastigheden som vektor; positiv mod uret, negativ med uret.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Assets/Fys/Right_hand_rule_cross_product_Acdx.png}
+    \caption{Billede lavet af \href{https://commons.wikimedia.org/wiki/User:Acdx}{Acdx} på Wikipedia, under \href{http://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0} }
+\end{figure}
+
+\subsubsection{Relation mellem vinkel, radius og arc-længde}
+\[
+    \vec \theta \times \vec r = \vec s
+\]
+
+\subsubsection{Relation mellem tangential hastighed og vinkelhastighed, og radius}
+\[
+    \vec \omega \times \vec r = \vec v_t
+\]
+
+Positiv $\vec \omega$ (mod uret) giver positiv $\vec v_t$ (mod uret).
+
+\example{
+    Et hjul drejer med en hastighed beskrevet som $\theta = \omega t = (60 rad/s) \cdot t$.
+    Hvad er vinkel-hastigheden $\omega$, hvor mange rpm drejer hjulet med, og hvad er den tangentiale hastighed $v_t$ ved en radius på $r = 0.5 m$?
+}{
+    Ved at differentiere $\theta$ med hensyn til $t$ får vi vinkelhastigheden $\omega = \frac{d\theta}{dt} = 60 rad/s$.
+
+    For at finde rpm finder vi først forskellen mellem $\theta(0)$ og $\theta(60)$:
+    \[
+        \theta(60) - \theta(0) = (60 rad/s) \cdot 60 s - (60 rad/s) \cdot 0 s = 3600 rad
+    \]
+    Vi har hastigheden i radianer per sekund, så vi skal gange med $60$ og dele med $2\pi$:
+    \[
+        \text{rpm} = \omega \cdot \frac{60}{2\pi} = 60 rad/s \cdot \frac{60}{2\pi} \approx 572.96 rpm
+    \]
+
+    For at finde $v_t$ ved $r = 0.5 m$, bruger vi formlen $v_t = r \omega$:
+    \[
+        v_t = 0.5 m \cdot 60 rad/s = 30 m/s
+    \]
+}
+
+\subsection{Vinkel-acceleration}
+Vinkel-acceleration $\alpha$ (målt $rad/s^2$) er ændringen i vinkelhastighed over tid:
+\[
+    \alpha = \frac{d\omega}{dt} = \frac{d^2 \theta}{dt^2}
+\]
+
+\subsection{Tangentiel acceleration}
+Tangential acceleration $a_t$ er ændringen i tangential hastighed over tid:
+\[
+    a_t = \frac{dv_t}{dt} = r \cdot \alpha
+\]
+
+\subsubsection{Relation mellem vinkel-acceleration, radius og tangential acceleration}
+
+\[
+    \vec \alpha \times \vec r = \vec a_t
+\]
+
+\example{
+    Et hjul starter fra hvile og når en fart på $250 \text{rpm}$ på $5$ sekunder, og bremses derefter med en acceleration af $-87.3 \text{rad/s}^2$ indtil det stopper.
+    Hvad er den gennemsnitlige vinkel-acceleration $\alpha$ under opstart, og hvor lang tid tager det for hjulet at stoppe under bremsning?
+}{
+    Først omskriver vi rpm til $rad / s$
+    \[
+        250 \text{rpm} \cdot \frac{2 \pi}{60} \approx 26.18
+    \]
+
+    Acceleration er hastighed over tid, og derfor kan vi finde den med
+    \[
+        \alpha = \frac{\Delta \omega}{\Delta t} = \frac{26.18 \text{rad/s}}{5 s} \approx 5.24 \text{rad / s}^2
+    \]
+
+    Vinkelhastigheden kan findes ved
+    \[
+        \frac{\Delta \omega}{\alpha} = \frac{-26.18 \text{rad/s}}{-87.3 \text{rad/s}^2} \approx 0.30 s
+        \]
+
+    Vinkelhastighed kan også findes ved
+    \(
+        \omega = \omega_0 + \alpha \cdot t
+    \).
+    \[
+        0 = \omega_0 + \alpha \cdot t \implies - \frac{\omega_0}{\alpha} = t = - \frac{26.18 \text{rad/s}}{-87.3 \text{rad/s}^2} \approx 0.30 s
+    \]
+}
+
+\example{
+    En vindmølle stopper på $30s$ og har vinkelhastigheden $\omega(t) = [(t \cdot s^{-1} - 30)^2 / 100] \text{rad/s}$
+    Hvad er den gennemsniutlige vinkel-acceleration $\alpha$ under nedbremsning, og hvad er vinkel-acceleration $\alpha$ ved $t = 0, 15, 30s$?
+}{
+    Vi finder først $\Delta \omega$. Ved slutningen må $\omega=0$, og ved starten kan vi finde den ved at indsætte $t=0$:
+    \[
+        \omega(0) = [(0 \cdot s^{-1} - 30)^2 / 100] \text{rad/s} = (-30)^2 / 100 \text{rad/s} = 9 \text{rad/s}
+    \]
+    Derfor har vi nu
+    \[
+        \frac{\Delta \omega}{\Delta t} = \frac{0 - 9 \text{rad/s}}{30 s} = -0.3 \text{rad/s}^2
+    \]
+
+    Vi kan nu differentiere funktionen for $\omega$ for at finde $\alpha$ ved $t = 0, 15, 30s$:
+    \begin{align*}
+        &\frac{d \omega}{dt} ( t \cdot s^{-1} - 30)^2 / 100 
+        = \frac{1}{100} \frac{d \omega}{dt} ( t \cdot s^{-1} - 30)^2 \\ 
+        \text{Per kædereglen}& \quad u = t \cdot s^{-1} - 30 \quad \frac{du}{dt} = \frac{d \omega}{dt} ( t \cdot s^{-1} - 30) = s^{-1} \\
+        \implies& \frac{d}{dt} ( t \cdot s^{-1} - 30)^2 = 2u \cdot \frac{du}{dt} = 2 (t \cdot s^{-1} - 30) \cdot s^{-1} \\
+        \implies& \alpha = \frac{d\omega}{dt} = \frac{1}{100} \cdot 2 (t \cdot s^{-1} - 30) \cdot s^{-1} = \frac{2}{100} (t \cdot s^{-1} - 30) \cdot s^{-1} \\
+        =& \frac{t - 30}{50} \text{rad/s}^2
+    \end{align*}
+
+    Ved at indsætte $t=0, 15, 30s$ får vi
+    \[
+        \alpha(0) = -0.6 \text{rad/s}^2
+        \qquad \alpha(15) = -0.3 \text{rad/s}^2
+        \qquad \alpha(30) = 0 \text{rad/s}^2
+    \]
+}
+
+\newpage
+\subsection{Formlerne for konstant vinkel-acceleration}
+
+Under konstant vinkel-acceleration gælder de samme formler som kinematik, bare lidt andeledes:
+
+\begin{align*}
+    \omega_\text{avg} &= \frac{\omega_0 + \omega}{2} \\
+    \theta_f &= \theta_0 + \omega_\text{avg} t \\
+    \theta_f &= \theta_0 + \omega_0 t + \frac{1}{2} \alpha t^2 \\
+    \omega_f &= \omega_0 + \alpha t \\
+    \omega_f^2 &= \omega_0^2 + 2 \alpha (\Delta \theta)
+\end{align*}
+
+\example{
+    Et hjul med $r=4.5 \text{cm}$ accelererer med $110 \text{rad/s}^2$ i $2s$ fra hvile.
+    Hvad er den endelige vinkelhastighed $\omega_f$, og hvor mange omgange har hjulet drejet?
+}{
+    Hastigheden kan findes ved
+    \[
+        \omega_f = \omega_0 + \alpha t = 0 + 110 \text{rad/s}^2 \cdot 2s = 220 \text{rad/s}
+    \]
+
+    Antallet af omgange kan findes ved
+    \[
+        \theta_f = \theta_0 + \omega_0 t + \frac{1}{2} \alpha t^2 = 0 + 0 \cdot 2s + \frac{1}{2} \cdot 110 \text{rad/s}^2 \cdot (2s)^2 = 220 \text{rad}
+    \]
+    Og da en omgang er $2\pi$ radianer, får vi
+    \[
+        \text{Antal omgange} = \frac{220}{2\pi} \approx 35.0
+    \]
+}
+
+\example{
+    Et hjul drejer med $\omega_0 = 220 \text{rad/s}$ og bremses med konstant acceleration $\alpha = -300 \text{rad/s}^2$.
+    Hvor lang tid går der før hjulet er stoppet?
+}{
+    Vi kender acceleration, start-vinkelhastighed $\omega_0$, slut-vinkelhastighed $\omega_f$, og vinkel-acceleration $\alpha$, og derfor kan vi bruge formlen:
+    \[
+        \omega_f = \omega_0 + \alpha t
+        \implies
+        \frac{\omega_f - \omega_0}{\alpha} = t
+        \implies
+        \frac{0 - 220 \text{rad/s}}{-300 \text{rad/s}^2} = t
+        \approx 0.733 \text{s}
+    \]
+}
+
+\example{
+    En fly-propel starter med en hastighed på $30 \text{rad/s}$ ved $t_0=0$, og falder lineært til $0 \text{rad/s}$ på $5 \text{s}$.
+    Hvad er accelerationen, og hvor langt drejer propellen i radianer på den de 5 sekunder?
+}{
+    Accelerationen kan findes ved
+    \[
+        \alpha = \frac{\omega_f - \omega_0}{t} = \frac{0 - 30 \text{rad/s}}{5 \text{s}} = -6 \text{rad/s}^2
+    \]
+    Og den afstand propellen drejer kan findes ved
+    \[
+        \theta_f = \theta_0 + \omega_0 t + \frac{1}{2} \alpha t^2 = 0 + 30 \text{rad/s} \cdot 5 \text{s} + \frac{1}{2} (-6 \text{rad/s}^2) (5 \text{s})^2 = 150 \text{rad} - 75 \text{rad} = 75 \text{rad}
+    \]
+    Alternativt kan vi bemærke, at hvis vi plotter vinkel-hastigheden vil vi få en trekant med $g=5 \text{s}$ og $h=30 \text{rad/s}$, og derfor kan vi finde arealet under kurven ved at bruge formlen for arealet af en trekant:
+    \[
+        A = \frac{1}{2} g h = \frac{1}{2} \cdot 5 \text{s} \cdot 30 \text{rad/s} = 75 \text{rad}
+    \]
+}
+
+\subsection{Sammenhængen mellem rotation og translation}
+Accelerationen af et punkt på en roterende genstand er:
+\[
+    \vec a = \vec a_t + \vec a_c = \vec \alpha \times \vec r + \vec \omega \times (\vec \omega \times \vec r)
+    \qquad
+    | \vec a | = \sqrt{a_t^2 + a_c^2} = \sqrt{(r \alpha)^2 + (r \omega^2)^2}
+\]
+
+Centripetal-acceleration $a_c$ peger altid vinkelret mod centrum af rotation, og skyldes at punktet på cirklen ændrer retning.
+
+Tangential-acceleration $a_t$ peger i retning af tangenten til cirklen, og skyldes at punktet på cirklen ændrer hastighed.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{l|l|l}
+        \textbf{Rotation} & \textbf{Translation} & \textbf{Sammenhæng} \\
+        $\theta$ & $s$ & $\theta = \frac{s}{r}$ \\
+        $\omega$ & $v_t$ & $\omega = \frac{v_t}{r}$ \\
+        $\alpha$ & $a_t$ & $\alpha = \frac{a_t}{r}$ \\
+        & $a_c$ & $a_c = \frac{v_t^2}{r}$
+    \end{tabular}
+\end{table}
+
+\example{
+    En centrifuge med $r=0.2m$ går fra $10.000 \text{rpm}$ til $0 \text{rpm}$ på $30s$ under konstant acceleration.
+    Centrifugen drejer mod uret. Hvad er den \emph{totale acceleration} af kanten af centrifugen ved $t=29s$, og hvilken retning peger vektoren?
+}{
+    Først omskriver vi rpm til $rad/s$:
+    \[
+        10.000 \text{rpm} \cdot \frac{2 \pi}{60} \approx 1047.2 \text{rad/s}
+    \]
+    Nu finder vi vinkel-acceleration $\alpha$:
+    \[
+        \alpha = \frac{\omega_f - \omega_0}{t} = \frac{0 - 1047.2 \text{rad/s}}{30s} \approx -34.9 \text{rad/s}^2
+    \]
+    Nu kan vi finde tangential-acceleration $a_t$ ved kanten af centrifugen:
+    \[
+        a_t = r \cdot \alpha = 0.2m \cdot -34.9 \text{rad/s}^2 \approx -7 m/s^2
+    \]
+    Vinkel-hastigheden ved $t=29s$ kan findes ved
+    \[
+        \omega = \omega_0 + \alpha t = 1047.2 \text{rad/s} + (-34.9 \text{rad/s}^2) \cdot 29s = 35.1 \text{rad/s}
+    \]
+    Derfor er tangential-hastigheden ved $t=29s$:
+    \[
+        v_t = r \cdot \omega = 0.2m \cdot 35.1 \text{rad/s} \approx 7 m/s
+    \]
+    Vi kan nu finde centripetal-acceleration $a_c$ ved kanten af centrifugen ved $t=29s$:
+    \[
+        a_c = \frac{v_t^2}{r} = \frac{(7 m/s)^2}{0.2m} \approx 245 m/s^2
+    \]
+    Nu har vi de to accelerationer, og kan finde den totale ved:
+    \[
+        |\vec a| = \sqrt{a_t^2 + a_c^2} = \sqrt{(-7 m/s^2)^2 + (245 m/s^2)^2} \approx 245 m/s^2
+    \]
+    \[
+        \theta_a = \arctan \left( \frac{a_t}{a_c} \right) = \arctan \left( \frac{-7 m/s^2}{245 m/s^2} \right) \approx -1.64^\circ
+    \]
+    $-1.64^\circ$ betyder at vektoren peger $1.64^\circ$ ved siden af centripetal-acceleration, i retning med uret.
+    Dette er forventeligt, da tangential-accelerationen peger med uret (det bremser noget der drejer mod uret), og centripetal-accelerationen peger mod centrum af rotation.
+}
+
+\subsection{Moment of Inertia - Kinetisk energi for rotation}
+Moment of inertia $I$ er summen af massen af små opdelinger af et objekt $m_j$ ganget kvadratet af radiusen for punktet $r_j$:
+\[
+    I = \sum_j m_j r_j^2
+\]
+
+Det større masse, og det længere fra centrum massen er, jo større moment of inertia har objektet, og jo sværere er det at ændre dets rotation.
+
+\subsubsection{Kinetisk energi for rotation}
+\[
+    K = \frac{1}{2} I \omega^2
+\]
+
+\example{
+    En pind $l=0.5m$ og $m \approx 0$ med roterer på midten $l=0.25m$ om et fast punkt.
+    Pinden har vægte ved $r=0.25, 0.15, 0.05, -0.05, -0.15, -0.25m$, alle med massen $m=0.02kg$.
+    Hvilken moment of inertia har systemet, og hvilken kinetisk energi har det hvis det drejer med $5 \text{rps}$?
+}{
+    Vi bruger formlen for moment of inertia, men hiver $m_j$ ud af summen, da den er konstant.
+    \begin{align*}
+        I = \sum_j m_j r_j^2 = m \sum_j r_j^2 &= 0.02kg \cdot (2 \cdot0.25^2 + 2 \cdot 0.15^2 + 2 \cdot 0.05^2) m^2 \\
+        &= 0.02kg \cdot (0.0625 + 0.0225 + 0.0025) m^2 \\ 
+        &= 0.02kg \cdot 0.175 m^2 = 0.0035 kg \cdot m^2
+    \end{align*}
+    Nu finder vi vinkelhastigheden ved at omskrive rps til $rad/s$:
+    \[
+        5 \text{rps} \cdot 2\pi \approx 31.42 \text{rad/s}
+    \]
+
+    Nu bruger vi formlen for kinetisk energi for rotation
+    \[
+        K = \frac{1}{2} I \omega^2 = \frac{1}{2} \cdot 0.0035 kg \cdot m^2 \cdot (31.42 \text{rad/s})^2 = 1.73 J
+    \]
+}
+
+\subsection{Moment of Inertia for almindelige objekter}
+Se side 485 i University Physics.
+
+\example{
+    En helikopter har 4 blade, hver med $m=50kg$ og $l=4m$ fra centrum. Antag at bladene er stænger.
+    Propellen drejer med $300 \text{rpm}$.
+    Hvad er den kinetiske energi for rotation af propellen?
+}{
+    Først omskriver vi rpm til $rad/s$:
+    \[
+        300 \text{rpm} \cdot \frac{2\pi}{60} \approx 31.42 \text{rad/s}
+    \]
+    Vi ved at moment of inertia for en stang der roterer vinkeltret fra enden er:
+    \[
+        I = \frac{M \cdot l^2}{3}
+        = \frac{50kg \cdot (4m)^2}{3} \approx 266.67 kg \cdot m^2
+        \implies I_\text{total} = 4 \cdot 266.67 kg \cdot m^2 = 1066.67 kg \cdot m^2
+    \]
+    Vi kan nu finde den kinetiske energi
+    \[
+        K = \frac{1}{2} I \omega^2 = \frac{1}{2} \cdot 1066.67 kg \cdot m^2 \cdot (31.42 \text{rad/s})^2 \approx 526 kJ
+    \]
+}
+
+\example{
+    En boomerang på $1 kg$ kastes med hastighed $30 m/s$ i en vinkel på $40^\circ$ fra horisonten, og roterer med $10 \text{rps}$.
+    Det er givet at boomerangen har længde $L = 0.7 m$, og at dens moment of inertia er $I = \frac{1}{12} m L^2$.
+    Hvad er den totale kinetiske energi for boomerangen når den slippes, og hvor højt kommer den?
+    Ignorer luftmodstand.
+}{
+    Først omskriver vi rps til $rad/s$:
+    \[
+        10 \text{rps} \cdot 2\pi \approx 62.83 \text{rad/s}
+    \]
+    Nu finder vi dens moment of inertia:
+    \[
+        I = \frac{1}{12} m L^2 = \frac{1}{12} \cdot 1 kg \cdot (0.7 m)^2 \approx 0.0408 kg \cdot m^2
+    \]
+    Nu finder vi dens kinetiske energi for rotation:
+    \[
+        K_\text{rotation} = \frac{1}{2} I \omega^2 = \frac{1}{2} \cdot 0.0408 kg \cdot m^2 \cdot (62.83 \text{rad/s})^2 \approx 80.9 J
+    \]
+    Nu finder vi dens kinetiske energi for translation:
+    \[
+        K_\text{translation} = \frac{1}{2} m v^2 = \frac{1}{2} \cdot 1 kg \cdot (30 m/s)^2 = 450 J
+    \]
+    Derfor er den totale kinetiske energi:
+    \[
+        K_\text{total} = K_\text{rotation} + K_\text{translation} = 80.9 J + 450 J = 530.9 J
+    \]
+    Da der ikke er luftmodstand vil mekanisk energi bevares i systemet. Derfor kan vi skrive
+    \begin{align*}
+        E_\text{start} &= \frac{1}{2} m v_x^2 + \frac{1}{2} m v_y^2 + \frac{1}{2} I \omega^2 \\
+        E_\text{top} &= \frac{1}{2} m v_x^2 + m g h + \frac{1}{2} I \omega^2 \\
+        E_text{start} = E_\text{top} &\implies
+        \frac{1}{2} m v_x^2 + \frac{1}{2} m v_y^2 + \frac{1}{2} I \omega^2 = \frac{1}{2} m v_x^2 + m g h + \frac{1}{2} I \omega^2 \\
+        &\implies \frac{1}{2} m v_y^2 = m g h \\
+        &\implies h = \frac{v_y^2}{2g} = \frac{(30 m/s \cdot \sin 40^\circ)^2}{2 \cdot 9.81 m/s^2} \approx 18.95 m
+    \end{align*}
+}
+
+\subsection{Beregning af moment of inertia}
+Hvis der ikke er diskrete punkter med masse, men en kontinuerlig masse, skal man bruge integrale for at find moment of inertia:
+\[
+    I = \int r^2 dm
+\]
+
+\example{
+    Find moment of inertia for en tynd stang med rotations-akse i midten, og uniform fordeling af masse.
+}{
+    Siden fordelingen af masse er uniform, vil massen på et givent punkt være
+    \[
+        \lambda = \frac{M}{L} \implies m = \lambda \cdot l \implies dm = \lambda dl
+    \]
+    Vi anser stangen for at ligge langs $x$-aksen, og derfor er $l = x$, hvilket giver $dm = \lambda dx$.
+    Nu kan vi integrere:
+    \[
+        I = \int_{-L/2}^{L/2} r^2 dm = \int_{-L/2}^{L/2} x^2 \lambda dx = \lambda \int_{-L/2}^{L/2} x^2 dx = \lambda \left[ \frac{x^3}{3} \right]_{-L/2}^{L/2} = \lambda \cdot \frac{L^3}{12} = \frac{M L^2}{12}
+    \] 
+}
+
+\subsubsection{Parrallel-akse sætningen}
+Hvis moment of inertia for et objekt er kendt for en rotations-akse gennem massemidtpunktet, kan ethvert andet moment of inertia gennem en rotations-akse som er akse-parallel til den givne akse findes ved at bruge formlen:
+\[
+    I_\text{parallel} = I_\text{center} + M d^2
+\]
+
+\example{
+    Hvad er $I$ for samme tynde stang som farrige, hvis rotations-aksen er for enden af stangen?
+}{
+    Den nye rotations-akse er parallel, og den er $d = L/2$ væk fra den gamle akse, derfor kan vi skrive:
+    \[
+        I_\text{parallel} = I_\text{center} + M d^2 = \frac{M L^2}{12} + M \left( \frac{L}{2} \right)^2 = \frac{M L^2}{12} + \frac{M L^2}{4} = \frac{M L^2}{3}
+    \]
+}
+
+\subsection{Sammensattte objekter}
+Hvis et objekt er sammensat af flere simplere objekter, kan man finde hver objekts moment of inertia \emph{omkring den samme akse}, og lægge dem sammen for at finde det totale moment of inertia:
+\[
+    I_\text{total} = \sum_j I_j
+\]
+
+\example{
+    En stang af længde $L$ har i den ene ende omdrejnings-aksen, og i den anden ende en disk med radius $R$ og midtpunkt $L+R$ væk fra omdrejnings-aksen.
+    Hvad er det totale moment of inertia for systemet?
+}{
+    Vi kender allerede moment of inertia for en stang med omdrejnings-akse i enden:
+    \[
+        I_\text{stang} = \frac{1}{3} M_r L^2
+    \]
+    Vi kender også moment of inertia for en disk med omdrejnings-akse i midten:
+    \[
+        I_\text{disk, center} = \frac{1}{2} M_d R^2
+    \]
+    Ved brug af parallel-akse sætningen kan vi finde moment of inertia for disken med omdrejnings-akse i enden af stangen:
+    \[
+        I_\text{disk} = I_\text{disk, center} + M_d (L+R)^2 = \frac{1}{2} M_d R^2 + M_d (L+R)^2
+    \]
+    Derfor må den totale moment of inertia være
+    \[
+    I_\text{total} = I_\text{stang} + I_\text{disk} = \frac{1}{3} M_r L^2 + \frac{1}{2} M_d R^2 + M_d (L+R)^2
+    \]
+}
+
+\subsection{Torque}
+Givet en kraft $\vec F$ der virker på et punkt med position $\vec r$ fra rotations-aksen, så er \emph{torque} $\vec \tau$ omkring rotations-aksen givet ved:
+\[
+    \vec r \times \vec F = \vec \tau
+\]
+
+Enheden for torque er $N \cdot m$ (Newton-meter).
+
+\[
+    \tau \propto \vec F \qquad \tau \propto r \qquad \tau \propto \sin \theta
+\]
+Absolutværdien af torque findes ved:
+\[
+    \tau = r F \sin \theta
+\]
+
+$r_\perp$ er distancen fra rotations-aksen til linjen for kraften.
+
+\[
+    r_\perp = r \sin \theta
+    \qquad | \vec \tau| = r_\perp F
+\]
+
+Hvis kraft-vektoren peger vinkelret på radius-vektoren, så er $r_\perp = r$, og hvis kraft-vektoren peger langs radius-vektoren, så er $r_\perp = 0$.
+
+Torque er positiv mod uret, og negativ med uret.
+
+Hvis mere end en torque virker på et objekt, er den totale:
+\[
+    \vec \tau_\text{total} = \sum_j \vec \tau_j
+\]
+
+\subsubsection{Løsningsmetode}
+Givet flere kræfter der påvirker et objekt:
+\begin{itemize}
+    \item Find absolutværdien af hver torque med $|\vec tau| = r F \sin \theta$.
+    \item Bestem omdrejnings-retning for hver torque med $\vec r \times \vec F$.
+    \item Læg alle torque med fortegn sammen for at finde resulterende torque.
+\end{itemize}
+
+\bemærk{
+    En kraft der peger mod uret giver positiv torque. Med uret giver negativ torque.
+}
+
+\subsection{Newtons 2. lov for rotation}
+\[
+    F = m \cdot r \cdot \alpha
+    \quad \implies \quad
+    \tau = I \cdot \alpha
+    \quad \implies \quad
+    \sum_j \vec \tau_j = I \cdot \alpha
+    \quad \land \quad
+    \sum_j \tau_j = I \cdot \alpha
+\]
+
+\example{
+    En mand drejer en disk med radius $R=1.5m$, masse $M = 50kg$. På disken er der en vægt $r = 1.25 m$, $m=18kg$.
+    Manden skubber på kanten af disken vinkelret på radiusen med en kraft på $F=250N$.
+    Hvilken vinkel-acceleration $\alpha$ bliver skabt?
+    Ignorer friktion.
+}{
+    Først finder vi moment of inertia for disken:
+    \[
+        I_\text{disk} = \frac{1}{2} M R^2 = \frac{1}{2} \cdot 50kg \cdot (1.5m)^2 = 56.25 kg \cdot m^2
+    \]
+    Nu finder vi moment of inertia for vægten ved brug af parallel-akse sætningen:
+    \[
+        I_\text{vægt} = I_\text{vægt, center} + m r^2 = 0 + 18kg \cdot (1.25m)^2 = 28.125 kg \cdot m^2
+    \]
+    Derfor er det totale moment of inertia:
+    \[
+        I_\text{total} = I_\text{disk} + I_\text{vægt} = 56.25 kg \cdot m^2 + 28.125 kg \cdot m^2 = 84.375 kg \cdot m^2
+    \]
+    Nu finder vi torque:
+    \[
+        |\vec \tau| = r F \sin \theta = 1.5m \cdot 250N \cdot 1 = 375 N\cdot m
+    \]
+    Endelig kan vi finde vinkel-acceleration ved at bruge Newtons 2. lov for rotation:
+    \[
+        \alpha = \frac{\tau}{I} = \frac{375 N\cdot m}{84.375 kg \cdot m^2} = 4.44 rad/s^2
+    \]
+}
+
+\subsection{Work-energy theorem for rotation (Arbejde)}
+Når et objekt bliver skubbet $\theta$ \emph{radianer} om en omdrejnings-akse, er arbejdet det kræver givet ved:
+\[
+    dW = \left(\sum_j \tau_j \right) d\theta
+\]
+
+Arbejde er stadigt ændring i kinetisk energi, og derfor kan vi skrive:
+\[
+    W = \Delta K = \frac{1}{2} I \omega_f^2 - \frac{1}{2} I \omega_0^2
+\]
+
+Energien krævet for at gå fra $A$ til $B$ er:
+\[
+    W_{A \to B} = \int_{\theta_A}^{\theta_B} \left( \sum_j \tau_j \right) d\theta
+\]
+
+\example{
+    En torque af $12 N\cdot m$ virker på en disk med $I = 30 kg \cdot m^2$.
+    Disken's omdrejnings-akse er i midten, og den starter fra hvile.
+    Hvad er dens vinkel-hastighed efter $8$ omdrejninger?
+}{
+    Vi bemærker, at $8$ omdrejninger er $16\pi$ radianer.
+
+    Arbejde er ændring i kinetisk energi, så vi vil finde arbejdet fra $\theta = 0$ til $\theta = 16\pi$.
+
+    For at finde arbejdet, kan vi bruge formlen for ændring i arbejde, torque, og vinkel:
+    \[
+        W_{A \to B} = \int_{\theta_A}^{\theta_B} \left( \sum_j \tau_j \right) d\theta
+        = \int_0^{16\pi} 12 N\cdot m \cdot d\theta = 12 N\cdot m \cdot 16\pi rad = 192\pi J
+    \]
+    Disken har derfor en kinetisk energi på $192\pi J$ efter $8$ omdrejninger, og derfor kan vi finde vinkel-hastigheden ved at bruge formlen for kinetisk energi for rotation:
+    \[
+        K = \frac{1}{2} I \omega^2
+        \implies
+        \omega = \sqrt{\frac{2K}{I}} = \sqrt{\frac{2 \cdot 192\pi J}{30 kg \cdot m^2}} = 6.34 rad/s
+    \]
+}
+
+\subsection{Effekt}
+Effekt $P$ er arbejde over tid:
+\[
+    P = \frac{dW}{dt} = \left( \sum_j \tau_j \right) \frac{d\theta}{dt} = \left( \sum_j \tau_j \right) \omega
+\]
+
+\example{
+    En motor leverer en effekt på $9.0 \times 10^4 W$ og drejer med $300 \text{rpm}$.
+    Hvad er den torque motoren leverer?
+}{
+    Først omskriver vi rpm til $rad/s$:
+    \[
+        300 \text{rpm} \cdot \frac{2\pi}{60} \approx 31.42 \text{rad/s}
+    \]
+
+    Vi bruger relationen mellem effekt, torque, og vinkel-hastighed:
+    \[
+        P = \tau \cdot \omega
+        \implies
+        \tau = \frac{P}{\omega} = \frac{9.0 \times 10^4 W}{31.42 \text{rad/s}} \approx 2865 N\cdot m
+    \]
+}
+
+

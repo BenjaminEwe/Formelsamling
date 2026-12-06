@@ -1,0 +1,222 @@
+\section{Angular Momentum}
+
+\subsection{Rullende hjul uden glidning}
+
+Hastigheden af et punkt $P$ på et rullende hjul er givet ved:
+\[
+    \vec v_P = - R \omega \hat i + v_{CM} \hat i
+\]
+
+Hastigheden og accelerationen af massemidtpunktet af et rullende hjul er givet ved:
+\[
+    v_{CM} = R \omega
+    \quad \implies \quad
+    a_{CM} = R \alpha
+\]
+
+Kendes radius og vinkel drejet kan distance rullet også findes:
+\[
+    d_{CM} = R \theta
+\]
+
+\subsection{Rullende objekter på skråning uden glidning - massemidtpunkt}
+Et rullende objekt på en skråning med vinkel $\theta$, som ikke glider, har accelerationen:
+\[
+    a_{CM} = \frac{m g \sin \theta}{m + I_{CM}/r^2}
+\]
+
+\example{
+    En cylinder ruller ned ad en skråning med vinkel $\theta$ uden at glide.
+    Hvad er dens translationelle og vinkel-acceleration?
+}{
+    Siden en cylinder har $I_{CM} = \frac{1}{2} m r^2$, kan vi indsætte det i formlen for translationel accelerationen:
+    \[
+        a_{CM} = \frac{m g \sin \theta}{m + \frac{1}{2} m r^2 / r^2} 
+        = \frac{m}{m + \frac{1}{2} m} g \sin \theta
+        = \frac{2}{3} g \sin \theta
+    \]
+    Herfra kan vi finde dens vinkel-acceleration:
+    \[
+        a_{CM} = R \alpha \implies \alpha = \frac{a_{CM}}{r} = \frac{2}{3r} g \sin \theta
+    \]
+}
+
+For at en rulende cylinder ikke skal glide, skal friktionen være:
+\[
+    \mu_s > \frac{1}{3} \tan \theta
+\]
+
+\subsection{Rullende objekter på skråning med glidning}
+
+\subsection{Bevarelses af mekanisk energi}
+Hvis et rullende objekt ikke påvirkes af ikke-konservative kræfter som friktion, vil den mekaniske energi være bevaret:
+\[
+    E_{total} = \frac{1}{2} m v_{CM}^2 + \frac{1}{2} I_{CM} \omega^2 + m g h = \text{konstant}
+\]
+
+\bemærkBig{
+    For at noget ruller skal der være statisk friktion, men punktet der har kontakt med underlaget vil have en bevægelse på $0$ i forhold til underlaget, og derfor vil der ikke være noget arbejde udført af friktionen.
+}
+
+\example{
+    Et hult cylinder ruller ned ad en skråning på $h=25m$ uden at glide, og uden luftmodstand.
+    Cylinderen har masse $m=5kg$ og radius $r=0.25m$.
+    Hvad er dens hastighed i bunden af skråningen?
+}{
+    Vi bruger bevarelsen af mekanisk energi:
+    \[
+        m g h = \frac{1}{2} m v_{CM}^2 + \frac{1}{2} I_{CM} \omega^2
+    \]
+
+    For at hjul der ikke glider gælder:
+    \[
+        v_{CM} = R \omega \implies \omega = \frac{v_{CM}}{R}
+    \]
+    Vi kender også moment of inertia for et hult cylinder:
+    \[
+        I_{CM} = m r^2
+    \]
+    Indsætter vi det hele i energiligningen får vi:
+    \begin{align*}
+        m g h &= \frac{1}{2} m v_{CM}^2 + \frac{1}{2} m r^2 \left( \frac{v_{CM}}{r} \right)^2 \\
+        &= \frac{1}{2} m v_{CM}^2 + \frac{1}{2} m v_{CM}^2 \\
+        &= m v_{CM}^2 \\
+        &\implies v_{CM} = \sqrt{g h} = \sqrt{9.81 \cdot 25} \approx 15.7 m/s
+    \end{align*}
+}
+
+\subsection{Angular Momentum}
+Angular momentum måles i $\text{kg} \cdot \text{m}^2/\text{s}$, og for en partikkel er det givet ved:
+\[
+    \vec L = \vec r \times \vec p
+\]
+Hvor $\vec r$ er positionen af partikkelen i forhold til et referencepunkt (ofte rotationsaksen) og $\vec p$ er partikkelens lineære momentum.
+
+Størrelsen af angular momentum er givet ved:
+\[
+    L = r p \sin \theta
+    \qquad
+    r_\perp = r \sin \theta \implies L = r_\perp p = r_\perp m v
+\]
+Hvor $\theta$ er vinklen mellem $\vec r$ og $\vec p$.
+
+\subsection{Sammenhæng mellem angular momentum og torque}
+\[
+    \sum \vec \tau = \frac{d\vec L}{dt}
+\]
+
+\example{
+    En meteor ved $\vec r = 25km \hat i + 25km \hat j$ falder mod jorden med en lineær momentum ved $t_0$ på $\vec p = 15 \text{kg} (-2 \text{km/s} \hat j)$.
+    Meteoren har en acceleration på $2 \text{m/s}^2 (- \hat j)$.
+    Hvad er meteorens angular momentum omkring $0 \hat i + 0 \hat j$ ved $t_0$?
+}{
+    Angular momentum ved $t_0$ er givet ved:
+    \begin{align*}
+        \vec L &= \vec r \times \vec p = (25km \hat i + 25km \hat j) \times (15kg (-2km/s) \hat j) \\
+        &= \begin{bmatrix}
+            25000 \\ 25000 \\ 0
+        \end{bmatrix}
+        \times
+        \begin{bmatrix}
+            0 \\ -30000 \\ 0
+        \end{bmatrix}
+        = \begin{bmatrix}
+            0 \\ 0 \\ -750000000
+        \end{bmatrix} \text{kg} \cdot \text{m}^2/\text{s}
+        = -7.5 \times 10^8 \hat k \text{ kg} \cdot \text{m}^2/\text{s}
+    \end{align*}
+}
+
+\subsection{Angular momentum for flere partikler}
+Et system af partikler's angular momentum er summen af hver partikel's angular momentum:
+\[
+    \vec L_{total} = \sum_i \vec r_i \times \vec p_i = \sum_i \vec L_i
+\]
+
+Dermed er torque på et system af partikler:
+\[
+    \sum \vec \tau = \frac{d\vec L_{total}}{dt} = \sum_i \tau_i
+\]
+
+\subsection{Angular momentum for et stift legeme}
+For et stift legeme er angular momentum givet ved:
+\[
+    \vec L = I \vec \omega
+\]
+
+\example{
+    En pind med længde $L=2m$ og masse $m=3kg$ roterer omkring et punkt i den ene ende med en vinkelhastighed på $\omega = 4 \text{rad/s}$.
+    Hvad er dens angular momentum? Hvad ville dens torque være hvis den accelererede fra hvile til denne vinkelhastighed på $2s$?
+}{
+    For en pind roterende omkring et punkt i den ene ende er moment of inertia givet ved:
+    \[
+        I = \frac{1}{3} m L^2 = \frac{1}{3} \cdot 3kg \cdot (2m)^2 = 4 kg \cdot m^2
+    \]
+    Dermed er angular momentum:
+    \[
+        \vec L = I \vec \omega = 4 kg \cdot m^2 \cdot 4 rad/s = 16 kg \cdot m^2/s
+    \]
+
+    For at finde torque, bruger vi sammenhængen mellem torque og angular momentum:
+    \[
+        \sum \vec \tau = \frac{d\vec L}{dt} = \frac{\vec L - 0}{2s} = \frac{16 kg \cdot m^2/s}{2s} = 8 N \cdot m
+    \]
+}
+
+\subsection{Bevarelse af angular momentum}
+Når en is-skøjter trækker armene ind, reduceres moment of inertia, og siden angular momentum bevares, øges vinkelhastigheden.
+
+Angular momentum bevares i systemer uden nogen net ekstern torque.
+
+For et system af flere objekter, kan de udveksle angular momentum, men summen vil være konstant, såfremt der ikke er nogen ekstern torque.
+
+\example{
+    Et flywheel drejer med $\omega_1 = 600 \text{rpm}$.
+    Et andet flywheel med 3 gange moment of inertia og i hvile kobles til det første flywheel.
+    Hvad er vinkelhastiheden for de sammensatte flywheels, og hvor meget energi gik tabt i processen?
+}{
+    Vi ved at angular momentum $I \cdot \omega$ bevares, så:
+    \[
+        I \cdot \omega_1 = (4 I) \cdot \omega_f
+    \]
+    Hvor $I$ er moment of inertia for det første flywheel, og $4I$ er moment of inertia for det sammensatte system (da det andet flywheel har 3 gange moment of inertia og det første har $I$).
+
+    Siden moment of inertia 4-dobles, vil vinkelhastigheden blive en fjerdedel:
+    \[
+        \omega_f = \frac{\omega_1}{4} = \frac{600 \text{rpm}}{4} = 150 \text{rpm}
+    \]
+
+    Siden kinetisk energi er givet ved $K = \frac{1}{2} I \omega^2$, kan vi finde den oprindelige og endelige energi:
+    \[
+        K_1 = \frac{1}{2} I \omega_1^2
+        \quad \text{og} \quad
+        K_f = \frac{1}{2} (4I) \omega_f^2
+        = 2 I \omega_f^2
+        = 2 I \left( \frac{\omega_1}{4} \right)^2
+        = 2 I \frac{\omega_1^2}{16}
+        = \frac{1}{8} I \omega_1^2
+    \]
+    Vi kan se at $K_1$ er 4 gange $K_f$, så $3/4$ af energien gik tabt.
+}
+
+\subsection{Gyroskoper}
+Et drejende gyroskop vil lave en præcession omkring en akse vinkelret på både rotationsaksen og tyngdekraften, med en vinkelhastighed givet ved:
+\[
+    \omega_\text{precession} = \frac{m g r}{I \omega_\text{spin}}
+\]
+
+\example{
+    Et gyroskop, der anses som en disk på en masse-løs pind, med masse $m=0.3 \text{kg}$ og radius $r=0.05 \text{m}$ spiner med en vinkelhastighed $\omega_\text{spin} = 20 \text{rps}$.
+    Gyroskopets massemidtpunkt ligger $0.05 \text{m}$ fra rotationsaksen.
+    Hvad er gyroskopets præcessionshastighed?
+}{
+    Først finder vi moment of inertia for en disk:
+    \[
+        I = \frac{1}{2} m r^2 = \frac{1}{2} \cdot 0.3 \text{kg} \cdot (0.05 \text{m})^2 = 0.000375 \text{kg} \cdot \text{m}^2
+    \]
+    Nu kan vi indsætte værdierne i formlen for præcessionshastighed:
+    \[
+        \omega_\text{precession} = \frac{m g r}{I \omega_\text{spin}} = \frac{0.3 \text{kg} \cdot 9.81 \text{m/s}^2 \cdot 0.05 \text{m}}{0.000375 \text{kg} \cdot \text{m}^2 \cdot (20 \text{rps} \cdot 2\pi)} 
+        = \frac{0.14715}{0.000375 \cdot 125.66} = \frac{0.14715}{0.04712} \approx 3.12 \text{rad/s}
+    \]
+}

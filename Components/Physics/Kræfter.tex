@@ -4,9 +4,9 @@
     N = kg \cdot \frac{m}{s^2}
 \]
 
-\subsubsection{Newtons Love}
+\subsection{Newtons Love}
 \begin{enumerate}
-    \item Et objekt ændrer kun hastighed eller retning hvis det påvirkes af en ekstern kraft.
+    \item Et objekt ændrer kun hastighed eller retning hvis det påvirkes af en ekstern kraft.\footnote{Summen af eksterne kræfter er ikke nul.}
     \item $F = ma$ (med retning $\vec F = m\vec a$).
     \item For hver handling er der en lige og modsat reaktion.
 \end{enumerate}
@@ -15,6 +15,24 @@ Den samlede eksterne kraft på et objekt er summen af all eksterne kræfter der 
 
 \subsubsection{Vægt}
 Vægt defineres $\vec w = m \cdot \vec g$ i vektorform of $w = m \cdot g$ i skalarform.
+
+\example{
+    Et lod $m=10kg$ hænger i en snor i en elevator.
+    En måling viser at loddet vejer $w=300N$.
+    Hvilken vej bevæger elevatoren sig, og hvad er dens acceleration?
+}{
+    Vægt er $m \cdot a$, og en del af dette kommer fra tyngdekraften $mg$:
+    \[
+        m \cdot g = 10 \cdot 9.81 = 98.1N
+    \]
+    De restende $300N - 98.1N = 201.9N$ kommer fra elevatorens acceleration, så:
+    \[
+        a = \frac{201.9N}{10kg} = 20.19 \frac{m}{s^2}
+    \]
+    Elevatorens acceleration er $20.19 \frac{m}{s^2}$ opad.
+
+    Det kan dog ikke siges hvilken retning elevatoren bevæger sig, da accelerationen både kunne være bremsning nedad eller acceleration opad.
+}
 
 \subsubsection{Normalkraft}
 Normalkraften virker vinkelret på en overflade. 
@@ -37,7 +55,7 @@ Hvor $\theta$ er vinklen mellem snoren og den horisontale linje.
 \subsubsection{Fjeder-kræft}
 Fjeder-kræften modarbejder forlængelsen og kompression.
 \[
-    F = k \cdot x \kildetag{Hookes lov}
+    F = -k \cdot (x-x_0) \kildetag{Hookes lov}
 \]
 Hvor $k$ er fjederkonstanten og $x$ er fjederens forlængelse eller kompression.
 
@@ -67,21 +85,33 @@ Hvis et objekt bevæger sig ned ad en hældning med konstant fart, er friktions-
     \mu_k = \tan(\theta)
 \]
 
-\subsection{Centripetal kraft}
-Centripetal kraften er den kraft der kræves for at holde et objekt i en cirkulær bane, og peger mod centrum af cirklen.
-\[
-    F_c = m \cdot a_c = m \cdot r \cdot \omega^2 = m \frac{v^2}{r}
-\]
+\example{
+    En flaske med masse $m$ skubbes hen af en disk med en hastighed $v_0$ og stopper efter $L$ meter.
+    Hvad er friktions-koefficenten mellem flasken og disken?
+}{
+    Ved slutningen har vi ligningen:
+    \[
+        v^2 = v_0^2 + 2 a x \implies 0 = v_0^2 + 2 a L \implies a = -\frac{v_0^2}{2L}
+    \]
+    Den eneste kraft der virker til at stoppe flasken er friktion, så $f_k = -ma$:
+    \[
+        \mu_k N = -m a = m \cdot \frac{v_0^2}{2L} \implies \mu_k = \frac{v_0^2}{2L g}
+    \]
+}
 
-\subsection{Krængede kurver}
-Bevægelse langs en krænget kurve giver en centripetal kraft der peger mod indersiden af kurven, uden at bruge friktion til at opnå det.
-
-\subsubsection{Perfekt Krængning}
-
-En perfekt krængning er en krænget kurve hvor ingen friktion er nødvendig for at holde objektet på banen. Sammenhængen mellem krængningsvinklen $\theta$ og hastigheden $v$ er:
-\[
-    \tan(\theta) = \frac{v^2}{r \cdot g}
-\]
+\example{
+    En blok med masse $m$ står på en hældning med vinkel $\theta$ målt i grader, som har friktions-koefficient $\mu_s$.
+    Hvad er den maksimale vinkel $\theta$ før blokken begynder at glide ned ad hældningen?
+}{
+    Først omsrkiver vi til radianer:
+    \[
+        \theta_{rad} = \frac{\pi}{180} \cdot \theta_{deg}
+    \]
+    Blokken vil begynde at glide når den nedadgående kraft overstiger den statiske friktion:
+    \[
+        mg \sin(\theta_{rad}) > \mu_s mg \cos(\theta_{rad}) \implies \tan(\theta_{rad}) > \mu_s \implies \theta_{rad} > \arctan(\mu_s)
+    \]
+}
 
 \subsection{Luftmodstand}
 Luftmodstand virker mod bevægelsesretningen af objekter der bevæger sig gennem væsker.
@@ -94,6 +124,8 @@ Hvor $\rho =$ væskens densitet, $v =$ hastighed, $C =$ luftmodstands-koefficien
 Terminal-hastigheden er hastigheden påkrævet for $F_D = mg$:
 \[
     v_t = \sqrt{\frac{2mg}{\rho C A}}
+    \implies
+    \rho C A = \frac{2mg}{v_t^2}
 \]
 
 \subsubsection{Stoke's Lov}
@@ -102,3 +134,147 @@ Stoke's lov beskriver luftmodstand for små objekter i en væske:
     F_D = 6 \pi \eta r v
 \]
 Hvor $\eta =$ væskens viskositet, $r =$ radius af objektet, og $v =$ hastighed.
+
+\example{
+    En mand med $m=70kg$ springer med faldsærm og opnår terminal-hastigheden $v_t = 15 m/s$.
+    En anden mand med $m=90kg$ springer med samme faldskærm.
+    Hvad er hans terminal-hastighed?
+}{
+    Vi kan finde den konstante del af problemet $\rho C A$ ved at bruge den første mands data:
+    \[
+        \rho C A = \frac{2mg}{v_t^2} = \frac{2 \cdot 70kg \cdot 9.81 m/s^2}{(15 m/s)^2} = 6.116 kg/m
+    \]
+    Nu kan vi bruge denne konstant til at finde den anden mands terminal-hastighed:
+    \[
+        v_t = \sqrt{\frac{2mg}{\rho C A}} = \sqrt{\frac{2 \cdot 90kg \cdot 9.81 m/s^2}{6.116 kg/m}} = 17.0 m/s
+    \]
+}
+\begin{python}
+>>> import math
+>>> m1=70
+>>> m2=90
+>>> v=15
+>>> g = 9.81
+>>> kons = 2*m1*g / v**2
+>>> v2 = math.sqrt(2*m2*g / kons)
+>>> v2
+17.008401285415225
+\end{python}
+
+\example{
+    En cyklist med $m= 80 kg$ kører ned ad en bakke med hældningsprocent $8 \%$ og når en terminal-hastighed.
+    Antag at $D = \frac{1}{2} \rho C A = 0.3 kg/m$.
+    Hvad er cyklistens terminal-hastighed?
+}{
+    Først finder vi hældningsvinklen $\theta$:
+    \[
+        \theta = \arctan\left(\frac{8}{100}\right) = 0.0798 rad
+    \]
+    Nu kan vi bruge denne vinkel til at finde tyngekraftens komponent ned ad bakken:
+    \[
+        F_{grav} = mg \sin(\theta) = 80kg \cdot 9.81 m/s^2 \cdot \sin(0.0798) = 62.5 N
+    \]
+    Ved terminal-hastighed er denne kraft lig med luftmodstanden:
+    \[
+        D v^2 = F_{grav} \implies v = \sqrt{\frac{F_{grav}}{D}} = \sqrt{\frac{62.5 N}{0.3 kg/m}} = 14.44 m/s
+    \]
+}
+
+\begin{python}
+>>> m = 80
+>>> g = 9.81
+>>> theta = math.atan(8/100)
+>>> D = 0.3
+>>> Fgrav = m * g * math.sin(theta)
+>>> v = math.sqrt(Fgrav/D)
+>>> v
+14.443458778701183
+\end{python}
+
+\subsection{Inertial-system}
+Et inertial-system er et reference-system hvor Newtons love gælder. Det er et system der ikke accelererer, og hvor objekter i bevægelse forbliver i bevægelse med konstant hastighed, og objekter i hvile forbliver i hvile, medmindre de påvirkes af en ekstern kraft.
+
+Et ikke-inertial-system vil have fiktive kræfter, som centrifugal-kraften og Coriolis-kraften, der opstår på grund af systemets acceleration.
+
+\subsection{Centripetal kraft}
+\label{sec:centripetal_force}
+Centripetal kraften er den kraft der kræves for at holde et objekt i en cirkulær bane, og peger mod centrum af cirklen.
+\[
+    F_c = m \cdot a_c = m \cdot r \cdot \omega^2 = m \frac{v^2}{r}
+\]
+
+\subsection{Cirkel-bevægelse}
+I cirkelbevægelsen er størrelserne:
+\begin{align*}
+    \vec r &= (x,y) = (r \cos(\theta), r \sin(\theta)) 
+    \iff x = r \cos(\theta) \text{ og } y = r \sin(\theta) \\
+    |\vec r| &= r = \sqrt{x^2 + y^2} \\
+    \theta &= \arctan\left(\frac{y}{x}\right)
+\end{align*}
+
+\label{sec:centripetal_acceleration}
+\begin{align*}
+    v &= r \cdot \omega = \frac{2 \pi r}{T} \qquad& \omega &= \frac{v}{r} = \frac{d \theta}{dt} \\
+    a_c &= r \cdot \omega^2 = v \cdot \omega = \frac{v^2}{r} \qquad& a_t &= r \cdot \alpha = \frac{dv}{dt} \\
+\end{align*}
+
+\subsubsection{Tangent-vektoren}
+\[
+    \hat t = (- \sin(\theta), \cos(\theta))
+\]
+
+\example{
+    Et konisk pendul roterer med snorlængde $L$, og vinkel $\beta$.
+    Kuglen i enden har masse $m$.
+    Hvad er perioden $T$ for pendulet?
+}{
+    Først finder vi radius $R$ af cirkelbanen:
+    \[
+        R = L \sin(\beta)
+    \]
+    Vi ønsker nu at finde den tangentiale hastighed $v$, men først skal vi finde den centripetale acceleration $a_c$ gennem Newtons første og anden lov:
+    \[
+        0 = F_\text{snor} \cos(\beta) - m g \implies F_\text{snor} = \frac{mg}{\cos(\beta)}
+    \]
+    \[
+        m \cdot a_c = F_\text{snor} \sin(\beta) \implies a_c = \frac{F_\text{snor} \sin(\beta)}{m} = g \tan(\beta)
+    \]
+    Siden $a_c = \frac{v^2}{R}$, kan vi nu finde $v$:
+    \[
+        v = \sqrt{a_c R} = \sqrt{g \tan(\beta) L \sin(\beta)}
+    \]
+    Herfra kan vi finde perioden $T$:
+    \[
+        T = \frac{2 \pi R}{v}
+        = 2 \pi \sqrt{\frac{L \sin(\beta)}{g \cos(\beta)}}
+        = 2 \pi \sqrt{\frac{L}{g} \cdot \frac{\sin(\beta)}{\cos(\beta)}}
+        = 2 \pi \sqrt{\frac{L \cos(\beta)}{g}}
+    \]
+}
+
+\example{
+    Hvor hurtigt skal en horisontal centrifuge dreje, for at en masse bliver sidende på vægen?
+}{
+    For at en masse bliver sidende på vægen, skal friktionen være $\ge$ den tyngdekraften:
+    \[
+        0 = F_\text{friktion} - mg \implies \mu_s N = mg \implies N = \frac{mg}{\mu_s}
+    \]
+    Normalkraften $N$ afhænger af den centripetale acceleration:
+    \[
+        a_c = \frac{v^2}{r}
+    \]
+    Derfor må det gælde at
+    \[
+        m \cdot a_c = N \implies m \cdot \frac{v^2}{r} = \frac{mg}{\mu_s} \implies v = \sqrt{\frac{rg}{\mu_s}}
+    \]
+}
+
+\subsection{Krængede kurver}
+Bevægelse langs en krænget kurve giver en centripetal kraft der peger mod indersiden af kurven, uden at bruge friktion til at opnå det.
+
+\subsubsection{Perfekt Krængning}
+
+En perfekt krængning er en krænget kurve hvor ingen friktion er nødvendig for at holde objektet på banen. Sammenhængen mellem krængningsvinklen $\theta$ og hastigheden $v$ er:
+\[
+    \tan(\theta) = \frac{v^2}{r \cdot g}
+\]

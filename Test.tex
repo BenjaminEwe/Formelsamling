@@ -1,0 +1,63 @@
+\date{\today}
+\newcommand{\doctitle}{Test Formelsamling}
+\newcommand{\docauthor}{Benjamin Bjørn Ewe}
+\newcommand{\docversion}{v0.0.0}
+
+\input{Components/Meta/BookStuffs.tex}
+\input{Components/Meta/Preamble}
+\input{Components/Meta/TOC_dual.tex}
+%%\input{Components/Meta/Commands}
+
+\definecolor{lightgreen}{rgb}{0.7,0.95,0.7}
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+\newcommand{\eksempel}[2]{%
+    \begin{tcolorbox}[
+        colframe=lightgreen,
+        colback=white,
+        boxrule=1 pt,
+        arc=2pt,
+        left=6pt,
+        right=6pt,
+        top=6pt,
+        bottom=6pt,
+        before upper={},
+        before skip=10pt,
+        after skip=10pt,
+        breakable,
+        coltitle=black,
+        title = {Ex. #1},
+        title after break={Eksempel (fortsat)},
+    ]
+    #2
+    \end{tcolorbox}%
+}
+
+\renewcommand{\figurename}{Figur}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\sectionautorefname}{kapitel}
+\renewcommand{\subsectionautorefname}{afsnit}
+
+\begin{document}
+
+\pagestyle{empty}
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\NewCommandCopy{\oldvec}{\vec}
+\renewcommand{\vec}[1]{\boldsymbol{\oldvec{#1}}}
+
+%% Actual start of document
+\newpage
+\clearpage
+\pagestyle{fancy}
+
+\eksempel{
+    Givet 1 og 2, find summen.
+}{
+    \[
+        1 + 2 = 3
+    \]
+}
+
+
+\end{document}

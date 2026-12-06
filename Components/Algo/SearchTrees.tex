@@ -14,7 +14,7 @@ BST's are binary trees where all keys are stored in \emph{symmetric order}:
     \item For any node \verb|x|, all keys in the right subtree are greater than \verb|x.key|
 \end{itemize}
 
-\begin{figure}[h]
+\begin{figure}
 \centering \textbf{Binary Search Tree}
 \begin{python}
 class Node:
@@ -81,6 +81,11 @@ def minimum(node):
 \end{python}
 \end{figure}
 
+They support all the operations in
+\timeComplexity{\text{height}}{1}
+
+Height is on average $\Theta(\lg n)$, but worst case $O(n)$.
+
 \subsubsection{BST traversal by hand}
 Starting at the root, go countrclockwise around the tree, sticking close to the tree.
 \begin{itemize}
@@ -89,10 +94,15 @@ Starting at the root, go countrclockwise around the tree, sticking close to the 
     \item Post-order: Add to list when on the right of the node
 \end{itemize}
 
-They support all the operations in
-\timeComplexity{\text{height}}{1}
-
-Height is on average $\Theta(\lg n)$, but worst case $O(n)$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Assets/Algo/OrderSearch.png}
+    \caption{
+        Pre-order: [21,8,2,12,67,42,69]
+        In-order: [2,8,12,21,42,67,69]
+        Post-order: [2,12,8,42,69,67,21]
+    }
+\end{figure}
 
 \subsection{2-3 Trees}
 2-3 trees always have height $\Theta(\lg n)$.
@@ -111,6 +121,3 @@ To insert, search for the key until you reach a leaf.
     \item Node is 3-node $\Rightarrow$ add key and turn into 4-node, split into two 2-nodes and insert middle key to parent. (bubble up)
     \item Node is 3-node and root $\Rightarrow$ add key and turn into 4-node, split into two 2-nodes and make middle key the new root.
 \end{itemize}
-
-\subsubsection{Deleting}
-TBD

@@ -300,3 +300,126 @@ Følgen er givet ved $a_n = \frac{1}{n}$. Derfor er de første 4 termer:
 
 Vi kan se at som $n \to \infty$, så konvergerer følgen mod $0$.
 
+\subsection{Volume af disk med radius}
+Givet funktionen $f: \mathbb R^2 \to \mathbb R$ defineret ved
+\[
+    f(x,y) = x^2+y^2-x+y+1
+\]
+
+Lad $A$ være den cirkulære disk med dentrum $(-1,-1)$ og radius $a > 0$.
+
+Lad $V$ være regionen defienret ved:
+\[
+    \{
+        (x,y,z) \in \mathbb R^3 | (x,y) \in A \land 0 \le z \le f(x,y)
+    \}
+\]
+
+For hvilken $a$ gliver volemun af $V$ lig med $\frac{25 \pi}{32}$?
+
+\rule{\textwidth}{0.4pt}
+
+
+% U8, 1-10
+
+\subsection{Parametrisering}
+En punktmængde er givet ved:
+$$
+r(u,v) = (4+u, \quad u \cdot v), \quad u \in [-10,10], \quad v \in [0,10]
+$$
+Bestem parametrene til punktet $(x,y)=(14,60)$
+
+\rule{\textwidth}{0.4pt}
+
+Vi skal bare finde finde værdier $u$ og $v$ der får det til at gå op
+$$
+4+u = 14 \implies u=10
+$$
+$$
+10 \cdot v = 60 \implies v = 6 
+$$
+
+\subsection{Parametrisering}
+Givet planen med parameterfremstillingen:
+$$
+r(u,v) \quad -5 \le u \le 1, \quad 5 \le v \le 9
+$$
+Det oplyses at
+$$
+\det(J_r(u,v))=-7
+$$
+
+\rule{\textwidth}{0.4pt}
+
+Vi husker at $\det(J_r(u,v))$ er den korrigerende faktor, hvilket betyder at vi skal gange absolut-værdien af den med arealet af parameterfremstillingen for at finde det rigtige areal.
+Parameterfremstillingen har størrelse $6 \times 4$
+$$6 \cdot 4 \cdot |-7| = 168$$
+
+\subsection{Planintegraler}
+Givet punkmængden
+$$
+B = \{ (x,y) | 4 \le x \le 7, -1 \le y \le 1 \}
+$$
+Udregn planintegralet
+$$
+\int_B y^6 d(x,y)
+$$
+
+\rule{\textwidth}{0.4pt}
+
+Da vores punktmængde er et kvadratisk område skal vi blot omksrive det til en dobbelt-integrale med grænserne fra punktmængden
+$$
+\int_4^7 \int_{-1}^1 y^6 \ dy \ dx
+$$
+Vi løser først den indre:
+$$
+\int_{-1}^1 y^6 \ dy = \left. \frac17 y^7 \right|_{-1}^1 = \frac17 - \frac{-1}{7} = \frac27
+$$
+Nu indsætter vi og evaluerer den ydre
+$$
+\int_4^7 \frac27 \ dx = \left. \frac27 x \right|_4^7 = \frac27 \cdot 7 - \frac27 \cdot 4 = \frac{14}{7} - \frac87 = \frac{6}{7}
+$$
+
+\subsection{Planintegrale af cirkel}
+En cirkel-ring i (x,y) planen er givet ved
+$$
+\{ (x,y) | 3^2 \le x^2+y^2 \le 5^2 \}
+$$
+Lad $A$ være delen af cirkelringen i første kvadrant. Beregn værdien af planintergralet:
+$$
+\int_A \sqrt{x^2+y^2} \ d(x,y)
+$$
+
+\rule{\textwidth}{0.4pt}
+
+Det her er en opgave med et cirkulært område (en ring) og derfor bruger vi polære koordinater.
+
+Vi bruger transformationen: $x = r \cos \theta$, $y = r \sin \theta$
+
+Hvilket medfører: $x^2 + y^2 = r^2$
+
+
+Det betyder altså at vi skal lave vores dobbeltintegrale over \emph{vinkel} og \emph{radius}.
+
+Vi får specificeret at vi kun kigger på 1. kvadrant, derfor integrerer vi kun over vinkel-intervallet $[0, \frac \pi 2]$
+
+Vi kan aflæse at indre radius af ringen er $3$ og den ydre er $5$, derfor $[3,5]$.
+
+Vi husker også den areal-korrigerende faktor for polære koordinater er $r$, hvilket skal ganges ind på resultatet.
+$$
+\int_0^{\pi/2} \int_3^5 (r) \cdot r \ dr \ d\theta
+$$
+For simpliciteten ganger vi bare den areal-korrigerende faktor ind i integralet
+$$
+\int_0^{\pi/2} \int_3^5 r^2 \ dr \ d\theta
+$$
+Vi løser nu den indre
+$$
+\int_3^5 r^2 \ dr = \left. \frac13 r^3 \right|_3^5 = \frac{5^3}{3} - \frac{3^3}{3} = \frac{125}{3} - \frac{27}{3} = \frac{98}{3}
+$$
+Udregner den ydre
+$$
+\int_0^{\pi/2} \frac{98}{3} \ d\theta = \left. \frac{98}{3} \theta \right|_0^{\pi/2} = \frac{98}{3} \cdot \frac{\pi}{2} - 0 = \frac{49 \pi}{3}
+$$
+Vi har nu resultatet
+

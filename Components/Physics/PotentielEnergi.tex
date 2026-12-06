@@ -1,0 +1,328 @@
+\section{Potentiel Energi}
+
+Potentiel energi er den mængde kinetisk energi, der kan påføres legemet fra en given position.
+
+Man skal selv definere et nulpunkt for at tale om absolut potentiel energi.
+
+\[
+    \Delta U_{A \to B} = U_B - U_A = -W_{A \to B} = -\int_A^B \vec{F} \cdot d\vec{r}
+\]
+
+Potentiel energi er kun inverset af arbejde for \emph{konservative} kræfter.
+
+\example{
+    En partikkel bevæger sig langs en linje og påvirkes af kraften $F = -3N/m^2 \cdot x^2$.
+    Beregn ændringen i potentiel energi, når partiklen bevæger sig fra $x=0$ til $x=2m$.
+}{
+    Vi kan bruge formlen for ændringen i potentiel energi:
+
+    \[
+        \Delta U_{0 \to 2} = -\int_0^2 F \cdot dx
+    \]
+
+    Indsætter kraften $F$ og løser integralet:
+
+    \[
+        \Delta U_{0 \to 2}
+        = -\int_0^2 (-3x^2) \cdot dx
+        = 3\int_0^2 x^2 \cdot dx
+        = 3\left[ \frac{x^3}{3} \right]_0^2
+        = 3\left( \frac{8}{3} - 0 \right) = 8J
+    \]
+
+    Så den potentielle energi $\Delta U_{0 \to 2}$ stiger $8J$.
+}
+
+\example{
+    Givet samme situation som før, hvad ville den potentielle energi være ved $x=1.5m$ hvis $U(0) = 0.5J$?
+}{
+    Først løser vi det indefinite integrale for den potentielle energi ved $0$:
+    \[
+        U(x) = -\int F \cdot dx = -\int (-3x^2) \cdot dx = 3\int x^2 \cdot dx = x^3 + C
+    \]
+    \[
+        U(x) = x^3 + C \land U(0) = 0.5J \implies C = 0.5J
+    \]
+    Nu kan vi finde den potentielle energi ved $x=1.5m$:
+    \[
+        U(1.5) = (1.5)^3 + 0.5 = 3.375 + 0.5 = 3.875J
+    \]
+}
+
+\subsection{Gravitationel Potentiel Energi}
+Gravitationel potentiel energi er bare masse gange tyngdeacceleration gange højde, plus en konstant.
+
+\[
+    U(y) = m \cdot g \cdot y + C
+\]
+
+\example{
+    En mand på $70\text{kg}$ vandrer op på Himmelbjerget ($23 \text{km}$ højt) fra havets overflade. Beregn den potentielle energi ved toppen, hvis nulpunktet er ved havets overflade.
+}{
+    Vi bruger formlen for gravitationel potentiel energi:
+    \[
+        U(y) = m \cdot g \cdot y + C
+    \]
+    Hvis nulpunktet er ved havets overflade, er $y = 0$ og $U(0) = 0$, så $C = 0$.
+    Ved toppen af Himmelbjerget er $y = 23000m$:
+    \[
+        U(23000) = 70 \cdot 9.81 \cdot 23000 = 15794100J \approxeq 15.8MJ
+    \]
+    Så den potentielle energi ved toppen af Himmelbjerget er $15.8MJ$.
+}
+
+\subsection{Elastisk Potentiel Energi}
+Den inverse af arbejdet for en ideel fjeder.
+\[
+    U(x) = \frac12 kx^2 + C
+\]
+
+Her er $C$ er den potentielle energi ved $x=0$.
+Typisk er $C=0$, men med f.eks. masse-fjeder systemer kan man finde den potentielle energi ved at andet nulpunkt $x$.
+
+\example{
+    En fjeder har en fjedderkonstant $k = 200N/m$ og har en længde $30cm$ i ro. Beregn den elastiske potentielle energi, når fjederen er strakt til hhv. $25cm, 50cm$.
+}{
+    Vi sætter $C=0$ for at sætte nulpunktet ved den naturlige længde af fjederen.
+    For $x=25cm$:
+    \[
+        U(0.25) = \frac12 \cdot 200 \cdot (0.25)^2 = 6.25J
+    \]
+    Siden $U(x) \propto x^2$, og $50cm = 2 \cdot 25cm$, så vil den elastiske potentielle energi ved $50cm$ være $4$ gange så stor som ved $25cm$:
+    \[
+        U(0.5) = 4 \cdot U(0.25) = 4 \cdot 6.25J = 25J
+    \]
+}
+
+\example{
+    Givet samme fjeder som før, hvor lang er fjederen, hvis den giver $0.08J$ mindre elastisk potentiel energi, end når den er $22 cm$ strakt?
+}{
+    Først finder vi den elastiske potentielle energi ved $22cm$:
+    \[
+        U(0.22) = \frac12 \cdot 200 \cdot (0.22)^2 = 4.84J
+    \]
+    Vi skal så løse for $U(x) = 4.84J - 0.08J = 4.76J$:
+    \[
+        4.76 = \frac12 \cdot 200 \cdot x^2 \implies x^2 = \frac{4.76}{100} = 0.0476 \implies x = \sqrt{0.0476} \approxeq 0.218m
+    \]
+    Så fjederen er strakt til ca. $21.8cm$.
+}
+
+\subsection{Elastisk og Gravitationel Potentiel Energi}
+Givet et system, med en masse der hænger i en fjeder, hvor vi sætter nulpunktet ved toppen hvor fjederen er i ro, så vil formlen for den maksimale udstrækning være:
+\[
+    y_\text{max} = \frac{-2mg}{k}
+\]
+
+\example{
+    En kasse der vejer $2.4N$ hænger i en fjeder med fjedderkonstant $k = 12N/m$. Beregn kassens fart når den er halvvejs nede mod dens maksimale udstrækning.
+}{
+    Først finder vi den maksimale udstrækning:
+    \[
+        y_\text{max} = \frac{-2mg}{k} = \frac{-2 \cdot 2.4}{12} = -0.4m
+    \]
+    Derfor er halvvejspunktet ved $y = -0.2m$.
+
+    Den potentielle energi findes ved summen af den gravitationelle og elastiske potentielle energi:
+    (Vi bruger toppunktet som nulpunkt, så $C=0$)
+    \[
+        U(y) = mg \cdot y + \frac12 k \cdot y^2
+        \implies
+        U(-0.2) = 2.4 \cdot (-0.2) + \frac12 \cdot 12 \cdot (-0.2)^2 = -0.48 + 0.24 = -0.24J
+    \]
+    Da energi konserveres, vil den kinetiske energi ved halvvejspunktet være det inverse ($0.24J$), og vi kan bruge formlen for kinetisk energi til at finde farten:
+    \[
+        K = \frac12 mv^2 \implies v = \sqrt{\frac{2K}{m}} = \sqrt{\frac{2 \cdot 0.24}{\frac{2.4}{9.81}}} \approxeq 1.4m/s
+    \]
+}
+
+\subsection{Konservative og Ikke-konservative Kræfter}
+For konservative kræfter gælder at alle veje mellem to punkter har samme arbejde, og at den potentielle energi kun afhænger af positionen.
+Det medfører også at en lukket sti vil have ingen arbejde.
+\[
+    \oint \vec{F} \cdot d\vec{r} = 0
+\]
+
+\subsubsection{Eksakte differentialer}
+En kraft er konservativ $\iff$ dens kraft har en symmetrisk Jacobi-matrice.\footnote{Gælder kun på \emph{simply connected} områder (Se mat1b formelsamling om Vektorfelter). Der er meget få eksempler på ikke-simply connected områder i fysik, men det findes f.eks. i magnetisme.}
+Med andre ord:
+\[
+    \frac{\partial F_x}{\partial y} = \frac{\partial F_y}{\partial x}
+\]
+
+\example{
+    Hvilke af følgende kræfter er konservative? Antag $a, b$ er konstanter.
+    \begin{itemize}
+        \item $F_1 = axy^3 \hat i + ayx^3 \hat j$
+        \item $F_2 = a \left[ (y^2/x) \hat i + 2y \ln(x/b) \hat j \right]$
+        \item $F_3 = \frac{ax \hat i + ay \hat j}{x^2 + y^2}$
+    \end{itemize}
+}{
+    \[
+        \frac{\partial F_{1x}}{\partial y} = 3axy^2 \quad\text{og}\quad \frac{\partial F_{1y}}{\partial x} = 3ayx^2
+    \]
+    $F_1$ er ikke konservativ.
+
+    \[
+        \frac{\partial F_{2x}}{\partial y} = \frac{2ay}{x} \quad\text{og}\quad \frac{\partial F_{2y}}{\partial x} = \frac{2ay}{x}
+    \]
+    $F_2$ er konservativ.
+
+    \[
+        \frac{\partial F_{3x}}{\partial y} = -\frac{2axy}{(x^2 + y^2)^2} \quad\text{og}\quad \frac{\partial F_{3y}}{\partial x} = -\frac{2axy}{(x^2 + y^2)^2}
+    \]
+    $F_3$ er konservativ.
+}
+
+\subsection{Kraft fra potentiel energi og bevægelse}
+Givet ændring i bevægelse $dl$ og ænding i potentiel energi $dU$ kan man udlede kraft i bevægelsens retning.
+\[
+    F_l = - \frac{dU}{dl}
+\]
+Med andre ord kan kraften fra potentiel energi findes ved
+\[
+    \vec F = F_x \hat i + F_y \hat j = - \left(\frac{\partial U}{\partial x}\right) \hat i - \left(\frac{\partial U}{\partial y}\right) \hat j
+\]
+
+\example{
+    Den potentielle energi for en partikkel beskrives som
+    \[
+        U(x) = \frac14 \left(8 N/m^3\right)x^4
+    \]
+    Partiklen har en total energi på $2J$ ved $x=0$, og påvirkes kun af konservative kræfter. Hvor er dens kinetiske energi $0$, og hvilke kræfter påvirker den der?
+}{
+    Da $U(0)=0$, må alt energien ved $x=0$ være kinetisk, og da energi konserveres må vi finde hvor $U(x)=2J$ for at finde et punkt hvor der er ingen kinetisk energi.
+    \[
+        2J = \frac14 \left(8 N/m^3\right)x^4
+        \implies
+        8J = \left(8 N/m^3\right)x^4
+        \implies
+        \frac{8 N/m}{8 N/m^3} = x^4
+        \implies
+        1m^4 = x^4
+        \implies
+        x = \pm 1m
+    \]
+    Vi kan nu finde kraften ved $x=1m$:
+    \[
+        F_x = -\frac{dU}{dx} = -\frac{d}{dx} \left( \frac14 \left(8 N/m^3\right)x^4 \right) = -8 N/m^3 \cdot x^3
+        \implies
+        F_x(\pm 1) = -8 N/m^3 \cdot (\pm 1m)^3 = \pm 8N
+    \]
+}
+
+\subsection{Konservering af mekanisk energi}
+Mekanisk energi $E = K + U$ ændres kun i et system, hvis det udvæksles med et eksternt system, eller hvis der er ikke-konservative kræfter.
+
+\[
+    W_\text{ikke-konservativ} = \Delta E_\text{mekanisk} = \Delta K + \Delta U
+\]
+
+\example{
+    En masse $m$ hænger i en $1m$ snor, og slippes fra ro ved en vinkel på $30^\circ$ fra lodret. Beregn massens fart når den er lodret ned.
+}{
+    Der er kun konservative kræfter (snorens spænding pejer vinkeltret på bevægelsen), så mekanisk energi konserveres. Da der er $0$ kinetisk energi ved start, og $0$ potentiel energi ved slut, må den kinetiske energi ved slutpunktet være lig den potentielle energi ved startpunktet.
+    \[
+        K_\text{start} + U_\text{start} = K_\text{slut} + U_\text{slut}
+        \implies = m g h = \frac12 m v^2
+        \implies v = \sqrt{2gh}
+    \]
+    Højden af strtpunktet kan findes ved trigonometri, da vinkel $\theta$ og længde $L$ kendes.
+    \[
+        h_\text{start} = h_\text{vertikal} - L \cos \theta = L - L \cos \theta = L (1 - \cos \theta)
+    \]
+    Vi indsætter nu i forrige ligning
+    \[
+        v = \sqrt{2gL(1 - \cos \theta)} = \sqrt{2 \cdot 9.81 \, \text{m/s}^2 \cdot 1 \, \text{m} \cdot (1 - \cos 30^\circ)} \approxeq 1.62 \text{m/s}
+    \]
+}
+
+\example{
+    Hvor højt over minimum er ovenstående masse, når den har en fart på $0.81 \text{m/s}$?
+}{
+    Vi kender fra ovenstående relationen, og kan indsætte værdier
+    \[
+        v = \sqrt{2gh}
+        \implies
+        v^2 = 2gh
+        \implies
+        \frac{v^2}{2g} = h
+        \implies
+        h = \frac{(0.81 m/s)^2}{2*9.81 m/s^2}
+        = \frac{0.66 m^2/s^2}{19.62 m/s^2}
+        \approxeq 0.03m = 3cm
+    \]
+}
+
+\example{
+    En masse der vejer $15kg$ tabes fra $1km$, og rammer jorden med $45 m/s$. Hvor meget energi er tabt til luftmodstand?
+}{
+    For at finde hvor meget energi er tabt, finder vi først den forventede fart uden luftmodstand, og finder så forskellen.
+    Uden luftmodstand ville den potentielle energi ved $1km$ være lig den kinetiske energi ved jorden:
+    \[
+        mgh = \frac12 mv^2
+        \implies
+        v = \sqrt{2gh} = \sqrt{2 \cdot 9.81 m/s^2 \cdot 1000m} \approxeq 140 m/s
+    \]
+    Forskellen i kinetisk energi er så
+    \begin{align*}
+        \Delta K &= \frac12 m (v_\text{uden luft}^2 - v_\text{med luft}^2)
+        = \frac12 \cdot 15kg \cdot (140^2 - 45^2) \frac{m^2}{s^2} \\
+        &= 7.5kg \cdot (19600 - 2025) \frac{m^2}{s^2}
+        = 7.5kg \cdot 17575 \frac{m^2}{s^2}
+        = 131812.5J \approxeq 132kJ
+    \end{align*}
+}
+
+\subsection{Stabilitet og potentiel-energi diagrammer}
+Et punkt på et potentiel-energi diagram er et ligevægtspunkt hvis den potentielle energi har en lokal ekstremum (dvs. $dU/dx = 0$).
+Det er stabilt hvis det er et lokalt minimum, og ustabilt hvis det er et lokalt maksimum.
+
+Bemærk at kinetisk energi altid er $\ge 0$, mens potentiel energi kan være både positiv og negativ. Et punkt på et diagram der kræver en negativ kinetisk energi er derfor umulig.
+
+\[
+    K = E - U \ge 0 \implies U \le E
+\]
+
+\bemærk{
+    Ofte er det nemmest bare at smide det i GeoGebra og se på grafen.
+}
+
+\example{
+    En partikkels potentielle energi er givet ved $U(x) = 2(x^4 - x^2)$. Partiklens mekaniske energi $E$ er $-0.25J$, og den påvirkes kun af konservative kræfter. Find partiklens ligevægtspunkter, og bestem om de er stabile eller ustabile.
+}{
+    For at finde ligevægtspunkterne, finder vi hvor $dU/dx = 0$:
+    \[
+        \frac{dU}{dx} = 2 \cdot 4x^3 - 2 \cdot 2x = 8x^3 - 4x = 4x(2x^2 - 1) = 0
+    \]
+    Dette giver os $x = 0$ eller $x = \pm \frac{1}{\sqrt{2}}$.
+
+    For at bestemme stabiliteten, finder vi $d^2U/dx^2$:
+    \[
+        \frac{d^2U}{dx^2} = 4(6x^2 - 1) = 24x^2 - 4
+    \]
+    Ved $x = 0$: $\frac{d^2U}{dx^2} = -4 < 0$, så det er et lokalt maksimum og derfor ustabilt.
+    Ved $x = \pm \frac{1}{\sqrt{2}}$: $\frac{d^2U}{dx^2} = 24 \cdot \frac{1}{2} - 4 = 12 - 4 = 8 > 0$, så de er lokale minima og derfor stabile.
+}
+
+\example{
+    Find de mulige værdier for $x$ for ovenstående partikkel.
+}{
+    Kravet er at den mekaniske energi $E$ altid er $-0.25J$, og at kinetisk energi $K$ altid er $\ge 0$. Det betyder at den potentielle energi $U$ altid skal være $\le -0.25J$.
+    Vi kan tegne grafen af potentiel energi $U(x)$ og linjen $E = -0.25J$ for at finde de mulige værdier for $x$.
+
+    \begin{center}
+        \includegraphics[width=0.4\textwidth]{Assets/Fys/PotentielEnergiDiagram.png}        
+    \end{center}
+
+    Her aflæses det at de mulige værdier for $x$ er ca. $[-0.92, -0.38] \cup [0.38, 0.92]$.
+}
+
+\subsection{Lenard-Jones Potentiale}
+Den potentielle energi af et 2-atom\footnote{2 selvstændige atomer} system kan (oftest) beskrives ved:
+\[
+    U(x) = 4 U_0 \left[ \left(\frac{\sigma}{x}\right)^{12} - \left(\frac{\sigma}{x}\right)^6 \right]
+\]
+Hvor $x$ er distancen mellem atomerne, $U_0$ er en til-trækningns konstant, og $\sigma$ er en konstant der beskriver hvor tæt atomerne kan komme på hinanden.
+
+Tæt på ligevægtspositionen af atomerne opfører systemet sig som en fjeder.

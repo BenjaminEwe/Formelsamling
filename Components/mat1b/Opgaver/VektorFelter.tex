@@ -79,3 +79,364 @@ Determinanten kan så findes ved at bruge Sarrus' regel:
     &= 7
 \end{align*}
 
+\subsection{Længden af en kurve}
+Find længden af kurven
+\[
+    \vec r : [0,\pi] \to \mathbb R^2, \quad \vec r(t) = \begin{bmatrix}
+        \cos(t) \\ \sin(t)
+    \end{bmatrix}
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi bruger formlen:
+\[
+    \int_a^b ||\vec r'(u)|| \dd u
+\]
+
+Først finder vi $\vec r'(t)$:
+\[
+    \vec r'(t) = 
+    \begin{bmatrix}
+        -\sin(t) \\ \cos(t)
+    \end{bmatrix}
+\]
+
+Nu finder vi normen:
+\[
+    ||\vec r'(t)|| = \sqrt{(-\sin(t))^2 + (\cos(t))^2} = \sqrt{\sin^2(t) + \cos^2(t)} = 1
+\]
+
+Nu kan vi finde længden af kurven:
+\[
+    \int_0^\pi 1 \dd t = \pi
+\]
+
+\subsection{Længden af en kurve}
+Find længden af kurven
+\[
+    \vec r(u) = \begin{bmatrix}
+        \cos u \\ \sin u \\ u
+    \end{bmatrix}, \quad u \in [0, 2\pi]
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi bruger formlen:
+\[
+    \int_a^b ||\vec r'(u)|| \dd u
+\]
+
+Først finder vi $\vec r'(u)$:
+\[
+    \vec r'(u) = 
+    \begin{bmatrix}
+        -\sin u \\ \cos u \\ 1
+    \end{bmatrix}
+\]
+
+Nu finder vi normen:
+\[
+    ||\vec r'(u)|| = \sqrt{(-\sin u)^2 + (\cos u)^2 + 1^2} = \sqrt{\sin^2 u + \cos^2 u + 1} = \sqrt{2}
+\]
+
+Nu kan vi finde længden af kurven:
+\[
+    \int_0^{2\pi} \sqrt{2} \dd u = 2\pi \sqrt{2}
+\]
+
+\subsection{Arealet af en cylinder}
+Givet cylinderen $Z$ givet ved
+\[
+    Z = \{(x,y,z) \in \mathbb R^3 : x^2 + y^2 = r^2, z \in [0,h]\}
+\]
+
+Find arealet af $Z$.
+
+\rule{\textwidth}{0.4pt}
+
+Først parametriserer vi til cylindriske koordinater:
+\[
+    \vec r(u, v) = \begin{bmatrix}
+        r \cos u \\ r \sin u \\ v
+    \end{bmatrix}, \quad u \in [0, 2\pi[, v \in [0,h]
+\]
+
+Så finder vi den afledte i forhold til $u$ og $v$:
+\[
+    \vec r_u'(u, v) = \begin{bmatrix}
+        -r \sin u \\ r \cos u \\ 0
+    \end{bmatrix}, \quad
+    \vec r_v'(u, v) = \begin{bmatrix}
+        0 \\ 0 \\ 1
+    \end{bmatrix}
+\]
+
+Så tager vi krydsproduktet:
+\[
+    \vec r_u'(u, v) \times \vec r_v'(u, v) = 
+    \begin{bmatrix}
+        r \cos u \\ r \sin u \\ 0
+    \end{bmatrix}
+\]
+
+Nu finder vi normen:
+\[
+    ||\vec r_u'(u, v) \times \vec r_v'(u, v)|| = \sqrt{(r \cos u)^2 + (r \sin u)^2} = r
+\]
+
+Nu kan vi finde arealet af cylinderen:
+\[
+    \text{area}(Z)
+    = \int_0^h \int_0^{2\pi} ||\vec r_u'(u, v) \times \vec r_v'(u, v)|| \dd u \dd v
+    = \int_0^h \int_0^{2\pi} r \dd u \dd v
+    = 2\pi r h
+\]
+
+\subsection{Er vektorfelt et gradientfelt?}
+Er følgende vektorfelt et gradient vektorfelt?
+\[
+    \vec V(x,y) = \begin{bmatrix}
+        x^2y \\ \cos(x+y) + e^x
+    \end{bmatrix}
+\]
+
+\rule{\textwidth}{0.4pt}
+
+For at et vektorfelt skal være et gradientfelt, så skal det opfylde betingelsen:
+\[
+    \frac{\partial V_1}{\partial y} = \frac{\partial V_2}{\partial x}
+\]
+
+Det skal også være defineret på et \emph{simply connected} domæne (her er det hele $\mathbb R^2$, så det er \emph{simply connected}).
+
+Vi beregner de to afledte:
+\begin{align*}
+    \frac{\partial V_1}{\partial y} &= x^2 \\
+    \frac{\partial V_2}{\partial x} &= -\sin(x+y) + e^x
+\end{align*}
+
+De er ikke ens, ergo ikke et gradientfelt.
+
+\subsection{Er vektorfeltet et gradientfelt?}
+Er følgende vektorfelt et gradient vektorfelt?
+\[
+    \vec V(x,y) =
+    \begin{bmatrix}
+        y^2 + 2x \\ 2xy + 3y^2
+    \end{bmatrix}
+    \qquad (x,y) \in \mathbb R^2
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi beregner de to afledte:
+\begin{align*}
+    \frac{\partial V_1}{\partial y} &= 2y \\
+    \frac{\partial V_2}{\partial x} &= 2y
+\end{align*}
+
+Da $\vec V$ er defineret på hele $\mathbb R^2$, som er \emph{simply connected}, og da de to afledte er ens, så er $\vec V$ et gradientfelt.
+
+\subsection{Linje-integral af vektorfelt}
+Givet vektorfeltet
+\[
+    \vec V(x,y) = \begin{bmatrix}
+        x+y \\ xy
+    \end{bmatrix}
+\]
+
+Og den parametriserede kurve
+\[
+    \vec r(u) = \begin{bmatrix}
+        u \\ u
+    \end{bmatrix}, u \in [0,1]
+\]
+
+Find linje-integralet af $\vec V$ langs kurven $C$ givet ved $\vec r$.
+
+\rule{\textwidth}{0.4pt}
+
+Vi bruger formlen:
+\[
+    \int_C \vec V \cdot \dd \vec r = \int_a^b \inner{\vec V(\vec r(u))}{\vec r'(u)} \dd u
+\]
+
+Først finder vi $\vec r'(u)$:
+\[
+    \vec r'(u) = \begin{bmatrix}
+        1 \\ 1
+    \end{bmatrix}
+\]
+
+Nu finder vi $\vec V(\vec r(u))$:
+\[
+    \vec V(\vec r(u)) = \begin{bmatrix}
+        u + u \\ u \cdot u
+    \end{bmatrix} = \begin{bmatrix}
+        2u \\ u^2
+    \end{bmatrix}
+\]
+
+Nu finder vi det indre produkt:
+\[
+    \inner{\vec V(\vec r(u))}{\vec r'(u)} = 2u \cdot 1 + u^2 \cdot 1 = 2u + u^2
+\]
+
+Nu kan vi finde linje-integralet:
+\[
+    \int_0^1 (2u + u^2) \dd u = \left[ u^2 + \frac{u^3}{3} \right]_0^1 = 1 + \frac{1}{3} = \frac{4}{3}
+\]
+
+\subsection{Linje-integral af vektorfelt}
+Givet vektorfeltet
+\[
+    \vec V(x,y) = \begin{bmatrix}
+        x+y \\ xy
+    \end{bmatrix}
+\]
+
+Og den parametriserede kurve
+\[
+    \vec r(u) = \begin{bmatrix}
+        u \\ u^2
+    \end{bmatrix}, u \in [0,1]
+\]
+
+Find linje-integralet af $\vec V$ langs kurven $C$ givet ved $\vec r$.
+
+\rule{\textwidth}{0.4pt}
+
+Vi bruger formlen:
+\[
+    \int_C \vec V \cdot \dd \vec r = \int_a^b \inner{\vec V(\vec r(u))}{\vec r'(u)} \dd u
+\]
+
+Først finder vi $\vec r'(u)$:
+\[
+    \vec r'(u) = \begin{bmatrix}
+        1 \\ 2u
+    \end{bmatrix}
+\]
+
+Nu finder vi $\vec V(\vec r(u))$:
+\[
+    \vec V(\vec r(u)) = \begin{bmatrix}
+        u + u^2 \\ u \cdot u^2
+    \end{bmatrix} = \begin{bmatrix}
+        u + u^2 \\ u^3
+    \end{bmatrix}
+\]
+
+Nu finder vi det indre produkt:
+\[
+    \inner{\vec V(\vec r(u))}{\vec r'(u)} = (u + u^2) \cdot 1 + u^3 \cdot 2u = u + u^2 + 2u^4
+\]
+
+Nu kan vi finde linje-integralet:
+\[
+    \int_0^1 (u + u^2 + 2u^4) \dd u = \left[ \frac{u^2}{2} + \frac{u^3}{3} + \frac{2u^5}{5} \right]_0^1 
+    = \frac{1}{2} + \frac{1}{3} + \frac{2}{5}
+    = \frac{15}{30} + \frac{10}{30} + \frac{12}{30}
+    = \frac{37}{30}
+\]
+
+\subsection{Stamfunktion til vektorfelt}
+Givet vektorfeltet $V$, som er et gradientfelt, find en stamfunktion til $V$.
+\[
+    \vec V(x,y) = \begin{bmatrix}
+        2xy \\ x^2
+    \end{bmatrix}
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi starter med at finde et nul-punkt, her vælger vi $(0,0)$.
+
+Vi vælger at tage et linje-integrale til punktet $(x_1, y_1)$.
+Vi vælger at følge den styk-vise kurve $C$ der går først fra $(0,0)$ til $(x_1, 0)$ og så fra $(x_1, 0)$ til $(x_1, y_1)$.
+
+Vi parametriserer de to linje-stykker, og finder deres afledte:
+\begin{align*}
+    \vec r_1(u) &= \begin{bmatrix}
+        u \\ 0
+    \end{bmatrix}, u \in [0, x_1] 
+    \qquad \vec r_1'(u) = \begin{bmatrix}
+        1 \\ 0
+    \end{bmatrix} \\
+    \vec r_2(v) &= \begin{bmatrix}
+        x_1 \\ v
+    \end{bmatrix}, v \in [0, y_1]
+    \qquad \vec r_2'(v) = \begin{bmatrix}
+        0 \\ 1
+    \end{bmatrix}
+\end{align*}
+
+Vi kan nu finde linje-integralerne for hver del af kurven:
+\begin{align*}
+    \int_{C_1} \vec V \cdot \dd \vec r_1 &= \int_0^{x_1} \inner{\vec V(\vec r_1(u))}{\vec r_1'(u)} \dd u 
+    = \int_0^{x_1} 0 \dd u = 0 \\
+    \int_{C_2} \vec V \cdot \dd \vec r_2 &= \int_0^{y_1} \inner{\vec V(\vec r_2(v))}{\vec r_2'(v)} \dd v 
+    = \int_0^{y_1} x_1^2 \dd v = x_1^2 y_1
+\end{align*}
+
+For at finde det totale linje-integral, så lægger vi de to del-integraler sammen:
+\[
+    \int_C \vec V \cdot \dd \vec r = 0 + x_1^2 y_1 = x_1^2 y_1
+\]
+Da vi bare kaldte dem $x_1$ og $y_1$ for at gøre det tydeligere, kan vi skifte tilbage til $x$ og $y$:
+\[
+    f(x,y) = x^2 y
+\]
+
+Det er stamfunktionen til $V$.
+
+\bemærk{I det her eksempel er det faktisk relativt nemt at gætte stamfunktionen}
+
+\subsection{Stamfunktion til vektorfelt}
+Find en stamfunktion til vektorfeltet $\vec V$ som er et gradientfelt.
+\[
+    \vec V(x,y) = \begin{bmatrix}
+        y^2 + 2x \\ 2xy + 3y^2
+    \end{bmatrix}
+\]
+
+\rule{\textwidth}{0.4pt}
+
+Vi starter med at finde et nul-punkt, her vælger vi $(0,0)$.
+
+Vi vælger at tage et linje-integrale til punktet $(x, y)$.
+
+Her vælger vi den direkte linje mellem de to punkter, som kan parametriseres som:
+\[
+    \vec r(u) = \begin{bmatrix}
+        u x \\ u y
+    \end{bmatrix}, u \in [0,1]
+\]
+
+Vi finder afledte:
+\[
+    \vec r'(u) = \begin{bmatrix}
+        x \\ y
+    \end{bmatrix}
+\]
+
+Vi kan nu finde linje-integralet:
+\begin{align*}
+    \int_C \vec V \cdot \dd \vec r &= \int_0^1 \inner{\vec V(\vec r(u))}{\vec r'(u)} \dd u 
+    = \int_0^1 \inner{
+        \begin{bmatrix}
+            (u y)^2 + 2 u x \\
+            2 u^2 x y + 3 (u y)^2
+        \end{bmatrix}
+    }{
+        \begin{bmatrix}
+            x \\ y
+        \end{bmatrix}
+    } \dd u \\
+    &= \int_0^1 \left( (u y)^2 + 2 u x \right) x + \left( 2 u^2 x_1 y + 3 (u y)^2 \right) y \dd u \\
+    &= \int_0^1 u^2 y^2 x + 2 u x^2 + 2 u^2 x y^2 + 3 u^2 y^3 \dd u \\
+    &= \left[ \frac{u^3}{3} y^2 x + u^2 x^2 + \frac{2 u^3}{3} x y^2 + u^3 y^3 \right]_0^1 \\
+    &= \frac{1}{3} y^2 x + x^2 + \frac{2}{3} x y^2 + y^3 \\
+    &= y^2 x + x^2 + y^3
+\end{align*}

@@ -1,0 +1,161 @@
+\section{Bevægelsesligninger og svingninger}
+\subsection{Notation}
+\[
+    \ddot{x} = \frac{d^2 x}{dt^2} = a
+    \qquad
+    \dot{x} = \frac{dx}{dt} = v
+\]
+
+
+\subsection{Eulers metode}
+Når man har en differential-ligning, som $m \ddot{x} + k x = 0$, kan man ved brug af $\ddot{x} = a$ og $\dot{x} = v$ estimere en funktion $x(t)$ ved at bruge Eulers metode.
+\[
+    v(t + \Delta t) \approx v(t) + a(t) \Delta t
+    \qquad
+    x(t + \Delta t) \approx x(t) + v(t) \Delta t
+\]
+
+\subsubsection{Eksempel på implementering i Python}
+Her kigger vi på en fjeder uden friktion, som starter i ro ved en ustrækning på $0.1$ m.
+
+Accelerationen er fundet ved:
+\[
+    F = m \cdot a \land F = -k \cdot x \implies a = -\frac{k}{m} x
+\]
+
+\begin{python}
+import numpy as np
+t1 = 0.0 # Starttidspunkt
+t2 = 10.0 # Sluttidspunkt
+N = 1000 # Antal delintervaller
+t = np.linspace(t1, t2, N+1) # Tidsintervallet vi kigger på, opdelt i N+1 punkter
+h = (t2 - t1) / N # Steplængde
+x = np.zeros(N+1) # Array til at gemme x(t) værdier
+v = np.zeros(N+1) # Array til at gemme v(t) værdier
+x[0] = 0.1 # Startposition
+v[0] = 0.0 # Starthastighed
+k = 10.0 # Fjederkonstant
+m = 1.0 # Masse
+def a(x):
+    return -k/m * x # Acceleration som funktion af position
+for i in range(N):
+    v[i+1] = v[i] + a(x[i]) * h # Find hastighed for næste punkt
+    x[i+1] = x[i] + v[i] * h # Find position for næste punkt
+\end{python}
+
+\subsection{Euler Cromers metode}
+Euler Cromers metode er en forbedring af Eulers metode. Her estimerer man først $v(t)$, og bruger den til at estimere $x(t)$.
+\begin{align*}
+    v(t + \Delta t) &\approx v(t) + a(t) \Delta t \\
+    x(t + \Delta t) &\approx x(t) + v(t + \Delta t) \Delta t
+\end{align*}
+
+\begin{python}
+# Samme setup som før
+for i in range(N):
+    v[i+1] = v[i] + a(x[i]) * h # Find hastighed for næste punkt
+    x[i+1] = x[i] + v[i+1] * h # Find position for næste punkt
+\end{python}
+
+\subsection{solve\_ivp}
+Se også uge 7 \verb|Simulation Problems Solutions.ipynb|
+\begin{python}
+from scipy.integrate import solve_ivp
+t1 = 0.0 # Starttidspunkt
+t2 = 10.0 # Sluttidspunkt
+m = 1.0 # Masse
+k = 10.0 # Fjederkonstant
+def f(t, y):
+    x,v = y
+    return [v, -k/m * x] # Returner [dx/dt, dv/dt]
+# Scipy løser selv differentialligningen f, mellem t1 og t2, med startbetingelser x(0)=0.1 og v(0)=0.0
+# Vi sætter atol (absolut tolerance) og rtol (relativ tolerance) for at få en mere præcis løsning
+solution = solve_ivp(f, [t1,t2], y0=[0.1, 0.0], atol=1e-8, rtol=1e-8)
+t_arr = solution.t # tidspunkter hvor løsningen er evalueret
+x_arr = solution.y[0] # x(t) værdier
+v_arr = solution.y[1] # v(t) værdier
+\end{python}
+
+Alternativt kan vi specificere tidspunkterne vi vil have resultaterne for:
+\begin{python}
+# samme som før
+t_eval = np.linspace(t1, t2, 1000) # Tidspunkter vi vil have resultater for
+solution = solve_ivp(f, [t1,t2], y0=[0.1, 0.0], t_eval=t_eval, atol=1e-8, rtol=1e-8)
+# t_arr == t_eval
+x_arr = solution.y[0] # x(t) værdier
+v_arr = solution.y[1] # v(t) værdier
+\end{python}
+
+\subsection{Events}
+Vi kan lave \emph{events}, som er betingelser for at stoppe integrationen.
+Det kunne være når en kurve får en højde på 0, eller er maximum.
+
+\eksempel{
+    Find alle punkterne mellem 0 og 10, hvor fjederen har maksimal udstrækning.
+}
+\begin{python}
+from scipy.integrate import solve_ivp
+t1 = 0.0 # Starttidspunkt
+t2 = 10.0 # Sluttidspunkt
+m = 1.0 # Masse
+k = 10.0 # Fjederkonstant
+def f(t, y):
+    x,v = y
+    return [v, -k/m * x] # Returner [dx/dt, dv/dt]
+
+def hit_max(t, y):
+    x,v = y # Vi unpacker bare tuplen y til x og v. Vi har som sådan ikke brug for x.
+    return v # Vi vil stoppe når v=0 (maksimum)
+hit_max.terminal = False # Vi vil ikke stoppe integrationen når eventet sker
+hit_max.direction = -1 # Vi vil kun stoppe når v går fra positiv til negativ
+
+# Scipy løser selv differentialligningen f, mellem t1 og t2, med startbetingelser x(0)=0.1 og v(0)=0.0
+# Vi sætter atol (absolut tolerance) og rtol (relativ tolerance) for at få en mere præcis løsning
+solution = solve_ivp(f, [t1,t2], y0=[0.1, 0.0], events=[hit_max], atol=1e-8, rtol=1e-8)
+
+t_maxima = solution.t_events[0] # tidspunkter hvor v=0 (maksimum)
+# Hver række i y_events er et event (vi har kun et, så vi kigger kun på 0)
+# Hver søjle i y_events[0] er en variabel (x og v),
+# derfor tager vi alle værdier i den første søjle for at få x(t) ved maksimum,
+# og alle værdier i den anden søjle for at få v(t)
+x_maxima = solution.y_events[0][:,0] # x(t) værdier ved maksimum
+v_maxima = solution.y_events[0][:,1] # v(t) værdier ved maksimum (skal være 0)
+
+import matplotlib.pyplot as plt
+plt.figure()
+plt.plot(t_arr, x_arr, label='x(t)')
+\end{python}
+
+\begin{python}
+def hit_ground(t, y):
+    x,v = y # Vi unpacker bare tuplen y til x og v. Vi har som sådan ikke brug for v.
+    return x # Vi vil stoppe når x=0
+hit_ground.terminal = True # Stop integrationen når eventet sker
+hit_ground.direction = -1 # Vi vil kun stoppe når x går fra positiv til negativ
+solution = solve_ivp(f, [t1,t2], y0=[0.1, 0.0], events=[hit_ground], atol=1e-8, rtol=1e-8)
+
+t_ground = solution.t_events[0] # tidspunkter hvor x=0 (jordkontakt)
+x_ground = solution.y_events[0][:,0] # x(t) værdier ved jordkontakt (skal være 0)
+v_ground = solution.y_events[0][:,1] # v(t) værdier ved jordkontakt
+\end{python}
+
+\subsection{Svingninger}
+Den generelle svingningsligning er givet ved
+\[
+    m \ddot{x} + b \dot{x} + k x = A \sin(\omega t)
+\]
+
+\subsubsection{Ingen dæmpning og ingen forcing}
+Fjederen mister energi når den bevæger sig.
+\[
+    m \ddot{x} + k x = 0
+    \qquad
+    \omega = \sqrt{\frac{k}{m}}
+\]
+
+\subsubsection{Dæmpning, ingen forcing}
+Fjederen mister og får tilføjet energi når den bevæger sig.
+\[
+    m \ddot{x} + b \dot{x} + k x = 0
+\]
+

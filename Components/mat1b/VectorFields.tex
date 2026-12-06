@@ -1,6 +1,7 @@
 \section{Vektorfelter}
 
 \subsection{Er V et vektorfelt}
+\label{sec:vektorfelt}
 \[
 V: \mathbb R^k \to \mathbb R^j, V(x,y) O = \begin{bmatrix}V_1(x,y)\\
 V_2(x,y)\\
@@ -11,10 +12,141 @@ For at V er et vektorfelt, skal det opfylde kravene
 
 \begin{enumerate}
     \item Jacobimatricen skal være symmetrisk
-    \item Det skal have et stjerneformet domæne(?)
+
+    Dvs. for alle $i$ og $j$ skal $\dfrac{\partial V_i}{\partial x_j} = \dfrac{\partial V_j}{\partial x_i}$ gælde.
+    \item Det skal have et \emph{simply connected} domæne\footnote{Se \autoref{sec:simply-connected}}
 \end{enumerate}
 
-\bemærk{kun $\frac{\partial v_1}{\partial y} = \frac{\partial v_2}{\partial x}$ behøves at vises, for symmetri.}
+\subsection{Gramm matricer}
+\[
+    \mtrix G = \mtrix J \mtrix J^T
+\]
 
-De fleste rum er stjerneformede. Nogle der ikke er er dem hvor f.eks. midten mangler.
-$\mathbb R^3 \setminus \{(0,0,0)\}$ er ikke stjerneformet.
+En Gramm-matrice er altid positiv semidefinit (alle genværdier er positive eller 0).
+
+Hver indgang i Gramm-matricen er givet ved
+\[
+    G_{ij} = \inner{\frac{\partial V}{\partial x_i}}{\frac{\partial V}{\partial x_j}}
+\]
+
+\subsection{Kryds-produktet af vektorer}
+\[
+    \vec x \times \vec y =
+    \begin{bmatrix}
+        x_1 \\ x_2 \\ x_3
+    \end{bmatrix}
+    \times
+    \begin{bmatrix}
+        y_1 \\ y_2 \\ y_3
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        x_2 y_3 - x_3 y_2 \\
+        x_3 y_1 - x_1 y_3 \\
+        x_1 y_2 - x_2 y_1
+    \end{bmatrix}
+\]
+
+\[
+    \vec x \times \vec y = - \vec y \times \vec x
+\]
+
+\subsubsection{Længden}
+\[
+    ||\vec x \vec y||^2 = ||\vec x||^2 ||\vec y||^2 - \inner{\vec x}{\vec y}^2
+    \kildetag{Lagrange's identitet}
+\]
+
+\subsection{Jacobianten for kurver}
+Givet en kurve $\vec r(u)$, er tangent vektoren givet ved
+\[
+    \vec r'(u) = (r_1'(u), r_2'(u), \ldots,  r_m'(u))
+\]
+
+Og jakobianten er normen
+\[
+    ||\vec r'(u)||
+\]
+
+\subsection{Linje-integraler}
+Givet en kurve $C = \vec r(\Gamma)$, $\Gamma = [a,b]$, og en funktion $f: C \to \mathbb R$, så er linje-integralet givet ved
+
+\[
+    \int_C f(\vec x) \dd s = \int_a^b f(\vec r(u)) ||\vec r'(u)|| \dd u
+\]
+
+Længden af kurven $C$ er givet ved
+\[
+    \int_C 1 \dd s = \int_a^b ||\vec r'(u)|| \dd u
+\]
+
+\subsection{Arealet af en overflade-integrale}
+\[
+    \text{area}(S) = \int_S 1 \dd S = \int_\Gamma ||\vec r_{u_1}'(u) \times \vec r_{u_2}'(u)|| \dd (u_1, u_2)
+\]
+
+\subsection{Lineære vektorfelter}
+Et lineært vektorfelt er et vektorfelt hvor hver komponent er en lineær funktion af de uafhængige variable.
+\eksempel{
+    \[
+        \vec V(x,y) = \begin{bmatrix}
+            ax + by \\
+            cx + dy
+        \end{bmatrix}
+    \]
+}
+
+Lineære vektorfelter kan beskrives som matrix-vektor produkter:
+\[
+    \vec V(x,y) = \begin{bmatrix}
+        a & b \\
+        c & d
+    \end{bmatrix}
+    \begin{bmatrix}
+        x \\ y
+    \end{bmatrix}
+\]
+
+\subsection{Gradientfelter}
+
+Hvis $\vec V$ er et differentiabelt vektorfelt, er dens Jacobi-matrice symmetrisk.
+
+Det betyder at følgende gælder:
+\[
+    \frac{\partial V_i}{\partial x_j} = \frac{\partial V_j}{\partial x_i}
+\]
+
+\kilde{Lemma 7.3.1}
+
+\subsection{Stjerneformet domæne}
+\label{sec:stjerneformet}
+Et domæne er stjerneformet hvis der findes et punkt $x_0$ i domænet, så for alle $x$ i domænet, så er linjestykket mellem $x_0$ og $x$ også i domænet.
+
+\subsection{Simply connected}
+\label{sec:simply-connected}
+Et domæne er \emph{simply connected} hvis der ikke er nogen huller i det. Alle stjerneformede domæner er simply connected, men f.eks. en spiral-formet domæne er kun simply-connected, ikke stjerneformet.
+
+\subsection{Vektor linje-integraler}
+Givet det åbne sæt $U \subseteq \mathbb R^n$ og $\vec V : U \to \mathbb R^n$ et vektorfelt, og lad $\vec r : [a,b] \to \mathbb R^n$ være en kurve, så er linje-integralet af vektorfeltet:
+\[
+    \int_C \vec V \cdot \dd \vec r = \int_a^b \inner{\vec V(\vec r(u))}{\vec r'(u)} \dd u
+\]
+
+\subsection{Linje-integrale i gradientfelter}
+Det er meget nemmere at finde et linje-integral i et gradientfelt, da det er givet ved
+\[
+    \int_C \vec V \cdot \dd \vec r = f(\vec r(b)) - f(\vec r(a))
+\]
+Derfor giver det mening at tjekke om et vektorfelt er et gradientfelt (se \autoref{sec:vektorfelt}).
+
+\subsection{Stamfunktionen af et vektorfelt}
+Hvis $\vec V$ er et gradientfelt, så vil kurve-integralet fra $\vec r(a)$ til $\vec r(b)$ være stamfunktion til $\vec V$.
+
+Mere præcist skal man vælge 2 vilkårlige punkter $\vec x_0$ og $\vec x_1$ i domænet, og en linje $C$ mellem dem.
+Ofte er det nemmest at vælge en styk-vis kurve, hvor man kun bevæger sig i én retning ad gangen, og så lægger de forskellige kurve-integraler sammen.
+
+Det er altså simpelthen bare at finde "det vilkårlige kurveintegral" mellem 2 punkter.
+
+\subsection{Egenskaber af gradientfelter}
+Gradientfelter virker ved at beholde potentiel energi: Dvs. enhver vej imellem 2 punkter har samme linje-integral. Det medfører, at hvis man ved at \emph{alle} (Bemærk: uendeligt mange!) kurver fra et punkt til sig selv har linje-integralet 0, så er vektorfeltet et gradientfelt.
+\kilde{Theorem 7.4.3}

@@ -1,11 +1,13 @@
 \section{Notation}
 
+Given a function $f(n)$, for sufficiently large $n$, the following describe it:
 \begin{itemize}
-    \item $O(f(n))$: Upper bound - Rate of growth for worst-case input of size $n$
-    \item $\Omega(f(n))$: Lower bound - Rate of growth for best-case input of size $n$
-    \item $\Theta(f(n))$: Tight bound - When $O(f(n)) = \Omega(f(n))$
-    \item $o(g(n))$: Strictly upper bound - $f(n)$ grows slower than $g(n)$
-    \item $\omega(g(n))$: Strictly lower bound - $f(n)$ grows faster than $g(n)$ 
+    \setlength\itemsep{0.2em}
+    \item $O(g(n))$: $f(n)$ is upper bounded by $g(n)$ by a constant factor.
+    \item $\Omega(g(n))$: $f(n)$ is lower bounded by $g(n)$ by a constant factor.
+    \item $\Theta(g(n))$: $O(g(n)) = \Omega(g(n))$.
+    \item $o(g(n))$: $f(n)$ grows strictly slower than $g(n)$, meaning $\lim_{n \to \infty} \frac{f(n)}{g(n)} = 0$.
+    \item $\omega(g(n))$: $f(n)$ grows strictly faster than $g(n)$, meaning $\lim_{n \to \infty} \frac{f(n)}{g(n)} = \infty$.
 \end{itemize}
 
 When finding complexity, only the fastest growing term is kept, and constants are dropped.
@@ -18,7 +20,16 @@ Only $\Theta$ needs be tight, the others just have to be upper/lower bounds, eve
     1 < \lg \lg n < \lg n < \lg^k n < n^{k \in ]0,1[} < n < n \lg n < n^2 < n^3 < 2^n < n! < n^n
 \]
 
-Note: $\sqrt{n} = n^{1/2}$
+\subsection{Conversions}
+\begin{center}
+    $\sqrt{n} = n^{1/2}$ \hfill
+    $\lg(n^8) = 8 \lg n$ \hfill
+    $2^{\lg n} = n$ \hfill
+    $\lg(\sqrt{n}) = \lg(n^{1/2}) = \frac{1}{2} \lg n$ \hfill
+    \newline \newline
+    $4^{\lg n} = (2^2)^{\lg n} = 2^{2 \lg n} = 2^{\lg n^2} = n^2$ \hfill
+\end{center}
+
 
 \subsection{Ackermann functions}
 \begin{list}{}{}
@@ -38,5 +49,8 @@ Given that $A_2(1)=7$:
 
 This means that:
 \[
-    A_4(1) = A_3(A_3(1)) = A_3(2047) = A_2(A_2(...A_2(1)...)) \text{ [2047 times]} \approx \infty
+    A_4(1) = A_3(A_3(1)) = A_3(2047) = A_2(A_2(...A_2(1)...)) \text{ [2047 times]} \approxeq \infty
 \]
+
+\subsection{Tree height}
+The height of a tree is the maximum number of edges on a path from the root to a leaf.

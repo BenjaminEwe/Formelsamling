@@ -1,0 +1,232 @@
+\section{Enheder og målinger}
+
+\subsection{Størrelsesordner}
+For at finde størrelsesordnen af et tal tager man $\log_{10}$ af det og afrunder til nærmeste heltal.
+
+\[
+    \log_{10}(480) \approx 2.68 \approx 3 \implies 480 \approx 10^3
+\]
+
+\subsection{Videnskabelig notation}
+Bemærk at størrelsesordnen ikke nødvendigvis optræder i den videnskalbelige notation af et tal
+\[
+    480 = 4.8 \cdot 10^2
+\]
+
+For at finde videnskabelig notation af et tal, skal man finde $\lfloor \log_{10}(x) \rfloor$ og bruge det som eksponent for 10, og dividere $x$ med $10$ opløftet til den eksponent.
+\[
+    \log_{10}(480) \approx 2.68 \implies \lfloor 2.68 \rfloor = 2
+    \implies 480 = \frac{480}{10^2} \cdot 10^2 = 4.8 \cdot 10^2
+\]
+
+\subsection{SI enheder}
+Basisenhederne er:
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        Størrelse & Enhed \\
+        \hline
+        Længde & meter (m) \\
+        Masse & kilogram (kg) \\
+        Tid & sekund (s) \\
+        Elektrisk strøm & ampere (A) \\
+        Termodynamisk temperatur & kelvin (K) \\
+        Mængde stof & mol (mol) \\
+        Lysstyrke & candela (cd) \\
+        \hline
+    \end{tabular}
+    \caption{SI's basisenheder}
+\end{table}
+
+\subsection{Dimensions-analyse}
+
+For enhver ligning skal reglerne gælde:
+\begin{itemize}
+    \item Hvert led (også på hver side af lighedstegnet) skal have samme dimension.
+    \item Alle værdier i en trigonometrisk, logaritmisk, eller eksponentiel funktion skal være dimensionsløse.
+\end{itemize}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        Størrelse & Dimension \\
+        \hline
+        Længde & $L$ \\
+        Masse & $M$ \\
+        Tid & $T$ \\
+        Elektrisk strøm & $I$ \\
+        Termodynamisk temperatur & $\Theta$ \\
+        Mængde stof & $N$ \\
+        Lysstyrke & $J$ \\
+        \hline
+    \end{tabular}
+    \caption{Dimensionerne}
+\end{table}
+
+\example{
+    Er $v = a t$ dimensionelt korrekt?
+}{
+    \[
+        v = LT^{-1} \quad a = LT^{-2}, t = T \implies a t = LT^{-2} \cdot T = LT^{-1} = v
+    \]
+}
+
+\subsection{Naturlige skalaer}
+\begin{itemize}
+    \item $\mu$ = masse
+    \item $\lambda$ = længde
+    \item $\tau$ = tid
+\end{itemize}
+
+\example{
+    Hvad er den dimensionsløse funktion for svingningstiden af et pendul?
+}{
+    Vi finder først kandidaterne til variabler, og laver en funktion af dem
+    \[
+        T_\text{sving} = f(m, g, l, A)
+    \]
+    Her vælger vi massen, tyngdekraften, længden af pendulet, og amplituden (længden mellem lodret og yderste punkt i x-aksen).
+
+    Vi finder vores naturlige skalaer:
+
+    Vi har allerede $m$ som er en massedimension, så vi har fundet en $\mu$.
+
+    Vi har også en længdedimension i $l$, så vi har fundet en $\lambda$.
+
+    Vi har ikke direkte en tidsdimension, men $g$ har dimension $LT^{-2}$, så vi kan lave en tidsdimension ved at kombinere $l$ og $g$.
+    \[
+        \frac{l}{g} = \frac{L}{LT^{-2}} = T^2 \implies \tau = \sqrt{\frac{l}{g}}
+    \]
+    Derfor har vi
+    \[
+        \mu = m
+        \qquad
+        \lambda = l
+        \qquad
+        \tau = \sqrt{\frac{l}{g}}
+    \]
+
+    Nu ønsker vi at gøre vores funktion dimensionsløs, så ved at dele med vores naturlige skalaer får vi værdien uden dimension:
+    \begin{align*}
+        \frac{T_\text{sving}}{\tau} &= f\left(\frac{m}{\mu}, \frac{g}{\lambda/\tau^2}, \frac{l}{\lambda}, \frac{A}{\lambda}\right) \\
+    \end{align*}
+    Nu kan vi indsætte værdierne for skalaerne $\mu$, $\lambda$, og $\tau$:
+    \begin{align*}
+        \frac{T_\text{sving}}{\sqrt{\frac{l}{g}}} &= f\left(\frac{m}{m}, \frac{g}{l/\sqrt{\frac{l}{g}}^2}, \frac{l}{l}, \frac{A}{l}\right) \\
+        &= f\left(1, 1, 1, \frac{A}{l}\right) = f\left(\frac{A}{l}\right)
+    \end{align*}
+    Derfor er svingningstiden for et pendul afhængig af forholdet:
+    \[
+        \pi_1 = f(\pi_2) \quad \text{hvor} \quad \pi_1 = \frac{T_\text{sving}}{\sqrt{\frac{l}{g}}} \quad \text{og} \quad \pi_2 = \frac{A}{l}
+    \]
+
+    For at finde den eksakte formel, lav eksperimenter hvor $\pi_2$ varieres, og lav en regressions-analyse på værdien af $\pi_1$.
+}
+
+\example{
+    Find den dimensionsløse funktion for tyngdekraft.
+}{
+    Vi ved at tyngdekraften $g$ nok har noget at gøre med tid og længde, så vi har
+    \[
+        g = f(l, t)
+    \]
+
+    Vi finder de naturlige skalaer:
+    \[
+        \lambda = l
+        \qquad
+        \tau = t
+    \]
+
+    Vi omskriver vores funktion til at være dimensionsløs:
+    \[
+        \frac{g}{\lambda/\tau^2} = f\left(\frac{l}{\lambda}, \frac{t}{\tau}\right) \implies \frac{g}{l/t^2} = f(1, 1) \implies g = k \cdot \frac{l}{t^2}
+    \]
+    Vi har altså fundet, at tyngdekraften er en konstant $k$ gange længden over tid i anden.
+    Det passer meget godt med den faktiske formel $g= 9.81 \text{ m/s}^2$.
+}
+
+\subsection{Dimensions-matrice}
+
+
+\example{
+    Givet funktionen $t = f(m, g, h, k)$, find den karaktetistiske masse for problemet.
+    Det er givet at $k$ er en konstant med dimension $M \cdot T^{-1}$.
+}{
+    Vi opskriver ligningen for $M$, som kan bygges af variablene i funktionen:
+    \begin{align*}
+        M &= m^A \cdot g^B \cdot h^C \cdot k^D \\
+        &= M^A \cdot (LT^{-2})^B \cdot L^C \cdot (MT^{-1})^D \\
+        &= M^{A+D} \cdot L^{B+C} \cdot T^{-2B - D}
+    \end{align*}
+    For at ligningen kan løses, kan det aflæses at $A+D = 1$, $B+C = 0$, og $-2B - D = 0$.
+    Det er 4 ligninger med 4 ubekendte, så vi vælger at lave en matrice hvor vi varierer $C$.
+    \renewcommand*{\arraystretch}{1.5}
+    \[
+        \begin{bmatrix}
+            A & B & C & D \\
+            1 & 0 & 0 & 0 \\
+            3 & 1 & -1 & 0 \\
+            -3 & -2 & 2 & 4 \\
+            5 & 2 & -2 & 4 \\
+        \end{bmatrix}
+        \implies
+        \begin{bmatrix}
+            m \\
+            \frac{h k^2}{m g} \\
+            \frac{m^3 g}{h k^2} \\
+            \frac{h^2 k^4}{m^3 g^2} \\
+            \frac{m^5 g^3}{h^2 k^4} \\
+        \end{bmatrix}
+    \]
+}
+
+\subsection{Betydende cifre}
+Antallet af betydende cifre i et tal findes ved at tælle alle cifre undtagen:
+\begin{itemize}
+    \item Alle indledende nuller (f.eks. $0.0025$ har 2 betydende cifre)
+    \item Alle efterfølgende nuller, hvis der ikke er et decimalpunkt (f.eks. $2500$ har 2 betydende cifre)
+\end{itemize}
+
+\example{
+    Hvor mange betydende cifre har: $0.0025$, $025.0$, $2500$, $2005$, $2500.0$?
+}{
+    $0.0025$ har 2 betydende cifre, $025.0$ har 3 betydende cifre, $2500$ har 2 betydende cifre, $2005$ har 4 betydende cifre, og $2500.0$ har 5 betydende cifre.
+}
+
+\subsubsection{Regning med betydende cifre}
+Når man regner med betydende cifre, skal man først bruge de ikke-afrundede tal til at beregne, og så derefter runde svaret af til det korrekte antal betydende cifre.
+
+\paragraph{Multiplikation og division}
+
+Afrund resultatet til det laveste antal betydende cifre af de tal, der indgår i beregningen.
+\[
+    16.3 \cdot 0.085 = 1.3855 \approx 1.4
+\]
+
+\paragraph{Addition og subtraktion}
+
+Afrund resultatet til det laveste antal decimaler af de tal, der indgår i beregningen.
+\[
+    16.3 + 0.085 = 16.385 \approx 16.4  
+\]
+
+\subsubsection{Videnskabelig notation og betydende cifre}
+Antallet af betydende cifre i et tal i videnskabelig notation er det antal cifre, der er i tallet før eksponenten.
+\[
+    4.8 \cdot 10^2 \text{ har 2 betydende cifre}
+    \qquad
+    4.80000 \cdot 10^2 \text{ har 6 betydende cifre}
+\]
+
+\subsubsection{Målinger og betydende cifre}
+Når du laver en måling, er det sidste betydende ciffer, det ciffer hvor der er usikkerhed.
+Hvis en måling viser "mellem $0.3$ og $0.4$", så er det bedste bud $0.35$ med 2 betydende cifre, og usikkerheden er $\pm 0.05$.
+
+\subsection{Præcision og nøjagtighed}
+\begin{itemize}
+    \item \textbf{Præcision}: (Precision) Hvor tæt målinger er på hinanden.
+    \item \textbf{Nøjagtighed}: (Accuracy) Hvor tæt målinger er på den sande værdi.
+\end{itemize}

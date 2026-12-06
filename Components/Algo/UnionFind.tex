@@ -1,4 +1,4 @@
-\section{Union Find}
+\section{Union Find (Dynamic Connectivity)}
 Union find is a data structure that keeps track of disjoint subsets. It supports:
 \begin{enumerate}
     \item \verb|Init(n)|: creates \verb|n| disjoint subsets.
@@ -7,6 +7,15 @@ Union find is a data structure that keeps track of disjoint subsets. It supports
 \end{enumerate}
 
 Representatives are one value in the subset that identifies it. In tree representations, the representative is the root of the tree.
+
+\subsection{Quick Find}
+Quick find stores an array \verb|[0, n-1]| where each index represents the elements representative.
+\verb|Find| is $O(1)$, but \verb|Union| is $O(n)$ as it has to update the representative of all elements in the subset.
+
+\subsection{Quick Union}
+Quick union stores an array \verb|[0, n-1]| where each index represents the parent of the element. The representative is the root of the tree.
+\verb|Find| is $O(h)$ where $h$ is the height of the tree, and \verb|Union| is $O(1)$ as it just needs to point the root of one tree to the root of the other.
+
 
 \subsection{Enhancements}
 \textbf{Union by rank} makes smaller trees point to large trees. \\

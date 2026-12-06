@@ -12,8 +12,6 @@ Frit fald er uden luftmodstand og med konstant tyngdeacceleration $g$.
         \centering
         \renewcommand{\arraystretch}{1.2} % Increase space between rows
         \begin{tabular}{l|l}
-            %% Increase space between rows
-
             \textbf{Begreb} & \textbf{Formel} \\ \hline
             Displacement & $\Delta x = x-x_0$ \\
             Total Displacement & $\Delta x_{total} = \sum \Delta x_i$ \\
@@ -128,20 +126,31 @@ Se figur \ref{komposanter} for eksempel.
 \subsection{Projektil-bevægelse}
 2D bevægelse med konstant acceleration i $y$-retningen og 0 acceleration i $x$-retningen.
 
+Givet start-vinkel og hastighed, kan komposanterne af hastigheden findes ved:
+\[
+    v_{x}(t) = |v_0| \cos(\theta_0) \hspace{6em}
+    v_{y}(t) = |v_0| \sin(\theta_0) - g t
+\]
+
 \subsubsection{Time of Flight}
 Gælder kun hvis $y_0 = 0 = y_{\text{final}}$ \hfill $\theta_0$ er vinklen mellem $v_0$ og $x$.
 
 \[
     T_{\text{tof}} = \frac{2 v_0 \sin(\theta_0)}{g}
+    \iff
+    v_0 = \frac{g T_{\text{tof}}}{2 \sin(\theta_0)}
+    \iff
+    \theta_0 = \arcsin\left(\frac{g T_{\text{tof}}}{2 v_0}\right)
 \]
 
 \bemærk{
     $T_{\text{tof}} \propto v_0$ og $T_{\text{tof}} \propto \frac{1}{g}$
 }
 
-\subsubsection{Trajectory}
+\subsubsection{Baneligningen - Trajectory}
+Hvis $x_0 = y_0 = 0$, så gælder ligningen:
 \[
-    y = \tan(\theta_0) \cdot x - \frac{g}{2(v_0 \cos(\theta_0))^2} \cdot x^2
+    y = \tan(\theta_0) \cdot x - \frac{g}{2v_0^2 \cos^2(\theta_0)} \cdot x^2
 \]
 
 \bemærk{
@@ -152,18 +161,28 @@ Gælder kun hvis $y_0 = 0 = y_{\text{final}}$ \hfill $\theta_0$ er vinklen melle
 Givet at $x_0 = y_0 = 0$ og $y_{\text{final}} = 0$.
 \[
     x = R = \frac{v_0^2 \sin(2\theta)}{g}
+    \iff
+    v_0 = \sqrt{\frac{g R}{\sin(2\theta)}}
+    \iff
+    \theta_0 = \frac{1}{2} \arcsin\left(\frac{g R}{v_0^2}\right)
 \]
 
 \bemærk{
     $R \propto v_0^2$ og $R \propto \frac{1}{g}$.
 }
 
-Hvis $\theta_1 + \theta_2 = 90^\circ$ så er $R(\theta_1) = R(\theta_2)$.
+\bemærk{
+    Den skrevne $\theta_0$ er kun en af løsningerne. $\frac{\pi}{2} - \theta_0$ er også en løsning.
+}
 
 \subsubsection{Top-punkt}
 
 \[
     y_{\text{top}} = \frac{(v_0 \sin(\theta_0))^2}{2g}
+    \iff
+    v_0 = \sqrt{\frac{2g y_{\text{top}}}{\sin^2(\theta_0)}}
+    \iff
+    \theta_0 = \arcsin\left(\sqrt{\frac{2g y_{\text{top}}}{v_0^2}}\right)
 \]
 
 
@@ -174,6 +193,10 @@ Bevægelse i en cirkel med konstant hastighed.
 
 \[
     a_c = \frac{v^2}{r}
+    \iff
+    r = \frac{v^2}{a_c}
+    \iff
+    v = \sqrt{a_c r}
 \]
 
 Centripetal acceleration peger ind mod centrum af cirklen.
@@ -181,6 +204,10 @@ Centripetal acceleration peger ind mod centrum af cirklen.
 \subsubsection{Centripetal hastighed}
 \[
     v = \frac{\text{Circumfrence}}{\text{Period}} = \frac{2\pi r}{T}
+    \iff
+    r = \frac{v T}{2\pi}
+    \iff
+    T = \frac{2\pi r}{v}
 \]
 
 \subsubsection{Positions-, hastigheds- og accelerationsvektorer}
@@ -215,6 +242,26 @@ Da $\vec a_T \perp \vec a_c$ gælder
     \vec a_\text{total} &= \vec a_T + \vec a_c \\
     |\vec a_\text{total}| &= \sqrt{a_T^2 + a_c^2}
 \end{align*}
+
+\example{
+    En centrifuge accelererer fra $4 m/s$ med $8 m/s^2$ i $13s$. Hvad er dens sluthastighed?
+    Hvis den har $r=0.3m$, hvor mange rpm har den ved slutningen?
+}{
+    Vi ved at ændringen i hastighed er integralet af acceleration over tid, så:
+    \[
+        \int_{0}^{13} 8 dt = 8t \Big|_0^{13} = 104 m/s
+    \]
+    Derfor er sluthastigheden $4 m/s + 104 m/s = 108 m/s$.
+
+    Nu finder vi perioden $T$ ved slutningen:
+    \[
+        T = \frac{2\pi r}{v} = \frac{2\pi \cdot 0.3 m}{108 m/s} \approx 0.01745 s
+    \]
+    Derfor har den rpm:
+    \[
+        \text{rpm} = \frac{60 s}{T} \approx \frac{60 s}{0.01745 s} \approx 3438 \text{rpm}
+    \]
+}
 
 \subsection{Relativ bevægelse}
 Givet flere vektorer for det samme objekt i forskellige \textit{reference frames}, kan de samles:

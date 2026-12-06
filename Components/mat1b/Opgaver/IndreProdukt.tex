@@ -689,12 +689,98 @@ Det gøres ved at finde koefficienterne for $x^2$, $y^2$ og $xy$-leddene, og så
         \frac{c}{2} & b
     \end{bmatrix}
 \]
-
-
-
+I vores tilfælde har vi ikke noget $x^2$-led, så $a=0$, vi har et $y^2$-led med koefficient 3, så $b=3$, og vi har et $xy$-led med koefficient -4, så $c=-4$. Dermed får vi:
 \[
     A = \begin{bmatrix}
         0 & -2 \\
         -2 & 3
+    \end{bmatrix}
+\]
+
+Nu skal vi finde egenvektorerne for $A$, og så normalisere dem for at finde $Q$.
+Vi starter med at finde egenværdierne ved at løse det karakteristiske polynomium:
+\begin{align*}
+    \det(A - \lambda I) &= 0 \\
+    \det\left(
+    \begin{bmatrix}
+        -\lambda & -2 \\
+        -2 & 3-\lambda
+    \end{bmatrix}
+    \right) &= 0 \\
+    (-\lambda)(3-\lambda) - (-2)(-2) &= 0 \\
+    \lambda^2 - 3\lambda - 4 &= 0 \\
+    (\lambda - 4)(\lambda + 1) &= 0
+    \implies \lambda_1 = 4, \lambda_2 = -1
+\end{align*}
+
+Nu finder vi egenvektorerne for hver egenværdi ved at løse ligningen $(A - \lambda I)x = 0$.
+For $\lambda_1 = 4$:
+\begin{align*}
+    (A - 4I)x &= 0 \\
+    \begin{bmatrix}
+        -4 & -2 \\
+        -2 & -1
+    \end{bmatrix} x &= 0 \\
+    \implies x_1 = t, x_2 = -2t
+\end{align*}
+
+For $\lambda_2 = -1$:
+\begin{align*}
+    (A + I)x &= 0 \\
+    \begin{bmatrix}
+        1 & -2 \\
+        -2 & 4
+    \end{bmatrix} x &= 0 \\
+    \implies x_1 = 2t, x_2 = t
+\end{align*}
+
+Vi har nu vores egenvektorer:
+\[
+    \vec v_1 = \begin{bmatrix} 1 \\ -2 \end{bmatrix}, \quad
+    \vec v_2 = \begin{bmatrix} 2 \\ 1 \end{bmatrix}
+\]
+
+Vi normaliserer dem for at få en ortonormal basis:
+\begin{align*}
+    ||\vec v_1|| &= \sqrt{1^2 + (-2)^2} = \sqrt{5} \\
+    ||\vec v_2|| &= \sqrt{2^2 + 1^2} = \sqrt{5} \\
+    \vec u_1 &= \frac{1}{\sqrt{5}} \begin{bmatrix} 1 \\ -2 \end{bmatrix}, \quad
+    \vec u_2 = \frac{1}{\sqrt{5}} \begin{bmatrix} 2 \\ 1 \end{bmatrix}
+\end{align*}
+
+Nu limer vi bare vektorerne sammen til en matrice $Q$:
+\[
+    Q = \frac{1}{\sqrt{5}} \begin{bmatrix}
+        1 & 2 \\
+        -2 & 1
+    \end{bmatrix}
+\]
+
+Alternative løsning inkluderer alle byt af søjler, samt skaleringer med $-1$.
+Nogle ækvivalente matricer er:
+\[
+    \begin{bmatrix}
+        1 & 2 \\
+        -2 & 1
+    \end{bmatrix}
+    \equiv
+    \begin{bmatrix}
+        -1 & 2 \\
+        2 & 1
+    \end{bmatrix}
+    \equiv
+    \begin{bmatrix}
+        2 & 1 \\
+        1 & -2
+    \end{bmatrix}
+    \equiv
+    \begin{bmatrix}
+        2 & -1 \\
+        1 & 2
+    \end{bmatrix}
+    \equiv
+    \begin{bmatrix}
+        -2 & 1 \\
+        -1 & -2
     \end{bmatrix}
 \]

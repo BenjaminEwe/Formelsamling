@@ -8,7 +8,15 @@
 \newcommand{\docauthor}{Benjamin Bjørn Ewe}
 \newcommand{\docversion}{v0.1.0}
 
-\input{Components/Meta/BookStuffs.tex}
+%\input{Components/Meta/BookStuffs.tex}
+\documentclass[a4paper,10pt,twoside]{article}
+\usepackage[
+    inner=1.5in,
+    outer=0.5in,
+    top=1in,
+    bottom=1in
+    ]
+    {geometry}
 \input{Components/Meta/Preamble}
 \input{Components/Meta/TOC_multiline.tex}
 \documentLanguage{english}
@@ -47,7 +55,7 @@
 \input{Components/Algo/ShortestPaths.tex}
 \newpage
 \input{Components/Algo/SearchTrees.tex}
-\newpage
+\clearpage
 \input{Components/Algo/SegmentTrees}
 
 

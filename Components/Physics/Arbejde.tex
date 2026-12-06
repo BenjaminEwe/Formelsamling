@@ -1,0 +1,306 @@
+\section{Arbejde og Energi}
+Arbejde er masse gange acceleration gange distance, eller kraft gange distance i retning af kraften.
+\[
+    W = \vec F \cdot \vec d = |\vec F| \, |\vec d| \, \cos\theta
+\]
+
+
+\subsection{Infinitessimal arbejde}
+\label{sec:work_infinitesimal}
+Infinitessimal-arbejdet $dW$ defineres som
+\[
+    dW = \vec F \cdot d\vec r \qquad
+    = F_x \, dx + F_y \, dy + F_z \, dz \qquad
+    = |\vec F| \, |d\vec r| \, \cos\theta
+\]
+
+\subsection{Konstant kraft over en linje}
+\label{sec:work_constant_force}
+\[
+    W_{A,B} = \vec F \cdot \int_{A}^{B} d\vec s 
+    = \vec F \cdot (\vec r_B - \vec r_A) 
+    = |\vec F| \, |\vec r_B - \vec r_A| \, \cos\theta 
+    = \text{Kraft} \times \text{Distance} \times \cos(\text{Vinkel})
+\]
+
+\example{
+Konstant kraft påføres en plæneklipper, $\vec F = 60N$ i en vinkel $\theta = -35^\circ$ i forhold til jordens overflade, og plæneklipperen flyttes $d = 70m$ horisontalt.
+Hvor meget arbejde udføres der?
+}{
+Vi bruger formlen $W = |\vec F| \, d \, \cos\theta$.
+\[
+60N \cdot 70m \cdot \cos(-35^\circ) \approxeq 4200Nm \cdot 0.82 = 3444J
+\]
+}
+
+\subsection{Friktion}
+Både statisk og kinetisk friktion kan uføre arbejde.
+
+Statisk friktion kan f.eks. flytte en passagerer i et tog frem, hvilket betyder at friktionen udfører positivt arbejde på passageren.
+
+\[
+    W_\text{friktion} = - f_k \cdot |L_{A,B}|
+    = - \mu_k N \cdot |L_{A,B}|
+\]
+
+\bemærk{
+    Friktion er ikke konservativ. $A \to B \to A \centernot\implies W=0$
+}
+
+\example{
+En sofa skubbes 3m vest, derefter 1m nord. Normalkraften er $N = 1000N$, og den kinetiske friktionskoefficient er $\mu_k = 0.6$.
+Hvor meget arbejde udfører friktionskraften på sofaen?
+}{
+Den totale distance er $4m$, og friktionskraften virker mod bevægelsen, så vinklen er $\theta = 180^\circ$.
+\[
+W = |\vec F| \, d \, \cos\theta = \mu_k \cdot N \cdot 4m \cdot \cos(180^\circ) = 0.6 \cdot 1000N \cdot 4m \cdot (-1) = -2400J
+\]
+}
+
+\subsection{Tyngdekraft}
+\[
+    W_{\text{tyngdekraft},A,B} = -mg(y_B - y_A) 
+    = -\text{vægt} \cdot \text{højdeændring}
+\]
+
+\bemærk{
+    Tyngdekraft er konservativ. $A \to B \to A \implies W=0$
+}
+
+\subsection{Linje-integrale af kraft}
+
+Givet en positions-afhængig kraft $\vec F$ vil linje-integralet over kurven mellem punkterne give det totale arbejde.
+Her skal man integere infinitessimal-arbejdet over kurven. (Se \autoref{sec:work_infinitesimal})
+
+\[
+    W = \int_{A}^{B} \vec F \cdot d\vec l
+\]
+
+\example{
+Givet linjen i $xy$-planen mellem $A=(0\,\text{m},0\,\text{m})$ og $B=(2\,\text{m},2\,\text{m})$, langs kurven $y=(0.25\,\text{m}^{-2})x^3$, med den lokations-bestemte kraft $\vec F = (5\,\text{N/m})y \,\hat\imath + (10\,\text{N/m})x \,\hat\jmath$. 
+Find arbejdet udført fra $A$ til $B$.
+}{
+Vi vil omskrive formlen til kun at afhænge af $x$ og $dx$.
+
+Vi har:
+\[
+y = (0.25\,\text{m}^{-2})x^3
+\]
+Vi kan så finde $dy$:
+\[
+dy = 3(0.25\,\text{m}^{-2})x^2 \, dx
+\]
+Vi finder infinitessimal elementet af arbejde $dW$ fra formlen:
+\[
+\begin{aligned}
+dW &= F_x \, dx + F_y \, dy \\
+&= (5\,\text{N/m})y \, dx + (10\,\text{N/m})x \, dy \\
+&= (5\,\text{N/m})(0.25\,\text{m}^{-2}x^3) \, dx + (10\,\text{N/m})x \bigl(3(0.25\,\text{m}^{-2})x^2 \, dx\bigr) \\
+&= \left(\frac{5}{4}\,\text{N/m}^3\right)x^3 \, dx + 3\left(\frac{10}{4}\,\text{N/m}^3\right)x^3 \, dx \\
+&= \left(\frac{35}{4}\,\text{N/m}^3\right) x^3 \, dx
+\end{aligned}
+\]
+
+Nu kan vi integrere udtrykket over distancen fra $A$ til $B$ i $x$-retningen:
+\[
+\begin{aligned}
+\int_{0\,\text{m}}^{2\,\text{m}} \left(\frac{35}{4}\,\text{N/m}^3\right) x^3 \, dx 
+&= \left(\frac{35}{4}\,\text{N/m}^3\right) \int_{0\,\text{m}}^{2\,\text{m}} x^3 \, dx \\
+&= \left(\frac{35}{4}\,\text{N/m}^3\right) \left[ \frac{x^4}{4} \right]_{x=0\,\text{m}}^{x=2\,\text{m}} \\
+&= \left(\frac{35}{4}\,\text{N/m}^3\right) \frac{(2\,\text{m})^4}{4} \\
+&= \left(\frac{35}{4}\,\text{N/m}^3\right) \frac{16\,\text{m}^4}{4} \\
+&= \left(\frac{35}{4}\,\text{N/m}^3\right) 4\,\text{m}^4 \\
+&= 35\,\text{Nm} = 35\,\text{J}
+\end{aligned}
+\]
+}
+
+\subsection{Fjeder-arbejde}
+\[
+W_{\text{fjeder},A,B} = \int_{A}^{B} F_x \, dx = - \frac{1}{2}k(x_B^2 - x_A^2)
+\]
+
+\bemærk{
+Fjedre er konservative. $A \to B \to A \implies W=0$
+}
+
+\example{
+    En fjeder kræver $0.67J$ arbejde for at strækkes $6cm$ fra ligevægt.
+    Hvad er dens fjederkonstant $k$?
+}{
+    Arbejdet krævet er det modsatte af arbejder fjederen udøver, så:
+\[
+W = \frac12 k(x_B^2 - x_A^2)
+\]
+Derfor har vi
+\[
+0.67J = \frac12 k(0.06m)^2 \implies k = \frac{2 \cdot 0.67J}{(0.06m)^2} \approxeq 372N/m
+\]
+}
+
+\example{
+Hvor meget arbejde skal bruges for at strække den yderligere $6cm$?
+}{
+Her bruger vi samme formel som tidligere, men kender nu fjederkonstanten $k$:
+\[
+W = \frac12 k(x_B^2 - x_A^2) = \frac12 \cdot 372N/m \cdot ((0.12m)^2 - (0.06m)^2) \approxeq 2.68J
+\]
+}
+
+\bemærk{
+    2 gange strækning kræver 4 gange arbejdet.
+}
+
+\example{
+    En perfekt fjeder med fjederkonstant $k=1460 N/m$ trykkes $4.35 cm$, hvorefter den slippes og affyrer en kugle med $m=0.075kg$.
+    Hvad er kuglens hastighed? 
+}{
+    Arbejdet udført af fjederen på kuglen er det samme som den kinetiske energi kuglen har ved at blive affyret, så:
+    \[
+        W = \frac12 k x^2 = \frac12 mv^2 \implies v = \sqrt{\frac{k}{m}x^2} = \sqrt{\frac{1460 N/m}{0.075kg} (0.0435m)^2} \approxeq 6.1m/s
+    \]
+}
+
+\subsection{Kinetisk energi}
+Den kinetiske energi af en ikke-relativistisk partikel er givet ved
+\[
+K = \frac{1}{2}mv^2
+= \frac{p^2}{2m}
+\]
+
+Kinetisk energi er en skalar og afhænger ikke af retning.
+
+\example{
+    Hvad er den kinetiske energi af en Ford Focus der vejer $1500kg$ og kører $20m/s$?
+}{
+\[
+K = \frac{1}{2}mv^2 = \frac{1}{2} \cdot 1500kg \cdot (20m/s)^2 = 300kJ
+\]
+}
+
+\subsubsection{Typer af kinetisk energi}
+Givet en samling $S$ af partikler $\text{par}$, kan $S$ have forskellige typer kinetisk energi:
+\begin{itemize}
+    \item \textbf{Translational kinetisk energi:} $\forall \text{par} \in S$: bevæger sig i samme retning og hastighed.
+    \item \textbf{Rotational kinetisk energi:} $\forall \text{par} \in S$: bevæger sig i cirkulære baner omkring et fælles centrum.
+    \item \textbf{Vibrational kinetisk energi:} $\forall \text{par} \in S$: bevæger sig frem og tilbage omkring en ligevægt position.
+\end{itemize}
+
+\example{
+    En bold indeholder $3 \times 10^{23}$ molekyler der hvar har bevæger sig $500m/s$ i en tilfældig retning og har massen $5 \times 10^{-26}kg$.
+    Hvad er den gennemsnitlige translationelle kinetiske energi af \emph{alle} molekylerne, relativt til bolden?
+}{
+    Den gennemsnitlige translationelle kinetiske energi per molekyle er:
+    \[
+    K = \frac{1}{2}mv^2 = \frac{1}{2} \cdot 5 \times 10^{-26}kg \cdot (500m/s)^2 = 6.25 \times 10^{-21}J
+    \]
+    Derfor findes den totale translationelle kinetiske energi ved at multiplicere med antallet af molekyler:
+    \[
+    K_{\text{total}} = 6.25 \times 10^{-21}J \cdot 3 \times 10^{23} = 1875J
+    \]
+}
+
+\subsection{Work-Energy Theorem}
+
+Per Newton's anden lov, $F = ma$, er et objekts acceleration $a$ proportional til den totale kraft der virker på det.
+Hermed får vi at arbejdet på et objekt er proportionalt til ændringen i dets kinetiske energi:
+
+\[
+    W_\text{net} = K_B - K_A
+\]
+
+Hvis et objekts kinetiske energi stiger, er der udøvet positivt arbejde på det, og hvis det falder, er der udøvet negativt arbejde på det.
+
+\example{
+    Givet et loop med radius $R$, og en rampe med højden $y_1$ før loopet, hvor høj skal rampen være for at en bil kan gennemføre loopet uden at falde ned?
+}{
+    For at bilen ikke falder ned skal normalkraften udført på bilen af loopet være $N \ge 0$ ved toppen af loopet.
+
+    Ved toppen af loopet påvirker tyngdekraften og normalkraften bilen nedad.
+
+    Vi ved fra \autoref{sec:centripetal_force} at centripetal kraften ved toppen af loopet er $F_c = m \cdot \frac{v^2}{R}$, og tyngdekraften er $F_g = mg$. Derfor har vi
+    \[
+    N + mg = m \cdot \frac{v^2}{R} \implies N = m \cdot \frac{v^2}{R} - mg
+    \]
+
+    For at finde skillepunktet hvor bilen er ved at falde ned, sætter vi $N=0$:
+    \[
+    0 = m \cdot \frac{v^2}{R} - mg \implies v^2 = gR \implies v = \sqrt{gR}
+    \]
+
+    Vi skal altså have, at hastigheden går fra 0 ved toppen af rampen ($y_1$) til $\sqrt{gR}$ ved toppen af loopet.
+    Den kinetiske energi af bilen ved toppen af loopet er derfor $K_B = \frac{1}{2}mv^2 = \frac{1}{2}mgR$.
+
+    Energien påført af tyngdekraften er $W = -mg(2R - y_1)$, hvor $2R$ er højden af loopet, og $y_1$ er højden af rampen.
+
+    Ifølge work-energy theorem, har vi at $W = K_B - K_A$, hvor $K_A$ er den kinetiske energi ved toppen af rampen, som er 0.
+    Derfor har vi
+    \[
+    -mg(2R - y_1) = \frac{1}{2}mgR \implies y_1 = \frac{5}{2}R
+    \]
+
+    Derfor skal rampen mindst være $\frac{5}{2}R$ høj for at bilen kan gennemføre loopet uden at falde ned.
+}
+
+\example{
+    En Honda Civic der vejer $1200kg$ og kører $30m/s$ kan køre igennem 8 hække der hver er $0.8m$ tykke før den stopper.
+    Hvad er den gennemsnitlige kraft udøvet af hækene på bilen?
+}{
+    Fra Work-Energy Theorem, har vi at det totale arbejde udført af hækene er lig med ændringen i den kinetiske energi af bilen:
+    \[
+    W_\text{total} = K_B - K_A = 0 - \frac{1}{2}mv^2 = -\frac{1}{2} \cdot 1200kg \cdot (30m/s)^2 = -540kJ
+    \]
+    Den totale distance bilen bevæger sig gennem hækene er $d = 8 \cdot 0.8m = 6.4m$.
+    Derfor er den gennemsnitlige kraft udøvet af hækene på bilen:
+    \[
+    F_\text{average} = \frac{W_\text{total}}{d} = \frac{-540kJ}{6.4m} \approxeq -84.4kN
+    \]
+}
+
+\subsection{Effekt (Power)}
+Effekt er hastigheden af arbejde, AKA hastigheden af energi-overførsel.
+\[
+    P = \frac{d W}{d t}
+    \qquad
+    P_\text{gennemsnit} = \frac{\Delta W}{\Delta t}
+\]
+
+Arbejde kan findes fra effekt og tid
+\[
+    W = \int P \, dt
+    \qquad
+    W_\text{gennemsnit} = P_\text{gennemsnit} \cdot \Delta t
+\]
+
+\example{
+En $60 kg$ tung sten kastes op på et $3m$ højt tag på $0.6s$. Hvilken effekt kræver det?
+}{
+Arbejdet krævet for at kaste stenen op på taget er det samme som det arbejde tyngdekraften udfører på stenen, så:
+\[
+W = m \cdot g \cdot h = 60kg \cdot 9.8m/s^2 \cdot 3m = 1764J
+\]
+Derfor er den gennemsnitlige effekt:
+\[
+P_\text{gennemsnit} = \frac{W}{\Delta t} = \frac{1764J}{0.6s} = 2940W
+\]
+}
+
+\subsubsection{Effekt fra kraft og bevægelse}
+Givet en kraft $\vec F$ der påvirker et legeme og en hastighed $\vec v$ af legemet:
+\[
+P = \vec F \cdot \vec v 
+\quad = \vec F \cdot \frac{d\vec r}{dt} 
+\quad = \frac{dW}{dt}
+\]
+
+\example{
+    En trillebør der vejer $150kg$ med fyd kører op af en $15 \%$ hældning med en hastighed på $0.5m/s$.
+    Antag at 10\% af energien bruges på luftmodstand og friktion, hvad er den effekt der kræves for at køre trillebøren op ad hældningen?
+}{
+    Siden hastigheden er konstant, er arbejdet kun til for at overvinde tyngdekraften, luftmodstand og friktion, så:
+\[
+0.9 P = mg \cdot \sin(\theta) \cdot v
+= 150kg \cdot 9.8m/s^2 \cdot \sin(\arctan(0.15)) \cdot 0.5m/s \approxeq 108W
+\implies P \approxeq 120W
+\]
+}
