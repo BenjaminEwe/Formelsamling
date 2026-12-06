@@ -1,0 +1,123 @@
+\section{Chemical Equilibrium}
+
+A reaction is at equilibrium when the rates in both reactions are equal.
+
+\subsection{Equilibrium Constant}
+
+We can find expected concentrations at equilibrium using equilibrium constants.
+
+\[
+    \ce{mA + nB <=> xC + yD}
+    \qquad \implies \qquad
+    Q_c = \frac{[\ce{C}]^x [\ce{D}]^y}{[\ce{A}]^m [\ce{B}]^n}
+\]
+
+We can also use partial pressures
+
+\[
+    Q_p = \frac{(P_{\ce{C}})^x (P_{\ce{D}})^y}{(P_{\ce{A}})^m (P_{\ce{B}})^n}
+\]
+
+The reaction quotient that we get when we reach equilibrium is denoted $K$. $Q > K$ means that there will be produced more reactants, and $Q < K$ means that there will be produced more products.
+
+Given the difference in number of moles of products and reactants $\Delta n$, we can convert between $K_c$ and $K_p$ using the ideal gas law.
+
+\[
+    K_P = K_c (RT)^{\Delta n}
+\]
+
+\subsubsection{Homogeneous Equilibria}
+
+In aqueous solutions, the solvent (usually $\ce{H2O}$) is not included in the equilibrium expression.
+
+\subsubsection{Heterogeneous Equilibria}
+
+We only include solutes and gases in the equilibrium expression.
+
+\[
+    \ce{CaO + CO2 <=> CaCO3}
+    \implies
+    K_P = \frac{1}{P_{\ce{CO2}}} 
+\]
+
+\subsubsection{Multiple Reactions}
+
+\[
+    \ce{A <=> B} \land K_{c1} = \frac{[\ce{B}]}{[\ce{A}]}
+    \qquad\text{and}\qquad
+    \ce{B <=> C} \land K_{c2} = \frac{[\ce{C}]}{[\ce{B}]}
+    \qquad\implies\qquad
+    \ce{A <=> C} \land K_{c3} = \frac{[\ce{C}]}{[\ce{A}]} = K_{c1} K_{c2}
+\]
+
+\[
+    \ce{A + B <=> B + C} \qquad = \qquad \ce{A <=> C}
+\]
+
+\subsubsection{Other Notes}
+
+\[
+    \ce{A <=> B} \land K_c = x
+    \qquad \implies \qquad
+    \ce{B <=> A} \land K_c = \frac{1}{x}
+\]
+
+\[
+    \ce{A <=> B} \land K_c = x
+    \qquad \implies \qquad
+    \ce{nA <=> nB} \land K_c = x^n
+\]
+
+\subsection{Le Châtelier's Principle}
+
+If a system in equilibrium is disturbed, it will shift in the direction that counteracts the disturbance.
+
+For \emph{gases}, if one side of the reaction has more particles than the other, then pressure will be higher on that side.
+If we increase the pressure, the system will shift to the side with fewer particles.
+
+Changing temperature changes the position of equilibrium.
+
+\emph{Catalysts} do not change the equilibrium, only how quickly we reach it.
+
+\subsection{Calculations}
+
+Given starting concentrations and at least one equilibrium concentration we can find the equilibrium constant $K$.
+
+
+
+\begin{minipage}[c]{0.48\textwidth}
+  \centering
+  \begin{tabular}{l|c|c|c}
+    & \multicolumn{3}{c}{\ce{A + B <=> C}} \\
+    \hline
+    Initial (M) & $a$ & $b$ & $0$ \\
+    Change (M) & $-x$ & $-x$ & $+x$ \\
+    Equilibrium (M) & $a-x$ & $b-x$ & $x$
+  \end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.48\textwidth}
+  \[
+    K = \frac{[\ce{C}]}{[\ce{A}][\ce{B}]} = \frac{x}{(a-x)(b-x)}
+  \]
+\end{minipage}
+
+Given the equilibrium concentrations of all but one substance and the equilibrium constant $K$, we can find the missing concentration.
+
+\[
+    K_c = \frac{[\ce{C}]^x [\ce{D}]^y}{[\ce{A}]^m [\ce{B}]^n}
+    \implies
+    [\ce{A}] = \left( \frac{[\ce{C}]^x [\ce{D}]^y}{K_c [\ce{B}]^n} \right)^{\frac{1}{m}}
+\]
+
+\subsubsection{Equilibrium Shortcut}
+
+If you ever get an expression $K = \dfrac{x^2}{a - x}$, and you can assume that $x < 0.05 \cdot a$, then you can just use $K = \dfrac{x^2}{a}$ to find $x$.
+
+Otherwise you can just use
+
+\[
+    ax^2 + bx + c = 0 
+    \qquad \implies x \qquad
+    = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\]

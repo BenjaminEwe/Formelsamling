@@ -1,0 +1,151 @@
+\subsection{Thermodynamics}
+
+\example{
+    \textbf{Spontaneous Reaction}
+
+    It takes $\qty{22.1}{\joule\per\kelvin}$ to melt a piece of ice.
+    This requires the surrounding to provide $\qty{6000}{\joule}$ of heat.
+    At a surrounding temperature of $\qty{10}{\degreeCelsius}$, will this happen spontaneously?
+}{
+    The change in universal entropy must be positive.
+    We find the change by
+    \[
+        \Delta S_\text{univ} = \Delta S_\text{system} + \frac{q_\text{surr}}{T} = \qty{22.1}{\joule\per\kelvin} + \frac{\qty{6000}{\joule}}{\qty{283.15}{\kelvin}} = \qty{43.2}{\joule\per\kelvin}
+    \]
+    We find that the change in universal entropy is positive, so this reaction will happen spontaneously.
+}
+
+\example{
+    \textbf{Standard Entropy Change}
+
+    Calculate the standard entropy change for the reaction
+    \[
+        \ce{H2(g) + C2H4(g) -> C2H6(g)}
+    \]
+    The standard molar entropies are $\ce{H2(g)} = \qty{130.7}{\joule\per\kelvin\per\mole}$, $\ce{C2H4(g)} = \qty{219.3}{\joule\per\kelvin\per\mole}$, and $\ce{C2H6(g)} = \qty{229.2}{\joule\per\kelvin\per\mole}$.
+}{
+    The standard entropy change is given by
+    \begin{align*}
+        \Delta S^\circ &= \sum \nu S^\circ_\text{products} - \sum \nu S^\circ_\text{reactants} \\ 
+        &= \qty{229.2}{\joule\per\kelvin\per\mole} - \qty{130.7}{\joule\per\kelvin\per\mole} - \qty{219.3}{\joule\per\kelvin\per\mole} = \qty{-120.6}{\joule\per\kelvin\per\mole}
+    \end{align*}
+}
+
+\example{
+    \textbf{Free Energy Change}
+    What is the free energy change for the vaporization of water at standard conditions (298.15 K)?
+
+    $H^\circ_f$ of water is $\qty{-285.83}{\kilo\joule\per\mole}$, and $H^\circ_f$ of water vapor is $\qty{-241.82}{\kilo\joule\per\mole}$.
+
+    $S^\circ$ of water is $\qty{70.0}{\joule\per\kelvin\per\mole}$, and $S^\circ$ of water vapor is $\qty{188.8}{\joule\per\kelvin\per\mole}$.
+}{
+    The free energy change can be found by
+    \[
+        \Delta G^\circ = \Delta H^\circ - T \Delta S^\circ
+    \]
+    $\Delta H^\circ$ can be found by
+    \[
+        \Delta H^\circ = \sum \nu H^\circ_\text{products} - \sum \nu H^\circ_\text{reactants} = \qty{-241.82}{\kilo\joule\per\mole} - \qty{-285.83}{\kilo\joule\per\mole} = \qty{44.01}{\kilo\joule\per\mole}
+    \]
+    $\Delta S^\circ$ can be found by
+    \[
+        \Delta S^\circ = \sum \nu S^\circ_\text{products} - \sum \nu S^\circ_\text{reactants} = \qty{188.8}{\joule\per\kelvin\per\mole} - \qty{70.0}{\joule\per\kelvin\per\mole} = \qty{118.8}{\joule\per\kelvin\per\mole}
+    \]
+    We can now find the free energy change:
+    \[
+        \Delta G^\circ = \qty{44.01}{\kilo\joule\per\mole} - \qty{298.15}{\kelvin} \cdot \qty{118.8}{\joule\per\kelvin\per\mole} = \qty{44.01}{\kilo\joule\per\mole} - \qty{35.4}{\kilo\joule\per\mole} = \qty{8.61}{\kilo\joule\per\mole}
+    \]
+}
+
+\example{
+    \textbf{Standard Free Energy of Formation}
+    Given the reaction
+    \[
+        \ce{HgO(s) -> Hg(l) + 1/2 O2(g)}
+    \]
+    And the standard free energy of formation for $\ce{HgO(s)}$ is $\qty{-58.43}{\kilo\joule\per\mole}$, calculate the standard free energy change for the reaction.
+}{
+    The standard free energy of a substance in its standard state is zero, so we can find the standard free energy change by
+    \[
+        \Delta G^\circ = \sum \nu G^\circ_\text{products} - \sum \nu G^\circ_\text{reactants} = 1 \times 0 + \frac{1}{2} \times 0 - \qty{-58.43}{\kilo\joule\per\mole} = \qty{58.43}{\kilo\joule\per\mole}
+    \]
+}
+
+\example{
+    \textbf{Temperature and Spontaneity}
+    What is the boiling point of $\ce{CS2}$ if $\Delta H_f^\circ = \qty{89.7}{\kilo\joule\per\mole}$ and $\Delta S^\circ = \qty{151.34}{\joule\per\kelvin\per\mole}$?
+}{
+    The boiling point is the temperature at which the free energy change is zero.
+    We can find this by
+    \[
+        T = \frac{\Delta H^\circ}{\Delta S^\circ} = \frac{\qty{89.7}{\kilo\joule\per\mole}}{\qty{151.34}{\joule\per\kelvin\per\mole}} = \qty{592.6}{\kelvin} = \qty{319.5}{\degreeCelsius}
+    \]
+}
+
+\example{
+    \textbf{Calculating Free Energy Change at non-standard conditions}
+
+    Given the conditions $T = \qty{25}{\degreeCelsius}$, $P_{\ce{N2}} = \qty{0.87}{atm}$, $P_{\ce{H2}} = \qty{0.25}{atm}$, and $P_{\ce{NH3}} = \qty{12.9}{atm}$, calculate the free energy change for the reaction
+    \[
+        \ce{2 NH3(g) <=> N2(g) + 3 H2(g)} \qquad \Delta G^\circ = \qty{33.0}{\kilo\joule\per\mole}
+    \]
+}{
+    We use the formula
+    \[
+        \Delta G = \Delta G^\circ + RT \ln Q
+    \]
+    We can find $Q$ by dividing the product of the partial pressures of the products by the product of the partial pressures of the reactants, each raised to the power of their stoichiometric coefficients:
+    \[
+        Q = \frac{P_{\ce{N2}} P_{\ce{H2}}^3}{P_{\ce{NH3}}^2} = \frac{\qty{0.87}{atm} \cdot \qty{0.25}{atm}^3}{\qty{12.9}{atm}^2} = \qty{8.17e-5}{}
+    \]
+    We can now find the free energy change using $R = \qty{8.314}{\joule\per\kelvin\per\mole}$ and $T = \qty{298.15}{\kelvin}$:
+    \[
+        \Delta G = \qty{33.0}{\kilo\joule\per\mole} + \qty{8.314}{\joule\per\kelvin\per\mole} \cdot \qty{298.15}{\kelvin} \cdot \ln{\qty{8.17e-5}{}} = \qty{9668}{\joule\per\mole}
+    \]
+}
+
+\begin{python}
+>>> from numpy import log
+>>> dgcirc = 33
+>>> R = 8.314
+>>> T = 298.15
+>>> Q = (0.87*0.25**3)/(12.9**2)
+>>> res = dgcirc + R * T * log(Q)
+>>> res
+np.float64(9667.86790096993)
+\end{python}
+
+\example{
+    \textbf{Equilibrium Constant from Standard Free Energy Change}
+
+    Given the standard free energies of formation:
+    \begin{align*}
+        \Delta G_f^\circ(\ce{Ag+(aq)}) = \qty{77.1}{\kilo\joule\per\mole} \\
+        \Delta G_f^\circ(\ce{Cl-(aq)}) = \qty{-131.2}{\kilo\joule\per\mole} \\
+        \Delta G_f^\circ(\ce{AgCl(s)}) = \qty{-109.8}{\kilo\joule\per\mole}
+    \end{align*}
+    Find the solubility product $K_{sp}$ for $\ce{AgCl}$ at standard conditions.
+}{
+    The reaction to form $\ce{AgCl(s)}$ from its ions is
+    \[
+        \ce{Ag+(aq) + Cl-(aq) <=> AgCl(s)}
+    \]
+    The standard free energy change is:
+    \[
+        \Delta G^\circ = (\qty{77.1}{\kilo\joule\per\mole} + \qty{-131.2}{\kilo\joule\per\mole}) - \qty{-109.8}{\kilo\joule\per\mole} = \qty{55.7}{\kilo\joule\per\mole}
+    \]
+    We can find the solubility product using the relation
+    \[
+        K_{sp} = e^{-\Delta G^\circ / RT} = e^{-(\qty{55.7}{\kilo\joule\per\mole}) / (\qty{8.314}{\joule\per\kelvin\per\mole} \cdot \qty{298.15}{\kelvin})} = \qty{1.74e-10}{}
+    \]
+}
+
+\begin{python}
+>>> import math
+>>> R = 8.314
+>>> T = 298.15
+>>> dgcirc = 77100 + -131200 - -109800
+>>> ksp = math.exp(-(dgcirc / (R * T)))
+>>> ksp
+1.7427665217368903e-10
+\end{python}

@@ -1,0 +1,61 @@
+\subsection{Gases}
+
+\example{
+    A gas is composed of $85.7\%$ $\ce{C}$ and $14.3\%$ $\ce{H}$ by mass.
+    
+    $\qty{1.56}{\gram}$ of the gas has a volume of $\qty{1.00}{\liter}$ at $\qty{50}{\degreeCelsius}$ and $\qty{1.00}{\atm}$.
+
+    What is the molecular formula of the gas?
+}{
+    First we find the empirical formula of the gas.
+    Out of $\qty{100}{\gram}$ of the gas, we have $\qty{85.7}{\gram}$ of $\ce{C}$ and $\qty{14.3}{\gram}$ of $\ce{H}$.
+
+    This means we have $\frac{\qty{85.7}{\gram}}{\qty{12.01}{\gram\per\mole}} = \qty{7.14}{\mole}$ of $\ce{C}$ and $\frac{\qty{14.3}{\gram}}{\qty{1.008}{\gram\per\mole}} = \qty{14.2}{\mole}$ of $\ce{H}$.
+
+    Dividing both by the smallest number of moles, we get $\ce{CH2}$ as the empirical formula.
+
+    Using the ideal gas law, we can find the molar mass of the gas:
+    \[
+        M = \frac{m R T}{P V} = \frac{\qty{1.56}{\gram} \cdot \qty{0.08206}{\liter\atm\per\mole\per\kelvin} \cdot \qty{323.15}{\kelvin}}{\qty{1.00}{\atm} \cdot \qty{1.00}{\liter}} = \qty{41.3}{\gram\per\mole}
+    \]
+
+    The molar mass of the empirical formula is $12.01 + 2 \cdot 1.008 = \qty{14.03}{\gram\per\mole}$.
+    The ratio of the molar mass to the empirical formula mass is $\frac{\qty{41.3}{\gram\per\mole}}{\qty{14.03}{\gram\per\mole}} = 2.94 \approx 3$.
+
+    Therefore, the molecular formula is $\ce{C3H6}$.
+}
+
+\example{
+    \textbf{Effusion}
+
+    A ballon of $\ce{He}$ deflates to $\frac{2}{3}$ of its volume in $\qty{8.00}{\hour}$.
+    How long will it take a gas with $M = \qty{28.8}{\gram\per\mole}$ and the same amount of moles to deflate to $\frac{1}{2}$ of its volume?
+}{
+    The molar mass of $\ce{He}$ is $\qty{4.00}{\gram\per\mole}$.
+
+    Effusion rate is defined as moles per time.
+    We can combine this with grahams law to get
+    \[
+        \frac{r_{\ce{He}}}{r_2} = \sqrt{\frac{M_2}{M_{\ce{He}}}} 
+        = \frac{n_{\ce{He}} / t_{\ce{He}}}{n_2 / t_2}
+    \]
+    
+    Inserting the known values, we get
+    \begin{align*}
+        & \sqrt{\frac{\qty{28.8}{\gram\per\mole}}{\qty{4.00}{\gram\per\mole}}} = \frac{n_{\ce{He}} / \qty{8.00}{\hour}}{n_2 / t_2} \\
+        \implies & \sqrt{\frac{28.8}{4.00}} = \frac{n_{\ce{He}} / 8.00}{n_2 / t_2} \\
+        \implies & \frac{n_2}{t_2} \cdot \sqrt{7.2} = \frac{n_{\ce{He}}}{8.00} \\
+        \implies & n_2 \cdot \sqrt{7.2} \cdot 8.00 = n_{\ce{He}} \cdot t_2 \\
+        \implies & t_2 = \frac{n_2 \cdot \sqrt{7.2} \cdot 8.00}{n_{\ce{He}}} = \frac{n_2}{n_{\ce{He}}} \cdot \qty{21.5}{\hour}
+    \end{align*}
+    Since there is the same amount of moles in both cases, and the balloon in the first cast deflates $1/3$ of its volume, while the balloon in the second case deflates $1/2$ of its volume, we can write
+    \[
+        \frac{n_2}{n_{\ce{He}}} = \frac{1}{2} \cdot \frac{3}{1} = \frac{3}{2}
+    \]
+
+    This gives us the result
+    \[
+        t_2 = \frac{3}{2} \cdot \qty{21.5}{\hour} = \qty{32.3}{\hour}
+    \]
+
+}

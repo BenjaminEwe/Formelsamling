@@ -1,0 +1,63 @@
+\section{Thermochemistry}
+
+\[
+    \text{Internal energy } U = \text{Kinetic energy } K + \text{Potential energy } PE
+\]
+
+\[
+    C = \text{Heat capacity} = \frac{q}{\Delta T}
+    \qquad \qquad
+    c = \text{Specific heat capacity} = \frac{q}{m \Delta T} 
+\]
+
+\subsection{Calorimetry}
+
+To find the heat $q$ produced by a reaction in a calorimeter:
+
+In \textbf{aqueous solutions} we just use the density and specific heat capacity of water, $\rho = \qty{1}{\gram\per\milli\liter}$ and $c = \qty{4.184}{\joule\per\gram\per\celsius}$.
+
+\begin{enumerate}
+    \item Find the total heat capacity $C$ of the reactants and the calorimeter (May be 0).
+    \item Find the temperature change $\Delta T$ of the system.
+    \item Use the formula $q = C \Delta T$ to find the heat produced by the reaction.
+    \item Remember that if temperature increases, the reaction is exothermic and $q_\text{rxn}$ is negative.
+\end{enumerate}
+
+\subsection{Enthalpy}
+
+Internal energy $U$ is a state function of the heat and work done on something.
+
+Enthalpy also accounts for work done via pressure and volume changes and is also a state function.
+At \textbf{constant pressure}, $\Delta H = q_\text{rxn}$.
+
+\begin{align*}
+    \Delta U &= q + w \\
+    H &= U + PV \\
+    P \Delta V &= -w \\
+    \Delta H < 0 \implies \text{exothermic} &\qquad \Delta H > 0 \implies \text{endothermic}
+\end{align*}
+    
+Reaction enthalpy is measured in $\si{\kilo\joule\per\mole}$, depends on physical state, and is usually given at $\qty{298}{\kelvin}$ and $\qty{1}{\bar}$.
+Enthalpy at standard conditions is denoted $\Delta H^\circ$.
+
+\subsubsection{Standard Enthalpy of Combustion $\Delta H^\circ_C$}
+
+The enthalpy change when one mole of a substance is completely combusted in $\ce{O2}$ at standard conditions.
+
+\subsubsection{Standard Enthalpy of Formation $\Delta H^\circ_f$}
+
+The enthalpy change for forming 1 mole of a substance from its free elements \textit{in their most stable states under standard state conditions}.
+
+See \textbf{APPENDIX G} Chemistry 2e for common enthalpy values. Elements with $\Delta H^\circ_f = 0$ are in their most stable state.
+
+\subsubsection{Hess' Law}
+
+Since enthalpy is a state function, all paths between the same states have the same enthalpy change.
+
+Often the easiest way to find the enthalpy change of a reaction is by using the enthalpy of formation of the reactants and products.
+
+We can also find the enthalpy change of a reaction by using the enthalpy of formation of the reactants and products.
+
+\[
+    \Delta H^\circ_{\text{rxn}} = \sum (n_i \times \Delta H^\circ_f (\text{products})) - \sum (n_j \times \Delta H^\circ_f (\text{reactants}))
+\]

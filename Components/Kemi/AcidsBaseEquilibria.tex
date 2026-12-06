@@ -1,0 +1,198 @@
+\section{Acid-Base Equilibria}
+
+An acid is a compound that can donate a proton \ce{H+} and a base is a compound that can accept a proton.
+
+When an acid has donated a proton, it becomes a \emph{conjugate base} and when a base has accepted a proton, it becomes a \emph{conjugate acid}.
+
+\subsubsection{Amphoteric Compounds}
+
+\emph{Amphoteric} compounds can act as both acids and bases, for example water. 
+
+Amphoteric compounds can \emph{autoionize}, which means that they can react with themselves to form ions. For example, water can autoionize to form \ce{H3O+} and \ce{OH-}.
+
+\subsection{pH and pOH}
+
+\[
+    pH = -\log_{10}[\ce{H+}]
+    \qquad
+    pOH = -\log_{10}[\ce{OH-}]
+    \qquad
+    14 = pH + pOH
+\]
+
+If the $pH$ of a solution is given as $x$, then the concentration of \ce{H3O+} is $10^{-x}$ M.
+
+If the $pOH$ of a solution is given as $y$, then the concentration of \ce{OH-} is $10^{-y}$ M.
+
+\subsection{Strengths of Acids and Bases}
+
+The \emph{acid-ionization constant} $K_a$ and \emph{base-ionization constant} $K_b$ measure the strength of acids and bases. Higher is stronger.
+
+\begin{align*}
+    \ce{HA(aq) + H2O(l) <=> H3O+(aq) + A-(aq)}
+    \implies& \qquad
+    K_A = \frac{[\ce{H3O+}][\ce{A-}]}{[\ce{HA}]} \\
+    \ce{B(aq) + H2O(l) <=> HB+(aq) + OH-(aq)}
+    \implies& \qquad
+    K_B = \frac{[\ce{HB+}][\ce{OH-}]}{[\ce{B}]}
+\end{align*}
+
+Since $K_A \times K_B = K_W$, and $K_W = 1.0 \times 10^{-14}$ at 25°C, we can find the strength of the conjugate from the strength of the other.
+
+\[
+    pK_A = -\log_{10} K_A \iff K_A = 10^{-pK_A}
+    \qquad
+    pK_B = -\log_{10} K_B \iff K_B = 10^{-pK_B}
+\]
+
+\subsection{Hydrolysis of Salts}
+
+Some salts work as acids or bases in water.
+
+\subsection{Polyprotic Acids and Bases}
+
+The first ionization is the strongest. 
+To calculate concentrations with polyprotic acids and bases, first do the ICE table as usual for the first ionization, then use the concentrations of the products as the initial concentrations for the second ionization.
+
+\subsection{Buffers}
+
+Mixtures of acid-base conjugate pairs will resist changes in pH from added acids and bases.
+
+When one of the conjugates are present in less than 10\% of the other, the buffer stops working.
+
+\subsubsection{Henderson-Hasselbalch Equation}
+
+To find the right mix of conjugates for a buffer of a desired pH, we use the formula:
+
+\[
+    pH = pK_A + \log_{10} \left( \frac{[\ce{A-}]}{[\ce{HA}]} \right)
+\]
+
+When $[\ce{A-}] = [\ce{HA}]$, then $pH = pK_A$.
+
+\subsection{Acid-Base Titrations}
+
+\begin{itemize}
+    \item \textbf{Moles ($n$):} Found from $n = c \cdot V$ (with volume $V$ in $\text{L}$ and concentration $c$ in $\text{mol/L}$). Use moles to track what reacts and what is left over.
+    \item \textbf{Molar concentration ($[\text{X}]$):} Amount per total solution volume, $[\text{X}] = n(\text{X}) / V_{\text{total}}$. Equilibrium constants ($K_a$, $K_b$, $K_w$) and pH use molar concentrations.
+\end{itemize}
+
+All pOH $\leftrightarrow$ pH conversions below assume $25\,^\circ\text{C}$ ($K_w = 1.0 \times 10^{-14}$).
+
+\subsubsection{Strong acid and strong base}
+
+\begin{align*}
+    \text{Excess acid (more } n_{\text{Acid}} \text{ than } n_{\text{Base}}\text{):} \quad& [\ce{H3O+}] = \frac{n_{\text{Acid}} - n_{\text{Base}}}{V_{\text{total}}} \\
+    \text{Excess base (more } n_{\text{Base}} \text{ than } n_{\text{Acid}}\text{):} \quad& [\ce{OH-}] = \frac{n_{\text{Base}} - n_{\text{Acid}}}{V_{\text{total}}}
+\end{align*}
+
+\[
+    n_{\text{Base}} = n_{\text{Acid}} \implies [\ce{H3O+}] = [\ce{OH-}] = 1.0 \times 10^{-7}\text{ M} \implies \text{pH} = 7.00 \quad (\text{at } 25\,^\circ\text{C})
+\]
+
+\subsubsection{Adding strong base to weak acid}
+
+Suppose we start with weak acid $\ce{HA}$ (initial moles $n_{\text{HA},0}$, volume $V_{\text{Acid}}$) and add strong base providing $\ce{OH-}$ (added moles $n_{\text{OH}^-}$, volume $V_{\text{Base}}$).
+
+\paragraph{Setup steps (any point along the titration)}
+\begin{enumerate}
+    \item Convert volumes to $\text{L}$ and find total volume $V_{\text{total}} = V_{\text{Acid}} + V_{\text{Base}}$.
+    \item Compute initial moles: $n_{\text{HA},0} = [\ce{HA}]_{\text{initial}} \cdot V_{\text{Acid}}$ and $n_{\text{OH}^-} = [\ce{OH-}]_{\text{titrant}} \cdot V_{\text{Base}}$.
+    \item Compare $n_{\text{OH}^-}$ with $n_{\text{HA},0}$ to see where you are:
+    \begin{itemize}
+        \item $n_{\text{OH}^-} = 0$: Before titration starts (only $\ce{HA}$ in water).
+        \item $0 < n_{\text{OH}^-} < n_{\text{HA},0}$: Before equivalence (buffer region; both $\ce{HA}$ and $\ce{A-}$ remain).
+        \item $n_{\text{OH}^-} = n_{\text{HA},0}$: At equivalence (all $\ce{HA}$ converted to conjugate base $\ce{A-}$).
+        \item $n_{\text{OH}^-} > n_{\text{HA},0}$: After equivalence (all $\ce{HA}$ gone, plus leftover $\ce{OH-}$).
+    \end{itemize}
+\end{enumerate}
+
+\paragraph{Before titration starts ($n_{\text{OH}^-} = 0$)}
+Only $\ce{HA}$ is in water, partially dissociating via $\ce{HA} + \ce{H2O} \rightleftharpoons \ce{A-} + \ce{H3O+}$. Let $c_{\text{HA}} = n_{\text{HA},0} / V_{\text{Acid}}$.
+
+\begin{tabular}{l|c|c|c}
+    & $\ce{HA}$ & $\ce{A-}$ & $\ce{H3O+}$ \\
+    \hline
+    Initial (M) & $c_{\text{HA}}$ & $0$ & $\approx 0$ \\
+    Change (M) & $-x$ & $+x$ & $+x$ \\
+    Equilibrium (M) & $c_{\text{HA}} - x$ & $x$ & $x$
+\end{tabular}
+
+Solve $K_a = \dfrac{x^2}{c_{\text{HA}} - x}$, then $\text{pH} = -\log_{10}[\ce{H3O+}] = -\log_{10} x$.
+
+\paragraph{Before the equivalence point ($0 < n_{\text{OH}^-} < n_{\text{HA},0}$)}
+Strong base $\ce{OH-}$ reacts completely with part of the $\ce{HA}$ to make conjugate base $\ce{A-}$:
+\[
+    \ce{HA} + \ce{OH-} \longrightarrow \ce{A-} + \ce{H2O}
+\]
+Track \textbf{moles} first (since $\ce{OH-}$ is limiting):
+\begin{itemize}
+    \item Moles of $\ce{HA}$ remaining: $n(\ce{HA}) = n_{\text{HA},0} - n_{\text{OH}^-}$
+    \item Moles of $\ce{A-}$ formed: $n(\ce{A-}) = n_{\text{OH}^-}$
+    \item Moles of $\ce{OH-}$ left: $0$
+\end{itemize}
+Convert to \textbf{molar concentrations} using $V_{\text{total}}$:
+\[
+    [\ce{HA}]_0 = \frac{n(\ce{HA})}{V_{\text{total}}}, \qquad [\ce{A-}]_0 = \frac{n(\ce{A-})}{V_{\text{total}}}
+\]
+Because both $\ce{HA}$ and $\ce{A-}$ are present, this is a buffer. Use the Henderson-Hasselbalch:
+\[
+    \text{pH} = \text{p}K_a + \log_{10}\left(\frac{[\ce{A-}]_0}{[\ce{HA}]_0}\right) = \text{p}K_a + \log_{10}\left(\frac{n(\ce{A-})}{n(\ce{HA})}\right)
+\]
+
+\paragraph{At the equivalence point ($n_{\text{OH}^-} = n_{\text{HA},0}$)}
+All $\ce{HA}$ and $\ce{OH-}$ neutralize each other, leaving $n(\ce{A-}) = n_{\text{HA},0}$ in total volume $V_{\text{total}}$. Let the starting concentration of the conjugate base be:
+\[
+    [\ce{A-}]_0 = \frac{n(\ce{A-})}{V_{\text{total}}}
+\]
+Now $\ce{A-}$ acts as a weak base in water: $\ce{A-} + \ce{H2O} \rightleftharpoons \ce{HA} + \ce{OH-}$. Find $K_b = \dfrac{K_w}{K_a}$ and set up the equilibrium ICE table in \textbf{molarity (M)}:
+
+\begin{tabular}{l|c|c|c}
+    & $\ce{A-}$ & $\ce{HA}$ & $\ce{OH-}$ \\
+    \hline
+    Initial (M) & $[\ce{A-}]_0$ & $0$ & $\approx 0$ \\
+    Change (M) & $-x$ & $+x$ & $+x$ \\
+    Equilibrium (M) & $[\ce{A-}]_0 - x$ & $x$ & $x$
+\end{tabular}
+
+Solve $K_b = \dfrac{x^2}{[\ce{A-}]_0 - x}$, then:
+\[
+    \text{pOH} = -\log_{10}[\ce{OH-}] = -\log_{10} x, \qquad \text{pH} = 14.00 - \text{pOH}
+\]
+
+\paragraph{After the equivalence point ($n_{\text{OH}^-} > n_{\text{HA},0}$)}
+All weak acid $\ce{HA}$ is consumed, forming $n(\ce{A-}) = n_{\text{HA},0}$, and excess strong base remains:
+\[
+    n(\ce{OH-})_{\text{excess}} = n_{\text{OH}^-} - n_{\text{HA},0}
+\]
+The excess $\ce{OH-}$ suppresses $\ce{A-}$ hydrolysis enough that we ignore $\ce{OH-}$ from $\ce{A-}$:
+\[
+    [\ce{OH-}] \approx \frac{n_{\text{OH}^-} - n_{\text{HA},0}}{V_{\text{total}}}, \qquad \text{pOH} = -\log_{10}[\ce{OH-}], \qquad \text{pH} = 14.00 - \text{pOH}
+\]
+
+\subsection{Precipitation and Dissolution}
+
+Given the equilibria:
+\[
+    \ce{Ag+ + Cl- <=>[precipitation][dissolution] AgCl(s)}
+    \qquad \implies \qquad
+    K_{sp} = [\ce{Ag+(aq)}][\ce{Cl-(aq)}]
+\]
+
+An ICE table for a solubility equilibria like $\ce{Ca(OH)2(s) <=> Ca^2+(aq) + 2OH-(aq)}$ looks like:
+
+\begin{tabular}{l|c|c|c}
+    & $\ce{Ca(OH)2}$ & $\ce{Ca^2+}$ & $\ce{OH-}$ \\
+    \hline
+    Initial (M) & $-$ & $0$ & $0$ \\
+    Change (M) & $-$ & $+x$ & $+2x$ \\
+    Equilibrium (M) & $-$ & $x$ & $2x$
+\end{tabular}
+
+We then set $K_{sp} = [\ce{Ca^2+}][\ce{OH-}]^2 = x(2x)^2 = 4x^3$ and solve for $x$ to find the solubility of $\ce{Ca(OH)2}$ in mol/L.
+
+\begin{itemize}
+    \item $Q_{sp} < K_{sp}$: The solution is unsaturated, and more solid can dissolve. No precipitate forms.
+    \item $Q_{sp} = K_{sp}$: The solution is saturated, and the system is at equilibrium. No precipitate forms.
+    \item $Q_{sp} > K_{sp}$: The solution is supersaturated, and a precipitate will form until $Q_{sp} = K_{sp}$.
+\end{itemize}

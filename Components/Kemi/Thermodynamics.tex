@@ -1,0 +1,125 @@
+\section{Thermodynamics}
+
+A reaction is \emph{spontaneous} if it can occur without any external influence.
+
+Enthalpy change $\Delta H$ cannot tell if a process is spontaneous or not.
+
+\subsection{Entropy}
+
+For any system there is a large number of \emph{microstates} $W$ that can happen.
+The more spread-out ones are more likely to happen.
+
+Entropy $S$ is a state-function.
+
+The more different microstates there are that all correspond to the same macrostate, the higher the entropy of that macrostate.
+
+\[
+    \Delta S = \frac{q_{rev}}{T} = k \ln \frac{W_f}{W_i}
+    \hspace{4em}
+    S = k_B \ln W
+\]
+
+Entropy increases with temperature. Entropy also increases at phase changes (cold to hot).
+
+Heavier molecules and molecules with more atoms have higher entropy than lighter ones at the same temperature.
+
+When a hot item cools down in colder surroundings, we have:
+\[
+    \Delta S_\text{coffee} = \frac{- q_\text{rev}}{T_\text{sys}}
+    \qquad
+    \Delta S_\text{surr} = \frac{q_\text{rev}}{T_\text{surr}}
+\]
+
+\subsection{Laws of Thermodynamics}
+
+Spontaneous processes increase the entropy of the universe.
+
+\[
+    \Delta S_{univ} = \Delta S_{sys} + \Delta S_{surr} > 0
+\]
+
+Perfect crystals at $0\text{K}$ have zero entropy.
+
+\subsection{Standard Entropy}
+
+Standard entropy $S^\circ$ is the entropy of one mole of a substance at $1\text{atm}$ and $298\text{K}$.
+
+$\nu$ is the stoichiometric coefficient of the substance in the reaction.
+
+\[
+    \Delta S^\circ = \sum \nu S^\circ \text{(products)} - \sum \nu S^\circ \text{(reactants)}  
+\]
+
+\subsection{Gibbs Free Energy}
+
+\[
+    \Delta G = \Delta H - T \Delta S = - T \Delta S_{univ}
+    \hspace{4em}
+    \Delta G^\circ = \Delta H^\circ - T \Delta S^\circ 
+\]
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{c|c|c}
+    $\Delta S_{\text{univ}} > 0$ & $\Delta G < 0$ & spontaneous \\
+    \hline
+    $\Delta S_{\text{univ}} < 0$ & $\Delta G > 0$ & nonspontaneous \\
+    \hline
+    $\Delta S_{\text{univ}} = 0$ & $\Delta G = 0$ & at equilibrium
+    \end{tabular}
+\end{table}
+
+Change in Gibbs free energy can be found from $\Delta G^\circ_f$ of the products and reactants.
+\[
+    \Delta G^\circ = \sum \nu \Delta G^\circ_f \text{(products)} - \sum \nu \Delta G^\circ_f \text{(reactants)}
+\]
+
+The Gibbs free energy change of coupled reactions is the sum of the Gibbs free energy changes of the individual reactions.
+
+\subsubsection{Gibbs Free Energy and Reactions}
+
+Given a reaction $\ce{aA + bB -> cC + dD} \qquad \Delta G^\circ = x$, and the concentrations/pressures of the reactants and products, we can find the Gibbs free energy change of the reaction.
+\[
+    \Delta G = \Delta G^\circ + RT \ln Q = x + RT \ln \frac{[C]^c [D]^d}{[A]^a [B]^b}
+\]
+
+\subsubsection{Gibbs Free Energy and Temperature}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.7\textwidth}
+        \includegraphics[height=5.5cm, keepaspectratio]{Assets/Kemi/Thermo/GibbsTempTable.png}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.25\textwidth}
+        \includegraphics[height=5.5cm, keepaspectratio]{Assets/Kemi/Thermo/GibbsTempGraph.png}
+    \end{subfigure}
+\end{figure}
+
+The temperature at which $\Delta G$ is zero is
+\[
+    T = \frac{\Delta H}{\Delta S}
+\]
+
+\subsubsection{Equilibrium}
+
+\[
+    0 = \Delta G^\circ + RT \ln K
+    \quad \implies \quad
+    K = e^{-\frac{\Delta G^\circ}{RT}}
+    \quad \land \quad
+    \Delta G^\circ = - RT \ln K
+\]
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c c l}
+    \toprule
+    $K$ & $\Delta G^\circ$ & Composition of an Equilibrium Mixture \\
+    \midrule
+    $> 1$ & $< 0$ & Products are more abundant \\
+    $< 1$ & $> 0$ & Reactants are more abundant \\
+    $= 1$ & $= 0$ & Reactants and products are comparably abundant \\
+    \bottomrule
+    \end{tabular}
+\end{table}

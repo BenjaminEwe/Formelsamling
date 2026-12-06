@@ -1,0 +1,94 @@
+\section{Kinetics}
+
+\subsection{Reaction Rate}
+
+For a reaction $\ce{A -> B + 2C}$, the reaction rate changes over time and is defined as:
+\[
+\text{rate} = \left( -\frac{\Delta [\ce{A}]}{\Delta t} \right) = \frac{\Delta [\ce{B}]}{\Delta t} = \frac{1}{2} \times \frac{\Delta [\ce{C}]}{\Delta t}
+\]
+
+\subsubsection{Factors Affecting Reaction Rate}
+
+\begin{itemize}
+    \item \textbf{Chemical:} Different chemicals react at different rates.
+    \item \textbf{Physical state:} Higher surface area.
+    \item \textbf{Temperature:} Bumps into each other more often and with more energy. 
+    \item \textbf{Concentration:} More particles in a given volume means more collisions.
+    \item \textbf{Catalyst:} Gives lower-energy or more likely pathway for reaction to occur.
+\end{itemize}
+
+\subsection{Rate Laws}
+
+Doubling the concentration of one reactant does not necessarily have the same impact on the rate as doubling the concentration of a different reactant.
+
+\[
+    a\ce{A} + b\ce{B} \rightarrow c\ce{C} \implies \text{rate} = k \cdot [\ce{A}]^m[\ce{B}]^n
+\]
+
+Reaction orders are calculated based on multiple measurements.\footnote{GeoGebra my beloved.}
+The \emph{overall reaction order} is the sum of reaction orders of the reactants.
+
+\subsection{Integrated Rate Laws}
+
+We can calculate concentrations at a given time or time for a given concentration.
+Different strategies are needed depending on the \emph{overall reaction order}.
+
+Note that a reaction with $\text{rate} = k[\ce{A}]^1[\ce{B}]^4$ can be approximated as $\text{rate} = k'[\ce{A}]^1$ if $[\ce{B}] \gg [\ce{A}]$. 
+
+\begin{table}[H]
+%  \centering
+%  \caption{Integrated Rate Laws for Single-Reactant Kinetics}
+  \label{tab:integrated-rate-laws}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Reaction Order & Rate Law & Integrated Rate Law \\
+    \midrule
+    Zero Order & $\text{rate} = k[\ce{A}]^0 = k$ & $[\ce{A}]_t = [\ce{A}]_0 - kt$ \\
+    \addlinespace
+    First Order & $\text{rate} = k[\ce{A}]$ & $\ln[\ce{A}]_t = \ln[\ce{A}]_0 - kt \iff [\ce{A}]_t = [\ce{A}]_0 e^{-kt}$ \\
+    \addlinespace
+    Second Order & $\text{rate} = k[\ce{A}]^2$ & $\dfrac{1}{[\ce{A}]_t} = \dfrac{1}{[\ce{A}]_0} + kt$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Collision Theory}
+
+Molecules must \emph{collide} in the correct \emph{orientation} and with at least the \emph{activation energy} to react.
+
+We can relate the frequency factor $A$, the activation energy $E_a$, and the rate constant $k$:
+\[
+    k = A e^{-E_a/(RT)}
+    \iff
+    \ln k = \ln A - \frac{E_a}{R} \cdot \frac{1}{T}
+\]
+
+If we have measured the rate at 2 temperatures we can find the activation energy:
+
+\[
+    E_a = -R \left( \frac{\ln k_2 - \ln k_1}{\left( \frac{1}{T_2} \right) - \left( \frac{1}{T_1} \right)} \right)
+\]
+
+\subsection{Reaction Mechanisms}
+
+What are the steps that lead to the overall reaction? 
+
+The \emph{rate-determining step} is the slowest step in the mechanism, and the speed of the overall reaction is generally equal to the speed of the rate-determining step.
+
+\subsubsection{Rapidly Reversible Reactions}
+
+If the first step is \emph{rapidly reversible}, we can use it to find the rate of the second slower step.
+
+Take $\ce{A + B <=> C -> D}$, where the first step is fast and reversible and the second step is slow.
+We now have that at equilibrium, $k_1[\ce{A}][\ce{B}] = k_{-1}[\ce{C}] \implies [\ce{C}] = \frac{k_1}{k_{-1}}[\ce{A}][\ce{B}]$.
+
+We can now substitute $[\ce{C}]$ with this new expression for the slow step:
+\[
+    \text{rate} = k_2[\ce{C}] = k_2 \frac{k_1}{k_{-1}}[\ce{A}][\ce{B}] = k'[\ce{A}][\ce{B}]
+\]
+
+\subsection{Catalysis}
+
+Decreases the maximum activation energy of a reaction, or changes unlikely 3-way collisions into more likely 2-way collisions.
+
+Note that the \emph{enthalpy change} of the reaction is the same. 

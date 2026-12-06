@@ -1,0 +1,263 @@
+\subsection{Precipitation Equilibria}
+
+\example{
+    \textbf{Ksp from solubility}    
+
+    Fluorite is slightly soluble and the concentration in the saturated solution is $2.15 \times 10^{-4}$ what is the $K_{sp}$ of Fluorite?
+    \[
+        \ce{CaF2(s) <=> Ca^2+(aq) + 2F-(aq)}
+    \]
+}{
+    The $K_{sp}$ is defined as
+    \[
+        K_{sp} = [\ce{Ca^2+}] [\ce{F-}]^2
+    \]
+    There is a $1:1$ ratio between $\ce{CaF2}$ and $\ce{Ca^2+}$, and a $1:2$ ratio between $\ce{CaF2}$ and $\ce{F-}$, so we can write
+    \[
+        [\ce{Ca^2+}] = [\ce{CaF2}] = 2.15 \times 10^{-4}
+    \]
+    \[
+        [\ce{F-}] = 2 \cdot [\ce{CaF2}] = 2 \cdot 2.15 \times 10^{-4} = 4.30 \times 10^{-4}
+    \]
+    And now find the value by
+    \[
+        K_{sp} = [\ce{Ca^2+}] [\ce{F-}]^2 = 2.15 \times 10^{-4} \cdot (4.30 \times 10^{-4})^2 = 3.98 \times 10^{-11}
+    \]
+}
+
+\begin{python}
+>>> caf = 2.15*10**(-4)
+>>> ca = caf
+>>> f = 2 * caf
+>>> ksp = ca * f**2
+>>> ksp
+3.9753499999999996e-11
+\end{python}
+
+\example{
+    \textbf{Solubility from Ksp}
+
+    The $K_{sp}$ of $\ce{CuBr}$ is $6.3 \times 10^{-9}$.
+    What is the solubility of $\ce{CuBr}$ in $\qty{}{\mole\per\liter}$?
+    \[
+        \ce{
+            CuBr(s) <=> Cu^+(aq) + Br^-(aq)
+        }
+    \]
+}{
+    The $K_{sp}$ is defined as
+    \[
+        K_{sp} = [\ce{Cu^+}] [\ce{Br-}]
+    \]
+    There is a $1:1$ ratio between $\ce{CuBr}$ and $\ce{Cu^+}$, and a $1:1$ ratio between $\ce{CuBr}$ and $\ce{Br-}$, so we can write
+    \[
+        [\ce{Cu^+}] = [\ce{CuBr}] = s
+    \]
+    \[
+        [\ce{Br-}] = [\ce{CuBr}] = s
+    \]
+    And now find the value by
+    \[
+        K_{sp} = [\ce{Cu^+}] [\ce{Br-}] = s^2
+        \implies s = \sqrt{K_{sp}} = \sqrt{6.3 \times 10^{-9}} = 7.94 \times 10^{-5}
+    \]
+}
+
+\begin{python}
+>>> ksp = 6.3*10**(-9)
+>>> s = math.sqrt(ksp)
+>>> s
+7.937253933193772e-05
+\end{python}
+
+\example{
+    \textbf{Solubility from Ksp}
+
+    The $K_{sp}$ of $\ce{Ca(OH)2}$ is $1.3 \times 10^{-6}$.
+    What is its molar solubility?
+    \[
+        \ce{
+            Ca(OH)2(s) <=> Ca^2+(aq) + 2OH^-(aq)
+        }
+    \]
+}{
+    The $K_{sp}$ is defined as
+    \[
+        K_{sp} = [\ce{Ca^2+}] [\ce{OH-}]^2
+    \]
+    There is a $1:1$ ratio between $\ce{Ca(OH)2}$ and $\ce{Ca^2+}$, and a $1:2$ ratio between $\ce{Ca(OH)2}$ and $\ce{OH-}$, so we can write
+    \[
+        [\ce{Ca^2+}] = [\ce{Ca(OH)2}] = s
+    \]
+    \[
+        [\ce{OH-}] = 2 \cdot [\ce{Ca(OH)2}] = 2s
+    \]
+    And now find the value by
+    \[
+        K_{sp} = [\ce{Ca^2+}] [\ce{OH-}]^2 = s (2s)^2 = 4s^3
+        \implies s = \sqrt[3]{\frac{K_{sp}}{4}} = \sqrt[3]{\frac{1.3 \times 10^{-6}}{4}} = 6.9 \times 10^{-3}
+    \]
+}
+
+\begin{python}
+>>> ksp = 1.3*10**(-6)
+>>> s = (ksp/4)**(1/3)
+>>> s
+0.006875344335370707
+\end{python}
+
+\example{
+    \textbf{Ksp from gram solubility}
+
+    The solubility of $\ce{TlCl}$ is $\qty{3.12}{\gram\per\liter}$ at $\qty{20}{\degreeCelsius}$.
+    What is the $K_{sp}$ of $\ce{TlCl}$?
+    \[
+        \ce{
+            TlCl(s) <=> Tl^+(aq) + Cl^-(aq)
+        }
+    \]
+}{
+    First we convert the solubility to molar solubility.
+    The molar mass of $\ce{TlCl}$ is $204.38 + 35.45 = \qty{239.83}{\gram\per\mole}$.
+    This means that the molar solubility is
+    \[
+        s = \frac{\qty{3.12}{\gram\per\liter}}{\qty{239.83}{\gram\per\mole}} = \qty{1.30e-2}{\mole\per\liter}
+    \]
+    And now we can find the $K_{sp}$:
+    \[
+        K_{sp} = [\ce{Tl^+}] [\ce{Cl-}] = s^2 = (1.30 \times 10^{-2})^2 = 1.69 \times 10^{-4}
+    \]
+}
+
+\example{
+    \textbf{Will it precipitate given concentrations?}
+
+    \[
+        \ce{
+            Mg(OH)2(s) <=> Mg^2+(aq) + 2OH^-(aq)
+        }
+        \qquad K_{sp} = 8.9 \times 10^{-12}
+    \]
+    Will precipitation occur if $\qty{0.0537}{\mole\per\liter}$ of $\ce{Mg^2+}$ is mixed with $\qty{0.001}{\mole\per\liter}$ of $\ce{OH-}$?
+}{
+    If $Q_{sp} > K_{sp}$, then precipitation will occur.
+    \[
+        Q_{sp} = [\ce{Mg^2+}] [\ce{OH-}]^2 = (0.0537) (0.001)^2 = 5.37 \times 10^{-8}
+    \]
+    Since $Q_{sp} > K_{sp}$, precipitation will occur.
+}
+
+\example{
+    \textbf{Precipitation of mixtures}
+
+    Will the mixture of $\qty{80}{\milli\liter}$ of $\qty{0.5}{\mole\per\liter}$ $\ce{ClO4-}$ and $\qty{20}{\milli\liter}$ of $\qty{0.05}{\mole\per\liter}$ $\ce{K+}$ precipitate $\ce{KClO4}$?
+
+    The solubility product of $\ce{KClO4}$ is $K_{sp} = 1.05 \times 10^{-2}$.
+}{
+    Since the final solution will be $\qty{100}{\milli\liter}$, we can find the final concentrations of the ions:
+    \[
+        [\ce{ClO4-}] = \frac{\qty{80}{\milli\liter} \cdot \qty{0.5}{\mole\per\liter}}{\qty{100}{\milli\liter}} = \qty{0.4}{\mole\per\liter}
+    \]
+    \[
+        [\ce{K+}] = \frac{\qty{20}{\milli\liter} \cdot \qty{0.05}{\mole\per\liter}}{\qty{100}{\milli\liter}} = \qty{0.01}{\mole\per\liter}
+    \]
+    \[
+        Q_{sp} = [\ce{K+}] [\ce{ClO4-}] = (0.01) (0.4) = 0.004
+    \]
+    Since $Q_{sp} < K_{sp}$, no precipitation will occur.
+}
+
+\example{
+    \textbf{Precipitation and pH}
+
+    $\ce{Mg^2+}$ can be precipitated as $\ce{Mg(OH)2}$.
+
+    What pH must a solution have to keep $\ce{Mg^2+}$ under $\qty{1e-5}{\mole\per\liter}$ if the original concentration of $\ce{Mg^2+}$ is $\qty{0.0537}{\mole\per\liter}$?
+
+    The solubility product of $\ce{Mg(OH)2}$ is $K_{sp} = 8.9 \times 10^{-12}$.
+}{
+    At equilibrium, we have
+    \[
+        K_{sp} = [\ce{Mg^2+}] [\ce{OH-}]^2
+    \]
+    Therefore we must find the concentration of $\ce{OH-}$ that will keep $\ce{Mg^2+}$ under $\qty{1e-5}{\mole\per\liter}$:
+    \[
+        [\ce{OH-}] = \sqrt{\frac{K_{sp}}{[\ce{Mg^2+}]}} = \sqrt{\frac{8.9 \times 10^{-12}}{1e-5}} = 9.43 \times 10^{-4}
+    \]
+    We then find the pOH and pH:
+    \[
+        \text{pOH} = -\log_{10} [\ce{OH-}] = -\log_{10} (9.43 \times 10^{-4}) = 3.03
+    \]
+    \[
+        \text{pH} = 14 - \text{pOH} = 14 - 3.03 = 10.97
+    \]
+}
+
+\begin{python}
+>>> ksp = 8.9 * 10**(-12)
+>>> or_conc = 0.0537
+>>> des_conc = 1 * 10**(-5)
+>>> conc_oh = math.sqrt(ksp / des_conc)
+>>> pH = 14 - (-math.log(conc_oh, 10))
+>>> pH
+10.974695003322456
+\end{python}
+
+\example{
+    \textbf{Selective precipitation}
+    A solution contains $\qty{0.0001}{\mole}$ of $\ce{KBr}$ and $\qty{0.1}{\mole}$ of $\ce{KCl}$.
+    Which salt will precipitate first if $\ce{Ag+}$ is added slowly?
+    The solubility products are $K_{sp}(\ce{AgBr}) = 5.0 \times 10^{-13}$ and $K_{sp}(\ce{AgCl}) = 1.6 \times 10^{-10}$.
+}{
+    Generally, the salt with the smaller $K_{sp}$ will precipitate first, however the concetrations of the ions must be taken into account.
+    The $Q_{sp}$ of $\ce{AgBr}$ and $\ce{AgCl}$ must equal their respective $K_{sp}$ values for precipitation to occur.
+    We must find which of them require the least amount of $\ce{Ag+}$ to reach this point.
+    
+    For $\ce{AgBr}$, we have
+    \[
+        Q_{sp}(\ce{AgBr}) = K_{sp}(\ce{AgBr}) = [\ce{Ag+}] [\ce{Br-}] = [\ce{Ag+}] (0.0001) = 5.0 \times 10^{-13}
+    \]
+    \[
+        [\ce{Ag+}] = \frac{5.0 \times 10^{-13}}{0.0001} = 5.0 \times 10^{-9}
+    \]
+
+    For $\ce{AgCl}$, we have
+    \[
+        Q_{sp}(\ce{AgCl}) = K_{sp}(\ce{AgCl}) = [\ce{Ag+}] [\ce{Cl-}] = [\ce{Ag+}] (0.1) = 1.6 \times 10^{-10}
+    \]
+    \[
+        [\ce{Ag+}] = \frac{1.6 \times 10^{-10}}{0.1} = 1.6 \times 10^{-9}
+    \]
+
+    Since $[\ce{Ag+}]_{\text{AgCl}} < [\ce{Ag+}]_{\text{AgBr}}$, $\ce{AgCl}$ will precipitate first.
+}
+
+\example{
+    \textbf{Common ion effect}
+
+    What is the molar solubility of $\ce{Al(OH)3}$ in a solution of $\qty{0.015}{\mole\per\liter}$ of $\ce{Al^3+}$?
+
+    The $K_{sp}$ of $\ce{Al(OH)3}$ is $2.0 \times 10^{-32}$.
+}{
+    The $K_{sp}$ is defined as
+    \[
+        K_{sp} = [\ce{Al^3+}] [\ce{OH-}]^3
+    \]
+    Each $\ce{Al(OH)3}$ that dissolves will produce $1$ $\ce{Al^3+}$ and $3$ $\ce{OH-}$.
+    There already is $\qty{0.015}{\mole\per\liter}$ of $\ce{Al^3+}$ in the solution, so we can write
+    \[
+        K_{sp} = ([\ce{Al^3+}]_0 + s) (3s)^3 = (0.015 + s) (3s)^3
+    \]
+    Since $K_{sp}$ is very small, we can exclude the $+ s$ in the first term, and we get
+    \[
+        K_{sp} = (0.015) (3s)^3
+        \implies s = \sqrt[3]{\frac{K_{sp}}{0.015 \cdot 27}} = \sqrt[3]{\frac{2.0 \times 10^{-32}}{0.405}} = 3.7 \times 10^{-11}
+    \]
+}
+
+\begin{python}
+>>> ksp = 2*10**(-32)
+>>> int_al = 0.015
+>>> (ksp/ (int_al * 27))**(1/3)
+3.668808054327368e-11
+\end{python}

@@ -1,0 +1,80 @@
+\subsection{Electrochemistry}
+
+\example{
+    \textbf{Current and Moles of Electrons}
+
+    A current of $\qty{10.23}{\ampere}$ is passed through an electrolytic cell for $\qty{1.00}{\hour}$.
+    How many moles of electrons are transferred?
+}{
+    The relation between current and moles of electrons is given by
+    \[
+        n = \frac{I t}{F}
+    \]
+    where $n$ is the number of moles of electrons, $I$ is the current, $t$ is the time, and $F$ is Faraday's constant ($\qty{96485}{\coulomb\per\mole}$).
+    Inserting the known values, we get
+    \[
+        n = \frac{\qty{10.23}{\ampere} \cdot \qty{1.00}{\hour} \cdot \qty{3600}{\second\per\hour}}{\qty{96485}{\coulomb\per\mole}} = \qty{0.382}{\mole}
+    \]
+}
+
+\example{
+    \textbf{Current and Electrolysis}
+
+    Given the formula for the half-reaction of Aluminum:
+    \[
+        \ce{Al^{3+}(aq) + 3 e^- -> Al(s)}
+    \]
+    How many grams of Aluminum can be produced by passing a current of $\qty{25}{\ampere}$ for $\qty{15.0}{\minute}$?
+}{
+    First we find the number of moles of electrons transferred using the relation
+    \[
+        n = \frac{I t}{F}
+    \]
+    Inserting the known values, we get
+    \[
+        n = \frac{\qty{25}{\ampere} \cdot \qty{15.0}{\minute} \cdot \qty{60}{\second\per\minute}}{\qty{96485}{\coulomb\per\mole}} = \qty{0.233}{\mole}
+    \]
+
+    From the half-reaction, we can see that $3$ moles of electrons are required to produce $1$ mole of Aluminum.
+    Therefore, the number of moles of Aluminum produced is
+    \[
+        n_{\ce{Al}} = \frac{n_{\ce{e^-}}}{3} = \frac{\qty{0.233}{\mole}}{3} = \qty{0.0777}{\mole}
+    \]
+
+    Finally, we can find the mass of Aluminum produced by multiplying the number of moles by the molar mass of Aluminum ($\qty{26.98}{\gram\per\mole}$):
+    \[
+        m_{\ce{Al}} = n_{\ce{Al}} M_{\ce{Al}} = \qty{0.0777}{\mole} \cdot \qty{26.98}{\gram\per\mole} = \qty{2.10}{\gram}
+    \]
+}
+
+\example{
+    \textbf{Time to Deposit}
+
+    We want to deposit a $\qty{0.011}{\milli\meter}$ thick layer of chromium on a $\qty{3.3}{\centi\meter\squared}$ surface from a solution of $\ce{Cr^{3+}}$.
+
+    How long will it take at a current of $\qty{33.46}{\ampere}$?
+
+    The density of chromium is $\qty{7.19}{\gram\per\centi\meter\cubed}$, and the molar mass of chromium is $\qty{51.996}{\gram\per\mole}$.
+}{
+    First we find the volume of chromium to be deposited:
+    \[
+        V = A d = \qty{3.3}{\centi\meter\squared} \cdot \qty{0.011}{\milli\meter} \cdot \qty{0.1}{\centi\meter\per\milli\meter} = \qty{0.00363}{\centi\meter\cubed}
+    \]
+    Next we find the mass of chromium to be deposited:
+    \[
+        m = \rho V = \qty{7.19}{\gram\per\centi\meter\cubed} \cdot \qty{0.00363}{\centi\meter\cubed} = \qty{0.0261}{\gram}
+    \]
+    Next we find the number of moles of chromium to be deposited:
+    \[
+        n = \frac{m}{M} = \frac{\qty{0.0261}{\gram}}{\qty{51.996}{\gram\per\mole}} = \qty{5.02e-4}{\mole}
+    \]
+    Since we need a plating of neutral chromium, we need $3$ moles of electrons for every mole of chromium.
+    Therefore, the number of moles of electrons needed is
+    \[
+        n_{\ce{e^-}} = 3 n_{\ce{Cr}} = 3 \cdot \qty{5.02e-4}{\mole} = \qty{1.51e-3}{\mole}
+    \]
+    Finally, we can find the time needed to deposit this amount of chromium using the relation
+    \[
+        t = \frac{n F}{I} = \frac{\qty{1.51e-3}{\mole} \cdot \qty{96485}{\coulomb\per\mole}}{\qty{33.46}{\ampere}} = \qty{4.35}{\second}
+    \]
+}

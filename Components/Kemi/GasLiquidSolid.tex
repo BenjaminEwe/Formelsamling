@@ -1,0 +1,188 @@
+\section{Gases, Liquids and Solids}
+
+\subsection{Gas Laws}
+
+\[
+    P = \frac{F}{A} \qquad \si{Pa = \frac{N}{m^2}}
+\]
+
+Given a manometer with liquid of density $\rho$, the pressue of the gas can be found:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Assets/Kemi/GasLiquidSolid/Manometer.png}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ll}
+    \hline
+    \textbf{Condition / Law} & \textbf{Relation} \\
+    \hline
+    Constant Volume & $P_1/T_1 = P_2/T_2$ \\
+    Constant Pressure & $V_1/T_1 = V_2/T_2$ \\
+    Constant Temperature & $P_1V_1 = P_2V_2$ \\
+    Constant Temperature and Pressure & $V_1/n_1 = V_2/n_2$ \\
+    Ideal Gas Law & $PV = nRT$ \\
+    \hline
+\end{tabular}
+\end{table}
+
+\subsection{Standard Temperature and Pressure (STP)}
+
+STP is defined as a temperature of 0°C (273.15 K) and a pressure of 1 atm (101.325 kPa).
+
+Volume of 1 mole of an ideal gas at STP is 22.414 L.
+
+\subsection{Partial Pressure (Dalton's Law)}
+
+\[
+    P_{total} = \sum P_i
+\]
+
+The mole-fraction $X_A$ and partial pressure $P_A$ are related:
+\[
+    X_A = \frac{n_A}{n_{total}} \iff P_A = X_A \cdot P_{total}
+\]
+
+\subsection{Gas Stoichiometry}
+
+If we are dealing with ideal gases, then the volume equals the number of moles, so reaction stoichiometry can be directly applied to volume ratios.
+
+\subsection{Gas Density}
+
+The density of a gas can be calculated using the ideal gas law:
+\[
+    \rho = \frac{PM}{RT}
+\]
+where $\rho$ is the density, $P$ is the pressure, $M$ is the molar mass, $R$ is the ideal gas constant, and $T$ is the temperature.
+
+\subsection{Collecting Gas over Water}
+
+When collecting gas over water, the total pressure is the sum of the partial pressures of the gas and water vapor:
+\[
+    P_{total} = P_{gas} + P_{water}
+\]
+
+This is only relevant for gases that do not react with water. 
+
+The partial pressure of water at different temperatures can be found in tables.
+
+\subsection{Effusion and Diffusion (Graham's Law)}
+
+Mean free path is the average distance a molecule travels before colliding with another molecule.
+
+\[
+    \text{Diffusion Rate} = \frac{\text{Amount gas passing through a small opening}}{\text{Time}}
+\]
+
+Effusion is when the hole is so small that gas molecules do not collide with each other when passing through the hole.\footnote{True effusion requires the hole to be smaller than the mean free path of the gas molecules.}
+
+The rate of effusion is inversely proportional to the root of the molar mass of the gas:
+\[
+    \frac{\text{Rate of Effusion A}}{\text{Rate of Effusion B}} = \frac{\sqrt{M_B}}{\sqrt{M_A}}
+\]
+
+\subsection{Kinetic Molecular Theory}
+
+KMT is based on a bunch of assumptions which are not quite true.
+
+Given mass $m$ and velocity $u$, the kinetic energy of a single molecule is:
+\[
+    KE = \frac{1}{2}mu^2
+\]
+The average velocity and kinetic energy of a molecule is:
+\[
+    u_{rms} = \sqrt{\frac{3RT}{M}}
+    \qquad
+    KE_{avg} = \frac{3}{2}RT = \frac12 m u_{rms}^2
+\]
+
+Notice that at a given $T$, all gases have the same average kinetic energy.
+
+\subsection{Non-Ideal Gas Behavior}
+
+Real gas particles have a volume, which reduces free space and increases pressure.
+
+They also have intermolecular forces\footnote{From weak to strong: Dispersion forces between induced dipoles; Dipole-dipole interactions between permanent dipoles; Hydrogen bonding for molecules with both H and F, O, or N;}, which keeps them together and reduces pressure.
+
+We can find constants $a$ and $b$ to make them better fit the ideal gas law:
+
+\[
+    \left[ P + \frac{an^2}{V^2} \right] \left( V - nb \right) = nRT
+\]
+
+Stronger intermolecular forces cause higher boiling points, lower vapor pressures, and higher viscosities.
+
+\subsection{Liquids}
+
+Intermolecular forces are some of the cohesive forces that determine boiling point, melting point, and viscosity.
+
+Intermolecular forces between different substances are \textit{adhesive forces}.
+
+\subsection{Capillary Action}
+
+Given the radius of a tube $r$, the surface tension of the liquid $T$, the density of the liquid $\rho$, and the contact angle $\theta$, the height of a liquid in a capillary tube can be calculated:
+
+\[
+    h = \frac{2T \cos \theta}{r \rho g}
+\]
+
+\subsection{Phase Transitions and Vapor Pressure}
+
+Vapour pressure of liquids increase with temperature. When vapour pressure reaches external pressure, the liquid boils.
+
+The vapour pressure of a liquid can be calculated using the Clausius-Clapeyron equation either with the constant $A$ or with two different temperatures and pressures:
+
+\[
+    \ln P = -\frac{\Delta H_\text{vap}}{R T} + \ln A
+    \qquad \qquad
+    \ln \left( \frac{P_2}{P_1} \right) = \frac{\Delta H_\text{vap}}{R} \left( \frac{1}{T_1} - \frac{1}{T_2} \right)
+\]
+
+\begin{itemize}
+    \item $\Delta H_\text{sub}$: Energy to go from solid to gas.\footnote{$\Delta H_\text{sub} = \Delta H_\text{fus} + \Delta H_\text{vap}$}
+    \item $\Delta H_\text{fus}$: Energy to go from solid to liquid.
+    \item $\Delta H_\text{vap}$: Energy to go from liquid to gas.
+\end{itemize}
+
+The point where a minor pressure or temperature change can cause a phase change to any of the 3 phases is the \emph{triple point}.
+
+The point where liquid and gas becomes indistinguishable is the \emph{critical point}.
+
+\subsection{Types of Solids}
+
+\begin{itemize}
+    \item Crystalline solids have regular repeating patterns.
+    \begin{itemize}
+        \item Ionic solids: Made of ions, high melting points, hard and brittle, conduct electricity when molten or dissolved in water.
+        \item Metallic solids: Made of metal atoms with freely shared electrons, high melting points, malleable, conduct electricity.
+        \item Molecular solids: Made of molecules weakly held together by IMFs, low melting points, soft, do not conduct electricity.
+        \item Covalent network solids: Atoms linked by covalent bonds, very hard, very high melting points, sometimes conduct electricity.
+    \end{itemize}
+    \item Amorphous solids have no regular repeating patterns. (Glass, polymers)
+\end{itemize}
+
+\subsection{Lattice Structures}
+
+The smallest repeatable 3D unit of a crystal is the \emph{unit cell}.
+
+Given edge length $a$, number of atoms per unit cell $n$, Avogadro's number $N_A$, and molar mass $M$, the density of a solid crystal is:
+\[
+    \rho = \frac{nM}{N_A a^3}
+\]
+
+\begin{tabular}{l l l r c}
+    \hline
+    \thead[l]{Lattice\\Type} & \thead[l]{Atoms pr\\Unit Cell} & \thead[l]{Edge\\Length} & \thead[r]{Packing\\Efficiency} & \thead[c]{Coordination\\Number} \\
+    \hline
+    Simple cubic & $8 \times \frac{1}{8} = 1$ & $a = 2r$ & $52.4\%$ & 6 \\
+    Body-centered cubic & $8 \times \frac{1}{8} + 1 = 2$ & $a = \frac{4r}{\sqrt{3}}$ & $68.0\%$ & 8 \\
+    Face-centered cubic & $8 \times \frac{1}{8} + 6 \times \frac{1}{2} = 4$ & $a = \frac{4r}{\sqrt{2}}$ & $74.0\%$ & 12 \\
+    \hline
+\end{tabular}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Assets/Kemi/GasLiquidSolid/CubicCells.png}
+\end{figure}

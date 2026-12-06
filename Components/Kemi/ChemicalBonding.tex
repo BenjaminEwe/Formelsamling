@@ -1,0 +1,161 @@
+\section{Chemical Bonding}
+
+Electronegativity difference $\Delta EN$ determines the bond type.
+
+\begin{itemize}
+    \item $\Delta EN < 0.5$ Non-polar covalent
+    \item $0.5 < \Delta EN < 1.8$ Polar covalent
+    \item $\Delta EN > 1.8$ Ionic
+\end{itemize}
+
+\subsection{Ionic Bonding}
+
+Held by electrostatc interactions in 3-dimensional lattice.
+
+Rigid, Brittle, High melting point, Conductive when molten or in solution.
+
+\subsection{Covalent Bonding}
+
+Held by sharing electrons, formed by overlap of valence orbitals.
+
+Bond length is the distance between nuclei of the atoms in the lowest energy configuration.
+
+Covalent bonds do not share equally, the more electronegative atom will attract the electrons more strongly, creating a dipole.
+
+\subsection{Lewis Structures}
+
+\begin{enumerate}
+    \item Count valence electrons.\footnote{Remember that if the molecule is charged, add or subtract electrons accordingly.}
+    \item Draw skeletal structure with single bonds.\footnote{Hydrogen is always terminal, oxygen is usually terminal, and the least electronegative atom is usually central.}
+    \item Add electrons as lone pairs to terminals to achieve \textbf{octets} (except Hydrogen).
+    \item Add remaining electrons to central atoms.
+    \item If central atom does not have an octet, form double or triple bonds as necessary.
+\end{enumerate}
+
+\subsection{Formal Charge and Resonance}
+
+Often multiple Lewis structures can be drawn for a molecule.
+We can use formal charge to predict which is correct.
+
+\[
+    \text{Formal Charge} = \text{Valence Electrons} - \text{Nonbonding Electrons} - \frac{1}{2}\text{Bonding Electrons}
+\]
+
+Generally:
+\begin{enumerate}
+    \item Formal charges closest to zero is preferred.
+    \item Adjacent formal charges of opposite signs (or 0) are preferred.
+    \item Negative formal charges should be on the more electronegative atom.
+\end{enumerate}
+
+Sometimes multiple Lewis structures are still equally valid.
+
+These are \textbf{Resonance Structures}, and the actual molecule is a hybrid.
+
+\subsection{Strengths of Covalent Bonds}
+
+Strength is the enthalpy change of breaking the bond in the gas phase. ($\si{\kilo\joule\per\mole}$)
+
+Given $\Delta H$ for a reaction the bond strengths can be approximated and vice versa.\footnote{The value varies slightly depending on the molecule the bond is in.}
+
+Breaking a covalent bond requires energy, so $\Delta H_\text{bond breaking} > 0$.
+
+\subsection{Strengths of Ionic Bonds}
+
+The strength of an ionic bond is the lattice energy, which is the energy released when the ions come together to form a lattice from the gas phase.
+
+$$
+\Delta H_\text{lattice} = \frac{C (Z^+) (Z^-)}{R_o}
+$$
+
+Where $C$ is the Madelung constant, $Z^+$ and $Z^-$ are the charges of the ions, and $R_o$ is the distance between the ions.
+
+\subsection{Born-Haber Cycle}
+
+Lattice strength can be calculated using the Born-Haber cycle.
+
+\begin{enumerate}
+    \item Find the elements in their standard states.
+    \item Multiply to get the stoichiometric amounts of the compound.
+    \footnote{For $\ce{Cs(s) + \frac12 F2(g) -> CsF(s)}$ the standard states require us to scale $\ce{F2(g)}$ by $\frac12$.}
+    \item Convert the metal to gas and note $\Delta H_\text{sub, vap}$ (Scale with factor if needed).
+    \footnote{For $\ce{Cs + F -> CsF}$ our metal is already in the right stoichiometric amount, so no scaling is needed.}
+    \item Find the energy to break the non-metal into atoms (if diatomic) and note $D$ (Scale with factor if needed).
+    \footnote{For $\ce{Cs + F -> CsF}$ our non-metal is diatomic in its standard state, so we need to scale dissociation energy by $\frac12$.}
+    \item Find the ionization energy $\text{IE}$ of the metal (positive).\footnote{For ions with multiple charges, sum the ionization energies for each electron removed.}
+    \item Find the electron affinity $\text{EA}$ of the non-metal (negative).\footnote{For ions with multiple charges, sum the electron affinities for each electron added.}
+\end{enumerate}
+
+We can now find the lattice dissociation enthalpy using the scaled values:
+\[
+    \Delta H_\text{lattice} = \Delta H_\text{sub, vap} + D + \text{IE} + (\text{EA}) - (\Delta H_\text{f})
+\]
+
+\subsection{Valence Shell Electron Pair Repulsion (VSEPR) Theory}
+
+VSEPR theory predicts the shape of molecules.
+The shape affects \textit{polar covalent bonds}, since the overall dipole moment is the vector sum of the individual bond dipoles.
+
+\begin{figure}[H]
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Assets/Kemi/ChemicalBonding/VSEPR.png}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Assets/Kemi/ChemicalBonding/VSEPR2.png}
+    \end{subfigure}
+\end{figure}
+
+\subsection{Valence Bond Theory}
+
+Half-filled orbitals overlapping are most stable when they are pretty close but not too close.
+
+$\sigma$ (Sigma) bonds are formed by head-on overlap of orbitals, while $\pi$ (Pi) bonds are formed by side-on overlap of orbitals. 
+The first bond is always a $\sigma$ bond, and any additional bonds are $\pi$ bonds.
+
+$\sigma$ bonds are stronger than pi bonds, and the more bonds there are between two atoms, the shorter the bond length.
+
+\subsection{Hybrid Orbitals}
+
+Combining an $s$ orbital and $3$ $p$ orbitals creates $4$ hybrid orbitals of the type $sp^3$.
+These are degenerate (they have the same energy level).
+
+Remember that we are using \textbf{orbitals}.
+If we have 2 electrons in one $s$ orbital and 2 electrons across $3$ $p$ orbitals, we have only $1$ s orbital to use but $3$ p orbitals to use. 
+
+\begin{figure}[H]
+    \includegraphics[width=0.5\textwidth]{Assets/Kemi/ChemicalBonding/HybridOrbitals.png}
+\end{figure}
+
+\subsection{Molecular Orbital Theory}
+
+MOT says that molecules have \textit{delocalized} orbitals over the entire molecule.
+
+When 2 atomic orbitals overlap, they create a bonding molecular orbital and an antibonding $(*)$ molecular orbital.
+
+\begin{itemize}
+    \item $s + s$ overlap creates $\sigma_s$ and $\sigma_s^*$ orbitals.
+    \item $p_x + p_x$ overlap creates $\sigma_{px}$ and $\sigma_{px}^*$ orbitals.
+    \item $p_y + p_y$ or $p_z + p_z$ overlap creates ($\pi_{py}$ and $\pi_{py}^*$) or ($\pi_{pz}$ and $\pi_{pz}^*$) orbitals.
+\end{itemize}
+
+The bonding molecular orbitals are lower in energy and are thus filled with electrons first.
+This can explain why some molecules are more stable than others.
+
+Often we also name the molecular orbitals by their energy level, e.g. $\sigma_{1s}$, $\sigma_{1s}^*$, etc.
+
+\subsubsection{Bond Order}
+
+Bond order is a measure of the number of chemical bonds between a pair of atoms.
+
+\[
+\text{Bond Order} = \frac{\text{\# electrons in bonding orbitals} - \text{\# electrons in antibonding orbitals}}{2}
+\]
+
+Higher bond order means a stronger bond, and a bond order of $0$ means the molecule is unstable.
+
+\subsubsection{Paramagnetism and Diamagnetism}
+
+If a molecule has unpaired electrons it is \textbf{paramagnetic} and will be attracted to a magnetic field.
+
+If all electrons are paired it is \textbf{diamagnetic} and will be repelled by a magnetic field.

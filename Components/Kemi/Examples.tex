@@ -1,0 +1,374 @@
+\section{Examples}
+
+\input{Components/Kemi/Examples/AtomsAndMolecules.tex}
+
+\subsection{Stochiometry Examples}
+
+\example{
+    \textbf{Percentage yield}
+
+    Given the reaction:
+    \[
+        \text{CuSO}_4 + \text{Zn} \rightarrow \text{ZnSO}_4 + \text{Cu}
+    \]
+    $3.487 g$ of copper sulfate reacts with excess zinc and produces $0.987 g$ of copper. What is the percentage yield? 
+}{
+    First we find the molar mass of copper sulfate:
+    \[
+        M(\text{CuSO}_4) = 63.546 + 32.06 + 4 \cdot 15.999 = 159.602 \text{ g/mol}
+    \]
+    Therefore we have
+    \[
+        n(\text{CuSO}_4) = \frac{3.487 \text{ g}}{159.602 \text{ g/mol}} = 0.02185 \text{ mol}
+    \]
+
+    Per the reaction, $1$ mol of copper sulfate produces $1$ mol of copper. Therefore we theoretically should have
+    \[
+        n(\text{Cu}) = 0.02185 \text{ mol}
+    \]
+    This would have weighed
+    \[
+        M(\text{Cu}) = 0.02185 \text{ mol} \cdot 63.546 \text{ g/mol} = 1.388 g
+    \]
+    We actually produced $0.987 g$ of copper, so the percentage yield is
+    \[
+        \frac{0.987 g}{1.388 g} \cdot 100\% = 71.1\%
+    \]
+}
+
+\example{
+    \textbf{Titration}
+
+    Given the reaction:
+    \[
+        \text{HCL}(aq) + \text{NaOH}(aq) \rightarrow \text{NaCl}(aq) + \text{H}_2\text{O}(l)
+    \]
+    $30 mL$ of $0.1 M$ $NaOH$ is added to a $50 mL$ solution of $HCl$ by titration before reaching the equivalence point.
+    What is the concentration of $HCl$?
+}{
+    We first find the moles of $NaOH$ added:
+    \[
+        n(\text{NaOH}) = 0.03 L \cdot 0.1 \frac{\text{mol}}{L} = 0.003 mol
+    \]
+    At the equivalence point, the moles of $HCl$ equal the moles of $NaOH$:
+    \[
+        n(\text{HCl}) = 0.003 mol
+    \]
+    The concentration of $HCl$ is then:
+    \[
+        C(\text{HCl}) = \frac{0.003 \text{ mol}}{0.05 L} = 0.06 M
+    \]
+}
+
+\example{
+    \textbf{Gravimetric analysis}
+
+    Given the reaction:
+    \[
+        \text{MgSO}_4 + \text{BaCl}_2 \rightarrow \text{BaSO}_4 + 2\text{MgCl}_2
+    \]
+
+    A solid mixture weighing $2.00 g$ containing $\text{MgSO}_4$ is dissolved in water and reacts with excess $\text{BaCl}_2$.
+    The resulting $\text{BaSO}_4$ precipitate weighs $0.294 g$.
+    What is the mass percentage of $\text{MgSO}_4$ in the original mixture?
+}{
+    First we find the molar mass of $\text{BaSO}_4$:
+    \[
+        M(\text{BaSO}_4) = 137.33 + 32.06 + 4 \cdot 15.999 = 233.386 \text{ g/mol}
+    \]
+    Therefore we have
+    \[
+        n(\text{BaSO}_4) = \frac{0.294 \text{ g}}{233.386 \text{ g/mol}} = 0.00126 \text{ mol}
+    \]
+
+    Per the reaction, $1$ mol of $\text{MgSO}_4$ produces $1$ mol of $\text{BaSO}_4$. Therefore we have
+    \[
+        n(\text{MgSO}_4) = 0.00126 \text{ mol}
+    \]
+    This would have weighed
+    \[
+        M(\text{MgSO}_4) = 0.00126 \text{ mol} \cdot (24.305 + 32.06 + 4 \cdot 15.999) \text{ g/mol} = 1.52 g
+    \]
+    The mass percentage of $\text{MgSO}_4$ in the original mixture is then
+    \[
+        \frac{1.52 g}{2.00 g} \cdot 100\% = 76.0\%
+    \]
+}
+
+\subsection{Thermochemistry Examples}
+
+\example{
+    \textbf{Heat change}
+
+    A $67.0g$ sample of water is heated from $20.0^\circ C$ to $100.0^\circ C$. How much heat is absorbed by the water?
+    (Specific heat capacity of water: $4.18 J/g^\circ C$)
+}{
+    The heat absorbed by the water can be calculated using the formula:
+    \[
+        q = m \cdot c \cdot \Delta T
+        = 67.0 g \cdot 4.18 J/g^\circ C \cdot (100.0^\circ C - 20.0^\circ C)
+        = 67.0 g \cdot 4.18 J/g^\circ C \cdot 80.0^\circ C
+        = 22390.4 J
+    \]
+}
+
+\example{
+    \textbf{Calorimetry}
+
+    A $50.0 g$ sample of iron of unknown temperature is placed in a calorimeter containing $100.0 g$ of water at $\qty{25.0}{\celsius}$.
+    The final temperature of the system is $\qty{30.0}{\celsius}$.
+    Calculate the initial temperature of the iron sample.
+    (Iron has a specific heat capacity of $\qty{0.449}{\joule\per\gram\per\celsius}$ and water has a specific heat capacity of $\qty{4.18}{\joule\per\gram\per\celsius}$)
+}{
+    The heat lost by the iron is equal to the heat gained by the water:
+    \[
+        q_{iron} = -q_{water}
+    \]
+    The heat gained by the water can be calculated as:
+    \[
+        q_\text{water} = m_\text{water} \cdot c_\text{water} \cdot \Delta T_\text{water}
+        = \qty{100.0}{\gram} \cdot \qty{4.18}{\joule\per\gram\per\celsius} \cdot (\qty{30.0}{\celsius} - \qty{25.0}{\celsius})
+        = \qty{2090}{\joule}
+    \]
+    Therefore, the heat lost by the iron is:
+    \[
+        q_\text{iron} = -2090 J
+    \]
+    Now we can calculate the initial temperature of the iron sample:
+    \begin{align*}
+        q_\text{iron} &= m_\text{iron} \cdot c_\text{iron} \cdot (T_\text{final} - T_\text{initial})\\
+        -2090 J &= 50.0 g \cdot \qty{0.449}{\joule\per\gram\per\celsius} \cdot (\qty{30.0}{\celsius} - T_\text{initial}) \\
+        -41.8 J &= \qty{0.449}{\joule\per\gram\per\celsius} \cdot (\qty{30.0}{\celsius} - T_\text{initial}) \\
+        -93.1^\circ C &= \qty{30.0}{\celsius} - T_\text{initial} \\
+        T_\text{initial} &= \qty{30.0}{\celsius} + 93.1^\circ C 
+        = \qty{123.1}{\celsius}
+    \end{align*}
+}
+
+\example{
+    \textbf{Bomb Calorimetry}
+
+    $5.00 g$ of a substance is burned in a bomb calorimeter.
+    It contains $\qty{2.00}{\kilo\gram}$ of water and the temperature of the water rises from $\qty{20.0}{\celsius}$ to $\qty{25.0}{\celsius}$.
+    The calorimeter itself has a heat capacity of $\qty{930}{\joule\per\celsius}$.
+    How much heat was produced by the combustion of the substance?
+}{
+    The heat absorbed by the water can be calculated as:
+    \[
+        q_\text{water} = m_\text{water} \cdot c_\text{water} \cdot \Delta T_\text{water}
+        = \qty{2000}{\gram} \cdot \qty{4.18}{\joule\per\gram\per\celsius} \cdot (\qty{25.0}{\celsius} - \qty{20.0}{\celsius})
+        = \qty{41800}{\joule}
+    \]
+    The heat absorbed by the calorimeter can be calculated as:
+    \[
+        q_\text{calorimeter} = C_\text{calorimeter} \cdot \Delta T_\text{calorimeter}
+        = \qty{930}{\joule\per\celsius} \cdot (\qty{25.0}{\celsius} - \qty{20.0}{\celsius})
+        = \qty{4650}{\joule}
+    \]
+    Therefore, the total heat produced by the combustion of the substance is:
+    \[
+        q_\text{total} = q_\text{water} + q_\text{calorimeter}
+        = \qty{41800}{\joule} + \qty{4650}{\joule}
+        = \qty{46450}{\joule}
+    \]
+}
+
+\example{
+    \textbf{Enthalpy change of reaction}
+
+    Given the reaction:
+    \[
+        \ce{C12H22O11(aq) + 8KClO3(aq) -> 12CO2(g) + 11H2O(l) + 8KCl(aq)}
+    \]
+
+    $\qty{3.74}{\gram}$ of sucrose ($\ce{C12H22O11}$) reacts with $\qty{10.01}{\gram}$ of potassium chlorate ($\ce{KClO3}$).
+    In the reaction, $\qty{61.18}{\kilo\joule}$ of heat is released.
+    Write the thermochemical equation for the reaction of one mole of sucrose.
+}{
+    First, we need to find the molar mass of sucrose:
+    \[
+        M(\ce{C12H22O11}) = 12 \cdot 12.01 + 22 \cdot 1.008 + 11 \cdot 16.00 = \qty{342.30}{\gram\per\mole}
+    \]
+    Then the number of moles of sucrose is:
+    \[
+        n(\ce{C12H22O11}) = \frac{\qty{3.74}{\gram}}{\qty{342.30}{\gram\per\mole}} = \qty{0.0109}{\mole}
+    \]
+
+    Then we find the molar mass of potassium chlorate:
+    \[
+        M(\ce{KClO3}) = 39.10 + 35.45 + 3 \cdot 16.00 = \qty{122.55}{\gram\per\mole}
+    \]
+    Then the number of moles of potassium chlorate is:
+    \[
+        n(\ce{KClO3}) = \frac{\qty{10.01}{\gram}}{\qty{122.55}{\gram\per\mole}} = \qty{0.0817}{\mole}
+    \]
+
+    The reaction takes 8 moles of potassium chlorate for every 1 mole of sucrose, so if we have less than 8 times the amount of potassium chlorate, then potassium chlorate is the limiting reagent.
+    \[
+        \frac{ \qty{0.0817}{\mole\ \ce{KClO3}} }{ \qty{0.0109}{\mole\ \ce{C12H22O11}} } = 7.50
+    \]
+
+    This means that a reaction of $\qty{0.0817}{\mole}$ of potassium chlorate releases $\qty{61.18}{\kilo\joule}$ of heat.
+    Therefore, the enthalpy change of reaction for one mole of sucrose (corresponding to 8 moles of potassium chlorate) is:
+    \[
+        \Delta H = 8 \cdot \frac{\qty{61.18}{\kilo\joule}}{\qty{0.0817}{\mole}} = \qty{-5990}{\kilo\joule\per\mole}
+    \]
+    Therefore the thermochemical equation for the reaction of one mole of sucrose is:
+    \[
+        \ce{C12H22O11(aq) + 8KClO3(aq) -> 12CO2(g) + 11H2O(l) + 8KCl(aq)} 
+        \qquad \Delta H = \qty{-5990}{\kilo\joule}
+    \]
+}
+
+\example{
+    \textbf{Enthalpy of combustion}
+
+    Given the reaction:
+    \[
+        \ce{C8H18(l) + 12.5O2(g) -> 8CO2(g) + 9H2O(l)}
+        \qquad \Delta H^\circ_C = \qty{-5465.5}{\kilo\joule\per\mole}
+    \]
+
+    The density of isooctane ($\ce{C8H18}$) is given as $\qty{0.692}{\gram\per\milli\liter}$.
+
+    How much heat is released when $\qty{982}{\liter}$ of isooctane ($\ce{C8H18}$) is burned at $\qty{25}{\celsius}$ and $\qty{1}{\bar}$?
+}{
+    First we need to find the mass of isooctane burned:
+    \[
+        m(\ce{C8H18}) = \qty{982}{\liter} \cdot \frac{\qty{1000}{\milli\liter}}{\qty{1}{\liter}} \cdot \qty{0.692}{\gram\per\milli\liter} = \qty{679544}{\gram}
+    \]
+    Then we find the number of moles of isooctane:
+    \[
+        n(\ce{C8H18}) = \frac{\qty{679544}{\gram}}{\qty{114.23}{\gram\per\mole}} = \qty{5949}{\mole}
+    \]
+    The heat released is:
+    \[
+        q = \qty{5949}{\mole} \cdot \qty{-5465.5}{\kilo\joule\per\mole} = \qty{-32514}{\kilo\joule}
+    \]
+}
+
+\example{
+    \textbf{Enthalpy of formation}
+
+    Given the reaction:
+    \[
+        \ce{
+            3O2(g) -> 2O3(g)
+        }
+        \qquad \Delta H^\circ_f = \qty{+286}{\kilo\joule}
+    \]
+
+    What is the standard enthalpy of formation of ozone ($\ce{O3}$) in $\qty{}{\kilo\joule\per\mole}$?
+}{
+    We need to find the enthalpy of forming $1$ mole of ozone ($\ce{O3}$) from its elements in their standard states, so we divide the equation by $2$:
+    \[
+        \ce{
+            3/2 O2(g) -> O3(g)
+        }
+        \qquad \Delta H^\circ_f = \frac{\qty{+286}{\kilo\joule}}{2} = \qty{+143}{\kilo\joule\per\mole}
+    \]
+    Therefore the standard enthalpy of formation of ozone ($\ce{O3}$) is $\qty{+143}{\kilo\joule\per\mole}$.
+}
+
+\example{
+    \textbf{Hess's law}
+
+    Given the following reactions:
+    \begin{align*}
+        \ce{Fe(s) + Cl2(g) -> FeCl2(s)} \qquad &\Delta H^\circ = \qty{-341.8}{\kilo\joule} \\
+        \ce{FeCl2(s) + 1/2 Cl2(g) -> FeCl3(s)} \qquad &\Delta H^\circ = \qty{-57.7}{\kilo\joule} \\
+    \end{align*}
+    What is the enthalpy of formation of $\ce{FeCl3}$?
+}{
+    We can use Hess's law to find the enthalpy of formation of $\ce{FeCl3}$ by adding the two reactions together:
+    \begin{align*}
+        \ce{Fe(s) + Cl2(g) -> FeCl2(s)} \qquad &\Delta H^\circ = \qty{-341.8}{\kilo\joule} \\
+        \ce{FeCl2(s) + 1/2 Cl2(g) -> FeCl3(s)} \qquad &\Delta H^\circ = \qty{-57.7}{\kilo\joule} \\[0.8em]
+        \hline
+        \ce{Fe(s) + 3/2 Cl2(g) -> FeCl3(s)} \qquad &\Delta H^\circ = \qty{-399.5}{\kilo\joule}
+    \end{align*}
+    Therefore the enthalpy of formation of $\ce{FeCl3}$ is $\qty{-399.5}{\kilo\joule}$.
+}
+
+\example{
+    \textbf{Hess's law complicated}
+
+    Given the following reactions:
+    \begin{align*}
+        \ce{2OF2(g) -> O2(g) + 2F2(g)} \qquad &\Delta H^\circ = \qty{-49.4}{\kilo\joule} \\[0.8em]
+        \ce{2ClF(g) + O2(g) -> Cl2O(g) + OF2(g)} \qquad &\Delta H^\circ = \qty{+214.0}{\kilo\joule} \\[0.8em]
+        \ce{ClF3(g) + O2(g) -> 1/2 Cl2O(g) + 3/2OF2(g)} \qquad &\Delta H^\circ = \qty{+236.2}{\kilo\joule} \\
+    \end{align*}
+    What is the enthalpy of the equation:
+    \[
+        \ce{ClF(g) + F2(g) -> ClF3(g)}
+    \]
+}{
+    We start by making an equation with our reactants. We start with $\ce{ClF(g)}$ which is a can be found from a half reaction 2:
+    \[
+        \ce{ClF(g) + 1/2 O2(g) -> 1/2 Cl2O(g) + 1/2 OF2(g)} \qquad \Delta H^\circ = \qty{+107.0}{\kilo\joule}
+    \]
+    We also need $\ce{F2(g)}$ as a reactant, which can be found from a half reversed reaction 1:
+    \[
+        \ce{1/2 O2(g) + F2(g) -> OF2(g)} \qquad \Delta H^\circ = \qty{+24.7}{\kilo\joule}
+    \]
+    Now we need to find a way to get $\ce{ClF3(g)}$ as a product. We can do this by reversing reaction 3:
+    \[
+        \ce{1/2 Cl2O(g) + 3/2 OF2(g) -> ClF3(g) + O2(g)} \qquad \Delta H^\circ = \qty{-236.2}{\kilo\joule}
+    \]
+    Now we can add the three reactions together:
+    \begin{align*}
+        \ce{ClF(g) + 1/2 O2(g) -> 1/2 Cl2O(g) + 1/2 OF2(g)} \qquad &\Delta H^\circ = \qty{+107.0}{\kilo\joule} \\
+        \ce{1/2 O2(g) + F2(g) -> OF2(g)} \qquad &\Delta H^\circ = \qty{+24.7}{\kilo\joule} \\
+        \ce{1/2 Cl2O(g) + 3/2 OF2(g) -> ClF3(g) + O2(g)} \qquad &\Delta H^\circ = \qty{-236.2}{\kilo\joule} \\[0.8em]
+        \hline
+        \ce{ClF(g) + F2(g) -> ClF3(g)} \qquad &\Delta H^\circ = \qty{-104.5}{\kilo\joule}
+    \end{align*}
+}
+
+\example{
+    \textbf{Hess's law by decomposition}
+
+    Given the following enthalpies of formation:
+    \begin{align*}
+        \ce{C2H5OH(l)} \qquad &\Delta H^\circ_f = \qty{-278}{\kilo\joule\per\mole} \\
+        \ce{CO2(g)} \qquad &\Delta H^\circ_f = \qty{-394}{\kilo\joule\per\mole} \\
+        \ce{H2O(l)} \qquad &\Delta H^\circ_f = \qty{-286}{\kilo\joule\per\mole}
+    \end{align*}
+    What is the enthalpy of the reaction of 1 mole of ethanol ($\ce{C2H5OH}$) with oxygen ($\ce{O2}$) to produce carbon dioxide ($\ce{CO2}$) and water ($\ce{H2O}$)?
+}{
+    First we write the balanced reaction:
+    \[
+        \ce{C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)}
+    \]
+    We then find the enthalpies of the products and reactants:
+    \begin{align*}
+        \Delta H^\circ_\text{products} &= 2 \cdot \qty{-394}{\kilo\joule\per\mole} + 3 \cdot \qty{-286}{\kilo\joule\per\mole} = \qty{-1646}{\kilo\joule} \\
+        \Delta H^\circ_\text{reactants} &= 1 \cdot \qty{-278}{\kilo\joule\per\mole} + 3 \cdot 0 = \qty{-278}{\kilo\joule}
+    \end{align*}
+    The enthalpy of the reaction is:
+    \[
+        \Delta H^\circ = \Delta H^\circ_\text{products} - \Delta H^\circ_\text{reactants} = \qty{-1646}{\kilo\joule} - \qty{-278}{\kilo\joule} = \qty{-1368}{\kilo\joule\per\mole}
+    \]
+}
+
+
+\input{Components/Kemi/Examples/StructureAndProperties.tex}
+
+%4
+\input{Components/Kemi/Examples/Stoichiometry.tex}
+
+\input{Components/Kemi/Examples/ChemicalBonding.tex}
+
+\input{Components/Kemi/Examples/Gases.tex}
+
+\input{Components/Kemi/Examples/PrecipitationEquilibria.tex}
+
+%15
+\input{Components/Kemi/Examples/Thermodynamics.tex}
+
+%16
+\input{Components/Kemi/Examples/Electrochemistry.tex}
+
+%20
+\input{Components/Kemi/Examples/Organic.tex}

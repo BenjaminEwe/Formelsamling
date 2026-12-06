@@ -1,0 +1,92 @@
+\date{\today}
+\newcommand{\doctitle}{Kemi Formelsamling}
+\newcommand{\docauthor}{Benjamin Bjørn Ewe}
+\newcommand{\docversion}{v1.0.0}
+
+\input{Components/Meta/BookStuffs.tex}
+\input{Components/Meta/Preamble}
+\input{Components/Meta/TOC_dual.tex}
+\input{Components/Meta/Commands}
+
+\input{Components/Algo/commands.tex}
+
+\usepackage[version=4]{mhchem} % Chemical equations
+\usepackage{siunitx} % SI units
+\sisetup{per-mode = symbol} % Use g/mol instead of g mol^-1
+\DeclareSIUnit{\bar}{bar}
+\DeclareSIUnit{\amu}{amu}
+\DeclareSIUnit{\atm}{atm}
+
+\usepackage{lscape}
+\usepackage[paper=portrait,pagesize]{typearea} % For landscape pages
+\newgeometry{ % typearea overrides geometry
+    inner=1.5in,
+    outer=0.5in,
+    top=1in,
+    bottom=1in
+}
+
+\usepackage{subcaption}
+
+% Make line breaks in tables
+\usepackage{makecell}
+\renewcommand\theadfont{\bfseries} % makes \thead bold by default
+
+% TODO: Make a simple language switch
+%\renewcommand{\figurename}{Figur}
+%\renewcommand{\tablename}{Tabel}
+%\renewcommand{\sectionautorefname}{kapitel}
+%\renewcommand{\subsectionautorefname}{afsnit}
+
+\begin{document}
+
+\pagestyle{empty}
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\NewCommandCopy{\oldvec}{\vec}
+\renewcommand{\vec}[1]{\boldsymbol{\oldvec{#1}}}
+\NewCommandCopy{\oldhat}{\hat}
+\renewcommand{\hat}[1]{\boldsymbol{\oldhat{#1}}}
+
+%% Actual start of document
+\newpage
+\clearpage
+\pagestyle{fancy}
+
+\input{Components/Kemi/Substances.tex}
+\clearpage
+\input{Components/Kemi/Stochiometry.tex}
+\clearpage
+\input{Components/Kemi/Thermochemistry.tex}
+\clearpage
+\input{Components/Kemi/AtomicStructure.tex}
+\clearpage
+\input{Components/Kemi/ChemicalBonding.tex}
+\clearpage
+\input{Components/Kemi/GasLiquidSolid.tex}
+\clearpage
+\input{Components/Kemi/Solutions.tex}
+
+\input{Components/Kemi/Kinetics.tex}
+
+\input{Components/Kemi/Equilibrium.tex}
+
+\input{Components/Kemi/AcidsBaseEquilibria.tex}
+
+\input{Components/Kemi/Thermodynamics.tex}
+
+\input{Components/Kemi/Electrochemistry.tex}
+
+\input{Components/Kemi/CoordinationChem.tex}
+
+\input{Components/Kemi/OrganicChemistry.tex}
+
+
+\clearpage
+%\input{Components/Kemi/Examples.tex}
+%\clearpage
+\input{Components/Kemi/Tables.tex}
+
+% Components
+\end{document}

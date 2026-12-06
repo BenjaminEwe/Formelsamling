@@ -1,0 +1,203 @@
+\subsection{Structure and Properties of Elements}
+
+\graphicspath{ {./Assets/Kemi/StructureAndProperties/} }
+
+\example{
+    \textbf{Photoelectric threshold energy.}
+
+    Calculate the threshold energy of electrons in aluminum, given that the lowest frequency of light causing the photoelectric effect is $\qty{9.87e14}{\hertz}$.
+
+    Give the result in \qty{}{\kilo\joule\per\mole}
+}{
+    The energy of a photon is given by the equation
+    \[
+        E = h \times \nu
+    \]
+    Substituting the values, we get
+    \[
+        E = \qty{6.626e-34}{\joule\second} \times \qty{9.87e14}{\hertz} = \qty{6.54e-19}{\joule}
+    \]
+    Therefore the needed energy for an entire mole of electrons is
+    \[
+        E_\text{mole} = \qty{6.54e-19}{\joule} \times \qty{6.022e23}{\per\mole} = \qty{3.94e5}{\joule\per\mole} = \qty{394}{\kilo\joule\per\mole}
+    \]
+}
+
+\example{
+    \textbf{Energy of an electron in a hydrogen atom.}
+
+    If an electron in a hydrogen atom is in the $n=5$ state, what is its energy in \qty{}{\joule}?
+}{
+    The energy of an electron in a hydrogen atom is given by the equation
+    \[
+        E_n = -\frac{k \cdot Z^2}{n^2} \qquad \text{where } k = \qty{2.179e-18}{\joule}, Z = \text{nuclear charge (protons)}
+    \]
+    This gives us
+    \[
+        E_5 = -\frac{\qty{2.179e-18}{\joule} \cdot 1^2}{5^2} = \qty{-8.716e-20}{\joule}
+    \]
+}
+
+\example{
+    \textbf{Energy of electron transitions in a hydrogen atom.}
+
+    What is the energy in \qty{}{\joule} and wavelength in \qty{}{\meter} of the photon emitted when an electron in a hydrogen atom transitions from the $n=3$ state to the $n=2$ state?
+}{
+    The energy of an electron in a hydrogen atom is given by the equation
+    \[
+        E_n = -\frac{k \cdot Z^2}{n^2} \qquad \text{where } k = \qty{2.179e-18}{\joule}, Z = \text{nuclear charge (protons)}
+    \]
+    The energy of the electron in the $n=3$ state is
+    \[
+        E_3 = -\frac{\qty{2.179e-18}{\joule} \cdot 1^2}{3^2} = \qty{-2.421e-19}{\joule}
+    \]
+    The energy of the electron in the $n=2$ state is
+    \[
+        E_2 = -\frac{\qty{2.179e-18}{\joule} \cdot 1^2}{2^2} = \qty{-5.448e-19}{\joule}
+    \]
+    The energy of the emitted photon is the difference between these two energies:
+    \[
+        E_\text{photon} = E_3 - E_2 = (\qty{-2.421e-19}{\joule}) - (\qty{-5.448e-19}{\joule}) = \qty{3.027e-19}{\joule}
+    \]
+    The wavelength of the photon is given by
+    \[
+        \lambda = \frac{h c}{E_\text{photon}} = \frac{\qty{6.626e-34}{\joule\second} \cdot \qty{2.998e8}{\meter\per\second}}{\qty{3.027e-19}{\joule}} = \qty{6.563e-7}{\meter}
+    \]
+}
+
+\example{
+    \textbf{de Broglie wavelength of a particle.}
+
+    An particle with a mass of \qty{0.1}{\kilogram} moves at a speed of \qty{35}{\meter\per\second}.
+    What is the de Broglie wavelength of the particle in \qty{}{\meter}?
+}{
+    The de Broglie wavelength of a particle is given by the equation
+    \[
+        \lambda = \frac{h}{p} = \frac{h}{m v}
+    \]
+    Substituting the values, we get: (Note that \qty{}{\joule} = \qty{}{\kilogram\meter\squared\per\second\squared})
+    \[
+        \lambda = \frac{\qty{6.626e-34}{\joule\second}}{\qty{0.1}{\kilogram} \times \qty{35}{\meter\per\second}} = \qty{1.893e-34}{\meter}
+    \]
+}
+
+\example{
+    \textbf{Heisenberg uncertainty principle.}
+
+    We have determined the position of a Toyota Prius (mass \qty{1.5e3}{\kilogram}) with an uncertainty of $\Delta x = \qty{1e-5}{\centi\meter}$.
+    What is the minimum uncertainty in the velocity of the car in \qty{}{\meter\per\second}?
+}{
+    The Heisenberg uncertainty principle states that
+    \[
+        \Delta x \cdot \Delta p \geq \frac{h}{4\pi}
+    \]
+    where $\Delta p = m \cdot \Delta v$ is the uncertainty in momentum.
+    Rearranging the equation, we get
+    \[
+        \Delta v \geq \frac{h}{4\pi m \Delta x}
+    \]
+    Substituting the values, we get
+    \[
+        \Delta v \geq \frac{\qty{6.626e-34}{\joule\second}}{4\pi \cdot \qty{1.5e3}{\kilogram} \cdot \qty{1e-5}{\centi\meter}}
+        = \boxed{ \qty{3.51e-30}{\meter\per\second} }
+    \]
+}
+
+\example{
+    \textbf{Shells and orbitals.}
+
+    How many electrons can fit in the $n=4$ shell of an atom?
+}{
+    Each shell contains $l=0,1,2,...,n-1$ orbitals, where $l$ is the principal quantum number.
+
+    Each orbital can have magnetic quantum numbers (orientations) $m_l=-l,-l+1,...,l-1,l$.
+
+    Each orientation can have 2 electrons with different spins.
+
+    The 4th shell can have orbitals with $l=0,1,2,3$.
+    
+    \begin{itemize}
+        \item $l=0=s$ orbital can have orientations $m_l=0$, therefore 2 electrons.
+        \item $l=1=p$ orbital can have orientations $m_l=-1,0,1$, therefore 6 electrons.
+        \item $l=2=d$ orbital can have orientations $m_l=-2,-1,0,1,2$, therefore 10 electrons.
+        \item $l=3=f$ orbital can have orientations $m_l=-3,-2,-1,0,1,2,3$, therefore 14 electrons.
+    \end{itemize}
+
+    Therefore, the total number of electrons that can fit in the $n=4$ shell is
+    \[
+        2 + 6 + 10 + 14 = \boxed{32}
+    \]
+}
+
+\example{
+    \textbf{Radial nodes}
+
+    How many radial nodes does a $5d$ orbital have?
+}{
+    The general formula for radial nodes is $n-l-1$.
+    $d$ orbitals have $l=2$, therefore the number of radial nodes is
+    \[
+        5-2-1 = \boxed{2}
+    \]
+}
+
+\example{
+    \textbf{Degeneracy}
+
+    How many $m_l$ degenerates are there in a $4f$ orbital?
+}{
+    Since all orientations of an orbital have the same energy, this is just the number of orientations of the orbital.
+
+    $f$ orbitals have $l=3$, therefore the number of $m_l$ degenerates is
+    \[
+        2l+1 = 2\cdot3+1 = \boxed{7}
+    \]
+}
+
+\example{
+    \textbf{The Aufbau principle}
+
+    What are the 4 atomic number of the last electron added to Phosphorous?
+}{
+    Phosphorous has an atomic number of 15, therefore the last electron added is the 15th electron.
+
+    s orbitals can hold 2 electrons and p orbitals can hold 6 electrons.
+
+    Electrons are added in the order as given in the image:
+    \begin{center}
+        \includegraphics[width=0.5\textwidth]{Aufbau.png}
+    \end{center}
+    
+    The 12 first electrons are spent in the 1s, 2s, 2p and 2s orbitals, therefore the last electron added is the third out of 6 in the 3p orbital.
+
+    This means it has $\boxed{n=3, l=1, m_l=1, m_s=+1/2}$
+}
+
+\example{
+    \textbf{Electron configuration}
+
+    What is the atom $\ce{[Kr] 5s^2 4d^{10} 5p^6}$
+}{
+    We just find the atom that has $2+10+6=18$ electrons more than krypton.
+
+    Krypton is element number 36
+
+    $36+18 = 54$
+
+    The element is \boxed{Xenon}
+}
+
+\example{
+    \textbf{Electron configuration of ions}
+
+    What is the electron configuration of $\ce{Sm^{3+}}$?
+}{
+    Samarium is an Lanthanoid with atomic number 62, therefore it has 62 electrons in its neutral state.
+
+    Per the electron configuration table, we can see that the electron configuration of Samarium is $\ce{[Xe] 6s^2 4f^6}$.
+
+    We must first remove the electrons from the highest $n$ s orbital, which is the $6s$ orbital, and then remove the electrons from the $n-2$ f orbital.
+
+    This gives the electron configuration of $\ce{Sm^{3+}}$ as $\ce{[Xe] 4f^5}$.
+}
+

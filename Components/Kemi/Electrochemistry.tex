@@ -1,0 +1,79 @@
+\section{Electrochemistry}
+
+\subsection{Redox}
+
+Increasing oxidiation number means that the substance is oxidized, which means that it loses electrons.
+
+Decreasing oxidation number means that the substance is reduced, which means that it gains electrons.
+
+\subsection{Galvanic Cells}
+
+\emph{Anodes} are where oxidation takes place, \emph{cathodes} are where reduction takes place.
+
+In a reaction $\ce{x + y+ -> x+ + y}$, $x$ is the anode and $y$ is the cathode.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Assets/Kemi/Electro/GalvanicCell.png}
+    \caption{Copper oxidizes and the electrons that no longer have a place in the copper atoms are transferred to the zinc electrode, which is reduced.}
+\end{figure}
+
+The potential of a cell is found by
+\[
+    E_\text{cell} = E_\text{cathode} - E_\text{anode}
+\]
+
+We can compare a half-reaction to the \emph{Standard Hydrogen Electrode} (SHE) which has a potential of 0 V.
+
+\subsection{Potential, Free Energy, and Equilibrium}
+
+\emph{Positive cell potential} means that the reaction is spontaneous, which means that $\Delta G < 0$.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ll}
+        \hline
+        Symbol & Definition \\
+        \hline
+        $\Delta G^\circ$ & Standard Gibbs free energy change ($\text{J}\cdot\text{mol}^{-1}$) \\
+        $n$ & Moles of electrons transferred in the balanced redox reaction \\
+        $F$ & Faraday constant ($96\,485\text{ C}\cdot\text{mol}^{-1}$) \\
+        $E_\text{cell}^\circ$ & Standard cell potential ($\text{V}$) \\
+        $R$ & Universal gas constant ($8.314\text{ J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$) \\
+        $T$ & Absolute temperature ($\text{K}$) \\
+        $K$ & Thermodynamic equilibrium constant \\
+        \hline
+    \end{tabular}
+
+    \vspace{2em}
+
+    \begin{tabular}{lll}
+        \hline
+        Target Quantity & Expression 1 & Expression 2 \\[1.2ex]
+        \hline
+        $\Delta G^\circ$ & $-n F E_\text{cell}^\circ$ & $-R T \ln K$ \\[1.6ex]
+        $K$ & $e^{-\Delta G^\circ / (R T)}$ & $e^{n F E_\text{cell}^\circ / (R T)}$ \\[1.6ex]
+        $E_\text{cell}^\circ$ & $\dfrac{R T}{n F} \ln K$ & $-\dfrac{\Delta G^\circ}{n F}$ \\[1.6ex]
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{Non-standard Conditions}
+
+As seen earlier, $\Delta G = \Delta G^\circ + R T \ln Q$. This gives us
+
+\[
+    E_\text{cell} = E_\text{cell}^\circ - \frac{R T}{n F} \ln Q
+\]
+
+\subsection{Batteries and Fuel Cells}
+
+A \emph{primary battery} is single-use, a \emph{secondary battery} is rechargeable, and a \emph{fuel cell} transform a stream of reactants into electrical energy.
+
+\subsection{Corrosion}
+
+When something is oxidized by oxygen in the air, it is said to be corroded.
+
+\subsection{Electrolysis}
+
+External electrical energy can force a non-spontaneous reaction to occur.
